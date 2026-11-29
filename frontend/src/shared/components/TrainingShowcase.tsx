@@ -1,26 +1,19 @@
-import React, { useMemo, useState } from 'react';
-import {
-  Award,
-  BookOpen,
-  Calendar,
-  CheckCircle2,
-  FileText,
-} from 'lucide-react';
+import React from 'react';
+import { FileText } from 'lucide-react';
 import './TrainingShowcase.scss';
 
-export type TrainingGroup = 'ecm' | 'specialist';
-export type TrainingCategory = 'fonologia' | 'miofunzionale' | 'fluenza' | 'voce-evolutiva';
-export type TrainingFilterValue = 'all' | TrainingCategory;
+export type TrainingArea =
+  | 'linguaggio'
+  | 'balbuzie'
+  | 'apprendimenti'
+  | 'miofunzionale'
+  | 'voce';
 
 export interface TrainingCourseItem {
   id: string;
   title: string;
-  docente: string;
-  date?: string;
-  group: TrainingGroup;
-  category: TrainingCategory;
-  categoryLabel: string;
-  focus: string;
+  docente?: string;
+  area: TrainingArea;
 }
 
 export interface TrainingShowcaseProps {
@@ -28,59 +21,26 @@ export interface TrainingShowcaseProps {
   cvUrl?: string;
 }
 
-interface FilterOption {
-  value: TrainingFilterValue;
-  label: string;
-}
-
-const FILTER_OPTIONS: FilterOption[] = [
-  { value: 'all', label: 'Tutti i corsi' },
-  { value: 'fonologia', label: 'Fonologia & Metodo ARM' },
-  { value: 'miofunzionale', label: 'Motricità Orofacciale' },
-  { value: 'fluenza', label: 'Balbuzie & Fluenza' },
-  { value: 'voce-evolutiva', label: 'Voce & Età Evolutiva' },
+const AREAS: { value: TrainingArea; label: string }[] = [
+  { value: 'linguaggio', label: 'Area del Linguaggio' },
+  { value: 'balbuzie', label: 'Balbuzie' },
+  { value: 'apprendimenti', label: 'Area degli Apprendimenti' },
+  { value: 'miofunzionale', label: 'Area Miofunzionale' },
+  { value: 'voce', label: 'Voce e Reflusso' },
 ];
 
 /**
- * Sezione ad-hoc Liquid Glass dedicata ai corsi di formazione, seminari e
- * convegni clinici svolti, con filtri interattivi per area specialistica.
+ * Elenco dei corsi di formazione divisi per area, come da testi ufficiali:
+ * solo titolo del corso e docente.
  */
 export function TrainingShowcase({ courses, cvUrl }: TrainingShowcaseProps) {
-  const [selectedFilter, setSelectedFilter] = useState<TrainingFilterValue>('all');
-
-  const categoryCounts = useMemo(() => {
-    const counts: Record<TrainingFilterValue, number> = {
-      all: courses.length,
-      fonologia: 0,
-      miofunzionale: 0,
-      fluenza: 0,
-      'voce-evolutiva': 0,
-    };
-    courses.forEach((course) => {
-      counts[course.category] += 1;
-    });
-    return counts;
-  }, [courses]);
-
-  const filteredCourses = useMemo(() => {
-    if (selectedFilter === 'all') return courses;
-    return courses.filter((course) => course.category === selectedFilter);
-  }, [courses, selectedFilter]);
-
   return (
     <section
       className="training-showcase-section editorial-section"
       aria-labelledby="training-showcase-heading"
     >
       <div className="section-intro">
-        <h2 id="training-showcase-heading">
-          Corsi di Formazione, Seminari &amp; Aggiornamento Continuo
-        </h2>
-
-        <p className="section-intro-sub">
-          Seminari ECM, convegni specialistici e corsi di perfezionamento clinico per
-          offrire protocolli aggiornati ed efficaci in età evolutiva e adulta.
-        </p>
+        <h2 id="training-showcase-heading">Formazione</h2>
 
         {cvUrl && (
           <div className="training-cv-inline">
@@ -98,72 +58,26 @@ export function TrainingShowcase({ courses, cvUrl }: TrainingShowcaseProps) {
         )}
       </div>
 
-      {/* Barra filtri Liquid Glass per area clinica */}
-      <div
-        className="training-filter-bar"
-        role="tablist"
-        aria-label="Filtra i corsi per area clinica"
-      >
-        {FILTER_OPTIONS.map((opt) => {
-          const isActive = selectedFilter === opt.value;
-          const count = categoryCounts[opt.value];
+      <div className="training-areas">
+        {AREAS.map((area) => {
+          const items = courses.filter((course) => course.area === area.value);
+          if (items.length === 0) return null;
           return (
-            <button
-              key={opt.value}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`training-filter-pill ${isActive ? 'is-active' : ''}`}
-              onClick={() => setSelectedFilter(opt.value)}
-            >
-              <span>
-                {opt.value === 'all' ? `${opt.label} (${count})` : opt.label}
-              </span>
-              {opt.value !== 'all' && <span className="pill-count">{count}</span>}
-            </button>
+            <div key={area.value} className="training-area">
+              <h3 className="training-area-title">{area.label}</h3>
+              <ul className="training-list">
+                {items.map((course) => (
+                  <li key={course.id} className="training-item">
+                    <span className="course-title">{course.title}</span>
+                    {course.docente && (
+                      <span className="course-docente">{course.docente}</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
           );
         })}
-      </div>
-
-      {/* Griglia corsi */}
-      <div className="training-showcase-grid">
-        {filteredCourses.map((course) => (
-          <article
-            key={course.id}
-            className={`training-showcase-card category-${course.category}`}
-          >
-            <div className="card-top-meta">
-              <span
-                className={`date-badge ${course.date ? 'has-date' : 'is-specialist'}`}
-              >
-                {course.date ? (
-                  <>
-                    <Calendar size={13} />
-                    <span>{course.date}</span>
-                  </>
-                ) : (
-                  <>
-                    <Award size={13} />
-                    <span>Perfezionamento Clinico</span>
-                  </>
-                )}
-              </span>
-
-              <span className="category-chip">
-                {course.group === 'ecm' ? (
-                  <CheckCircle2 size={13} />
-                ) : (
-                  <BookOpen size={13} />
-                )}
-                <span>{course.categoryLabel}</span>
-              </span>
-            </div>
-
-            <h3 className="course-title">{course.title}</h3>
-            <span className="course-docente">Docente / Ente: {course.docente}</span>
-            <p className="course-focus">{course.focus}</p>
-          </article>
-        ))}
       </div>
     </section>
   );

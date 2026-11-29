@@ -1,12 +1,8 @@
-import React from 'react';
+﻿import React from 'react';
 import {
   Heart,
   CalendarCheck,
   MapPin,
-  Activity,
-  BookOpen,
-  CheckCircle2,
-  Sparkles,
   Download,
   FileText,
   Quote,
@@ -17,182 +13,33 @@ import { FadeUp } from '../../shared/directives/FadeUp';
 import { MatButton } from '../../shared/ui/MatButton';
 import './AboutPage.scss';
 
-export interface SpecializationArea {
-  type: 'activity' | 'book' | 'heart' | 'sparkles';
-  title: string;
-  subtitle: string;
-  desc: string;
-  tags: string[];
-}
-
 const MANIFESTO_QUOTE =
   'Ogni percorso parte da una valutazione attenta e personalizzata. Il mio obiettivo non è semplicemente intervenire sulla difficoltà, ma valorizzare le potenzialità di ogni individuo, in un clima di fiducia e collaborazione.';
 
-const SPECIALIZATIONS: SpecializationArea[] = [
-  {
-    type: 'activity',
-    title: 'Motricità Orofacciale & Terapia Miofunzionale (SMOF)',
-    subtitle: 'Specializzazione con Master Universitario (110/110)',
-    desc: 'Valutazione e rieducazione delle funzioni orali nel bambino e nell\'adulto: deglutizione atipica/disfunzionale, respirazione orale primaria, difficoltà masticatorie e parafunzioni. Lavoro in costante sinergia con odontoiatri, ortodontisti e ORL per favorire la stabilità dei trattamenti occlusali, con particolare cura verso la riduzione dello stress genitoriale durante l\'iter terapeutico.',
-    tags: ['Deglutizione Disfunzionale', 'Respirazione Orale', 'Difficoltà Masticatorie', 'Sinergia Ortodontica', 'Pazienti Adulti'],
-  },
-  {
-    type: 'book',
-    title: 'Disordini Fonologici & Metodo ARM (I e II Livello)',
-    subtitle: 'Approccio Ritmico Motorio per l\'Apprendimento e il Linguaggio',
-    desc: 'Presa in carico specialistica dei disturbi fono-articolatori e dei ritardi di linguaggio attraverso il Metodo ARM (Approccio Ritmico Motorio), l\'approccio sillabico e l\'analisi dei tratti motori verbali. Attraverso il canale ritmico e corporeo, il bambino sperimenta il successo comunicativo senza fatica né frustrazione.',
-    tags: ['Metodo ARM', 'Approccio Ritmico Motorio', 'Approccio Sillabico', 'Tratti Motori Verbali', 'Rotacismo & Sibilanti'],
-  },
-  {
-    type: 'heart',
-    title: 'Fluenza Verbale: Balbuzie & Cluttering',
-    subtitle: 'Intervento integrato sugli aspetti Overt e Covert',
-    desc: 'Trattamento della balbuzie infantile e dell\'adulto secondo il modello avanzato della Dott.ssa Maria Silvia Mazzocchi. L\'intervento non si focalizza unicamente sulla superficie del blocco (overt), ma accoglie l\'iceberg emotivo sommerso (covert): l\'ansia da prestazione, il timore del giudizio e l\'evitamento delle parole.',
-    tags: ['Balbuzie Infantile', 'Cluttering', 'Componente Emotiva Covert', 'Alleanza Genitoriale'],
-  },
-  {
-    type: 'sparkles',
-    title: 'Voce Parlata, Cantata & Protocollo Miovocale',
-    subtitle: 'Igiene e riabilitazione pneumo-fono-articolatoria',
-    desc: 'Prevenzione e cura delle disfonie organiche e funzionali (noduli, corditi, affaticamento da surmenage vocale) per bambini, adulti e professionisti della voce (insegnanti, formatori, attori) tramite il Protocollo Miovocale, integrando postura, dinamica respiratoria e risonanza.',
-    tags: ['Protocollo Miovocale', 'Disfonia Professionale', 'Igiene Vocale', 'Controllo Pneumo-Fonico'],
-  },
-];
-
 const TRAININGS: TrainingCourseItem[] = [
-  {
-    id: 'arm-clinica',
-    title: 'ARM CLINICA — 1° e 2° Livello (Approccio Ritmico Motorio)',
-    docente: 'Dott. Lorenzo Coccia',
-    date: 'Marzo – Aprile 2026',
-    group: 'ecm',
-    category: 'fonologia',
-    categoryLabel: 'Fonologia & Metodo ARM',
-    focus: 'Rieducazione e stimolazione articolatoria neuromotoria per disturbi del linguaggio e DSA.',
-  },
-  {
-    id: 'disordine-fonologico',
-    title: 'Il disordine fonologico: gli approcci di intervento',
-    docente: 'Dott.ssa Caterina Apruzzese',
-    date: '10–11 Gennaio 2026',
-    group: 'ecm',
-    category: 'fonologia',
-    categoryLabel: 'Fonologia & Metodo ARM',
-    focus: 'Protocolli evidence-based per la valutazione e il trattamento dei disturbi fonologici in età evolutiva.',
-  },
-  {
-    id: 'squilibrio-miofunzionale',
-    title: 'La valutazione e la terapia dello squilibrio miofunzionale oro-facciale: una visione teorico-pratica',
-    docente: 'Dott.ssa Claudia Ferreira (Roma)',
-    date: '7–8 Settembre 2024',
-    group: 'ecm',
-    category: 'miofunzionale',
-    categoryLabel: 'Motricità Orofacciale',
-    focus: 'Valutazione avanzata e rieducazione miofunzionale applicata a deglutizione disfunzionale e funzioni orali.',
-  },
-  {
-    id: 'bambino-ipoacusico',
-    title: 'Corso Webinar: La riabilitazione del bambino ipoacusico',
-    docente: 'Dott.ssa Letizia Guerzoni',
-    date: '4–5 Febbraio 2023',
-    group: 'ecm',
-    category: 'voce-evolutiva',
-    categoryLabel: 'Voce & Età Evolutiva',
-    focus: 'Percorsi logopedici per lo sviluppo percettivo-uditivo e comunicativo-linguistico nel deficit uditivo infantile.',
-  },
-  {
-    id: 'smile-house',
-    title: 'Convegno Ambulatorio Smile House sulle malformazioni cranio-facciali',
-    docente: 'Ambulatorio Smile House Ancona (AN)',
-    date: '4 Novembre 2022',
-    group: 'ecm',
-    category: 'miofunzionale',
-    categoryLabel: 'Motricità Orofacciale',
-    focus: 'Presa in carico multidisciplinare logopedica, chirurgica e ortodontica delle malformazioni cranio-facciali.',
-  },
-  {
-    id: 'autismo-oggi',
-    title: 'Convegno Autismo Oggi: la presa in carico dei disturbi autistici dalla diagnosi precoce all\'età adulta',
-    docente: 'Convegno Specialistico',
-    date: '27–28 Maggio 2022',
-    group: 'ecm',
-    category: 'voce-evolutiva',
-    categoryLabel: 'Voce & Età Evolutiva',
-    focus: 'Strategie comunicative e relazionali lungo tutto l\'arco di vita per i disturbi dello spettro autistico.',
-  },
-  {
-    id: 'tratti-motori',
-    title: 'Tratti motori Orali e Verbali, un ponte tra competenze non verbali e aspetti fono-articolatori',
-    docente: 'Dott.ssa Giulia Tombari',
-    date: '7, 14, 17 Settembre 2021',
-    group: 'ecm',
-    category: 'fonologia',
-    categoryLabel: 'Fonologia & Metodo ARM',
-    focus: 'Integrazione delle abilità motorie orali e verbali per l\'impostazione e l\'automatizzazione articolatoria.',
-  },
-  {
-    id: 'approccio-sillabico',
-    title: 'Quando qualquadra non cosa: approccio sillabico al disordine fonologico',
-    docente: 'Dott.ssa Lara Abram',
-    group: 'specialist',
-    category: 'fonologia',
-    categoryLabel: 'Fonologia & Metodo ARM',
-    focus: 'Pianificazione fonotattica a partire dalla struttura sillabica per favorire una generalizzazione rapida dei suoni.',
-  },
-  {
-    id: 'balbuzie-valutazione',
-    title: 'Valutazione degli aspetti sintomatologici della balbuzie',
-    docente: 'Dott.ssa Maria Silvia Mazzocchi',
-    group: 'specialist',
-    category: 'fluenza',
-    categoryLabel: 'Balbuzie & Fluenza',
-    focus: 'Inquadramento clinico delle disfluenze manifeste, frequenze e profili di fluenza verbale.',
-  },
-  {
-    id: 'balbuzie-covert',
-    title: 'Trattamento degli aspetti sintomatologici e degli aspetti Covert della balbuzie — età evolutiva',
-    docente: 'Dott.ssa Maria Silvia Mazzocchi',
-    group: 'specialist',
-    category: 'fluenza',
-    categoryLabel: 'Balbuzie & Fluenza',
-    focus: 'Intervento integrato su blocchi verbali, vissuti emotivi sommersi, evitamenti e alleanza con la famiglia.',
-  },
-  {
-    id: 'terapia-cluttering',
-    title: 'Terapia del Cluttering',
-    docente: 'Dott.ssa Roberta Perosa',
-    group: 'specialist',
-    category: 'fluenza',
-    categoryLabel: 'Balbuzie & Fluenza',
-    focus: 'Regolazione della velocità d\'eloquio, chiarezza articolatoria e monitoraggio comunicativo nel cluttering.',
-  },
-  {
-    id: 'sibilanti',
-    title: 'Interdentalizzazione e lateralizzazione dei fonemi sibilanti',
-    docente: 'Dott.ssa Chiara Castellani',
-    group: 'specialist',
-    category: 'fonologia',
-    categoryLabel: 'Fonologia & Metodo ARM',
-    focus: 'Correzione mirata delle distorsioni dei fonemi /s/ e /z/ in sinergia tra impostazione articolatoria e postura linguale.',
-  },
-  {
-    id: 'rotacismo',
-    title: 'Rotacismo',
-    docente: 'Dott.ssa Chiara Castellani',
-    group: 'specialist',
-    category: 'fonologia',
-    categoryLabel: 'Fonologia & Metodo ARM',
-    focus: 'Tecniche specifiche di facilitazione vibratoria, impostazione e consolidamento del fonema /r/.',
-  },
-  {
-    id: 'protocollo-miovocale',
-    title: 'Protocollo Miovocale',
-    docente: 'Dott.ssa Federica Avolio e Dott.ssa Milena D\'Aniello',
-    group: 'specialist',
-    category: 'voce-evolutiva',
-    categoryLabel: 'Voce & Età Evolutiva',
-    focus: 'Rieducazione miofunzionale applicata alla voce parlata, cantata e alla gestione del reflusso faringo-laringeo.',
-  },
+  // AREA DEL LINGUAGGIO
+  { id: 'disordine-fonologico', area: 'linguaggio', title: 'Il disordine fonologico: gli approcci di intervento', docente: 'Dott.ssa Caterina Apruzzese' },
+  { id: 'diagnosi-differenziale', area: 'linguaggio', title: 'La complessità della diagnosi differenziale e specificità di valutazione e trattamento nel disturbo fonetico-fonologico, disprassia verbale e disartria evolutiva', docente: 'Dott.ssa Caterina Apruzzese' },
+  { id: 'sibilanti', area: 'linguaggio', title: 'Interdentalizzazione e lateralizzazione dei fonemi sibilanti', docente: 'Dott.ssa Chiara Castellani' },
+  { id: 'rotacismo', area: 'linguaggio', title: 'Rotacismo', docente: 'Dott.ssa Chiara Castellani' },
+  { id: 'approccio-sillabico', area: 'linguaggio', title: 'Quando qualquadra non cosa: approccio sillabico al disordine fonologico', docente: 'Dott.ssa Lara Abram' },
+  { id: 'bambino-ipoacusico', area: 'linguaggio', title: 'La riabilitazione del bambino ipoacusico', docente: 'Dott.ssa Letizia Guerzoni' },
+  { id: 'tratti-motori', area: 'linguaggio', title: 'Tratti Motori Orali e Verbali', docente: 'Dott.ssa Giulia Tombari' },
+  { id: 'autismo-oggi', area: 'linguaggio', title: "Convegno Autismo Oggi: la presa in carico dei disturbi autistici dalla diagnosi precoce all'età adulta" },
+  // BALBUZIE
+  { id: 'balbuzie-valutazione', area: 'balbuzie', title: 'Valutazione degli aspetti sintomatologici della Balbuzie', docente: 'Dott.ssa Maria Silvia Mazzocchi' },
+  { id: 'balbuzie-overt', area: 'balbuzie', title: 'Trattamento degli aspetti Overt della Balbuzie', docente: 'Dott.ssa Maria Silvia Mazzocchi' },
+  { id: 'balbuzie-covert', area: 'balbuzie', title: 'Trattamento degli aspetti Covert della Balbuzie', docente: 'Dott.ssa Maria Silvia Mazzocchi' },
+  { id: 'terapia-cluttering', area: 'balbuzie', title: 'Terapia del Cluttering', docente: 'Dott.ssa Roberta Perosa' },
+  // AREA DEGLI APPRENDIMENTI
+  { id: 'arm', area: 'apprendimenti', title: 'Metodo ARM (Approccio Ritmico Motorio) — 0° - 1° - 2° Livello', docente: 'Dott. Lorenzo Coccia' },
+  { id: 'presa-in-carico-dsa', area: 'apprendimenti', title: 'La presa in carico multidisciplinare della persona con DSA', docente: 'Dott. Cesare Cornoldi e Dott. Carlo Aleci' },
+  // AREA MIOFUNZIONALE
+  { id: 'master-mof', area: 'miofunzionale', title: 'Master Universitario di I Livello in Motricità Oro-Facciale' },
+  { id: 'squilibrio-miofunzionale', area: 'miofunzionale', title: 'Valutazione e terapia dello squilibrio miofunzionale oro-facciale', docente: 'Dott.ssa Claudia Ferreira' },
+  { id: 'smile-house', area: 'miofunzionale', title: 'Convegno Ambulatorio Smile House sulle malformazioni cranio-facciali' },
+  // VOCE E REFLUSSO
+  { id: 'protocollo-miovocale', area: 'voce', title: 'Protocollo Miovocale', docente: 'Dott.ssa Federica Avolio e Dott.ssa Milena D\'Aniello' },
 ];
 
 export function AboutPage() {
@@ -279,48 +126,6 @@ export function AboutPage() {
           <blockquote className="manifesto-text">
             « {MANIFESTO_QUOTE} »
           </blockquote>
-        </div>
-      </FadeUp>
-
-      {/* ============================================ */}
-      {/* 3. AMBITI DI ALTA SPECIALIZZAZIONE CLINICA    */}
-      {/* ============================================ */}
-      <FadeUp as="section" className="specializations-section editorial-section">
-        <div className="section-intro">
-          <h2>Ambiti di Approfondimento &amp; Metodologia Clinica</h2>
-          <p className="section-intro-sub">
-            Dall'età evolutiva all'età adulta: interventi specialistici basati sulle evidenze per il distretto fono-articolatorio, miofunzionale e cognitivo.
-          </p>
-        </div>
-
-        <div className="specializations-grid">
-          {SPECIALIZATIONS.map((spec) => (
-            <FadeUp as="article" key={spec.title} className="spec-card card">
-              <div className="spec-header">
-                <div className="spec-icon-box">
-                  {spec.type === 'activity' && <Activity size={26} />}
-                  {spec.type === 'book' && <BookOpen size={26} />}
-                  {spec.type === 'heart' && <Heart size={26} />}
-                  {spec.type === 'sparkles' && <Sparkles size={26} />}
-                </div>
-                <div className="spec-titles">
-                  <h3>{spec.title}</h3>
-                  <span className="spec-subtitle">{spec.subtitle}</span>
-                </div>
-              </div>
-
-              <p className="spec-desc">{spec.desc}</p>
-
-              <div className="spec-tags">
-                {spec.tags.map((tag) => (
-                  <span key={tag} className="tag-chip">
-                    <CheckCircle2 size={13} />
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </FadeUp>
-          ))}
         </div>
       </FadeUp>
 
