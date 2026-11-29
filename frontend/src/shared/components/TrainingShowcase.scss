@@ -34,62 +34,250 @@
   }
 }
 
-.training-areas {
+/* Barra filtri Liquid Glass */
+.training-filter-bar {
   display: flex;
-  flex-direction: column;
-  gap: 28px;
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.training-area {
-  padding: 22px 26px;
-  border-radius: var(--radius-md);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  margin: 0 auto 30px;
+  max-width: 920px;
+  border-radius: 999px;
   background: var(--liquid-glass-bg);
   backdrop-filter: var(--liquid-glass-blur);
   -webkit-backdrop-filter: var(--liquid-glass-blur);
   border: 1px solid var(--liquid-glass-border);
   box-shadow: var(--liquid-glass-shadow);
 
-  .training-area-title {
-    font-size: 1.15rem;
-    margin: 0 0 14px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--border-subtle);
-    color: var(--accent-primary);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
   @media (max-width: 767px) {
-    padding: 18px 16px;
+    border-radius: var(--radius-md);
+    padding: 12px;
+    gap: 8px;
   }
 }
 
-.training-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
+.training-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 
-.training-item {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-
-  .course-title {
-    font-family: 'Fraunces', Georgia, serif;
-    font-size: 1.05rem;
-    font-weight: 600;
-    line-height: 1.4;
+  .pill-count {
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(124, 157, 142, 0.16);
     color: var(--text-primary);
   }
 
-  .course-docente {
-    font-size: 0.9rem;
+  &:hover {
+    color: var(--text-primary);
+    background: rgba(124, 157, 142, 0.12);
+    transform: translateY(-1px);
+  }
+
+  &.is-active {
+    background: var(--accent-primary);
+    color: #faf7f2;
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: 0 6px 16px -4px rgba(212, 106, 78, 0.42);
+
+    .pill-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #faf7f2;
+    }
+  }
+}
+
+/* Griglia Corsi */
+.training-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+
+  @media (max-width: 767px) {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.training-showcase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 22px 26px;
+  border-radius: var(--radius-md);
+  background: var(--liquid-glass-bg);
+  backdrop-filter: var(--liquid-glass-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-blur);
+  border: 1px solid var(--liquid-glass-border);
+  border-top: 3px solid var(--accent-secondary);
+  box-shadow: var(--liquid-glass-shadow);
+  transition: transform 0.24s ease, box-shadow 0.24s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 18px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--accent-secondary);
+    opacity: 0.75;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--liquid-glass-shadow-hover);
+  }
+
+  &.category-fonologia,
+  &.category-linguaggio {
+    border-top-color: #d46a4e;
+
+    &::before {
+      background: #d46a4e;
+    }
+  }
+
+  &.category-miofunzionale {
+    border-top-color: #4f8572;
+
+    &::before {
+      background: #4f8572;
+    }
+  }
+
+  &.category-fluenza,
+  &.category-balbuzie {
+    border-top-color: #a8649e;
+
+    &::before {
+      background: #a8649e;
+    }
+  }
+
+  &.category-apprendimenti {
+    border-top-color: #5b6ec9;
+
+    &::before {
+      background: #5b6ec9;
+    }
+  }
+
+  &.category-voce-evolutiva,
+  &.category-voce {
+    border-top-color: #c88a36;
+
+    &::before {
+      background: #c88a36;
+    }
+  }
+
+  .card-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    &.has-date {
+      background: rgba(212, 106, 78, 0.14);
+      border: 1px solid rgba(212, 106, 78, 0.28);
+      color: #a9492f;
+
+      body.dark-mode & {
+        background: rgba(212, 106, 78, 0.2);
+        color: #f3a992;
+      }
+    }
+
+    &.is-specialist {
+      background: rgba(124, 157, 142, 0.16);
+      border: 1px solid rgba(124, 157, 142, 0.3);
+      color: #285749;
+
+      body.dark-mode & {
+        background: rgba(124, 157, 142, 0.22);
+        color: #b4d9c9;
+      }
+    }
+  }
+
+  .category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    background: var(--bg-surface);
     color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+
+    svg {
+      color: var(--accent-secondary);
+      flex-shrink: 0;
+    }
+  }
+
+  .course-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.08rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.35;
+    margin: 0 0 8px;
+  }
+
+  .course-docente {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    margin-bottom: 8px;
+  }
+
+  .course-focus {
+    font-size: 0.91rem;
+    line-height: 1.58;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+}
+
+body.dark-mode {
+  .training-filter-pill {
+    .pill-count {
+      background: rgba(142, 175, 159, 0.22);
+    }
+
+    &:hover {
+      background: rgba(142, 175, 159, 0.16);
+    }
   }
 }
