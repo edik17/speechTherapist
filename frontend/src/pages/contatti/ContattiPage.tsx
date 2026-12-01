@@ -227,7 +227,7 @@ export function ContattiPage() {
           <div className="banner-text">
             <h3>Cerchi la posizione esatta e le indicazioni stradali delle strutture?</h3>
             <p>
-              Consulta le schede dettagliate delle 3 sedi operative (Ancona, Jesi, Sassoferrato) con mappe interattive Google Maps e navigazione GPS rapida.
+              Consulta le schede dettagliate delle 3 sedi operative (Ancona, Jesi, Sassoferrato) con mappe interattive OpenStreetMap e navigazione GPS rapida.
             </p>
           </div>
         </div>

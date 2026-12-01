@@ -13,19 +13,19 @@ const FAQS = [
       "No, per il primo colloquio conoscitivo e la valutazione logopedica privata non è strettamente necessaria l'impegnativa del pediatra o del medico curante. Tuttavia, è sempre molto utile portare con sé ogni eventuale referto o documento clinico pregresso.",
   },
   {
-    question: "Quanto dura una seduta logopedica?",
+    question: "Quanto dura una seduta o il percorso logopedico?",
     answer:
-      "La seduta clinica dura di norma 45 minuti. Tale durata è scientificamente considerata ottimale per mantenere alto l'ingaggio attentivo, specialmente nei bambini più piccoli, senza incorrere in affaticamento cognitivo.",
+      "La singola seduta di trattamento ha una durata standard compresa tra 45 minuti e 1 ora. La durata complessiva del percorso terapeutico è personalizzata e varia in base agli obiettivi concordati in fase di restituzione della valutazione e alla risposta individuale.",
   },
   {
-    question: "Svolgete consulenze o sedute online?",
+    question: "Si possono svolgere consulenze o sedute online?",
     answer:
-      "Sì, offro consulenze a distanza di parent-training per genitori e percorsi di riabilitazione vocale per adulti, previo colloquio di inquadramento e verifica dell'effettiva idoneità clinica alla telemedicina.",
+      "Sì per il primo colloquio anamnestico/conoscitivo, per gli incontri di monitoraggio con i genitori e per i raccordi con gli insegnanti e l'equipe scolastica. No per il trattamento diretto riabilitativo con i bambini, che richiede la presenza fisica in studio per l'efficacia delle stimolazioni fono-articolatorie e miofunzionali.",
   },
   {
-    question: "In cosa consiste esattamente la valutazione iniziale?",
+    question: "Come si articola la valutazione iniziale?",
     answer:
-      "La valutazione comprende un'anamnesi iniziale dettagliata, l'osservazione qualitativa e la somministrazione di test standardizzati e accreditati. Al termine viene rilasciata una relazione clinica con la restituzione degli esiti e l'eventuale proposta di un percorso personalizzato.",
+      "Osservazione clinica e somministrazione di test standardizzati, seguita da colloquio di restituzione con relazione scritta dettagliata.",
   },
   {
     question: "Come viene coinvolta la scuola nel percorso di un bambino?",
