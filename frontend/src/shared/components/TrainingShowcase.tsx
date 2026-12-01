@@ -72,7 +72,7 @@ export function TrainingShowcase({ courses, cvUrl }: TrainingShowcaseProps) {
     >
       <div className="section-intro">
         <h2 id="training-showcase-heading">
-          Formazione, Seminari &amp; Aggiornamento Continuo
+          Corsi di Formazione, Seminari &amp; Aggiornamento Continuo
         </h2>
 
         <p className="section-intro-sub">
