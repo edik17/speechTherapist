@@ -37,7 +37,7 @@ const SERVICES_EVOLUTIVA: ServiceItem[] = [
     id: 'apprendimento',
     category: 'evolutiva',
     categoryLabel: 'Età Evolutiva',
-    title: 'Apprendimento (DSA)',
+    title: 'Apprendimento',
     description:
       'Valutazione e potenziamento delle abilità di apprendimento (lettura, scrittura e calcolo).',
     iconType: 'book',
@@ -87,7 +87,7 @@ const SERVICES_ADULTI: ServiceItem[] = [
     categoryLabel: 'Età Adulta',
     title: 'Voce e Reflusso Faringo-Laringeo',
     description:
-      'Igiene vocale, educazione e riabilitazione della voce per noduli, polipi, sforzo fonatorio o supporto specifico a insegnanti, cantanti e professionisti della voce.',
+      'Igiene vocale, educazione e riabilitazione della voce in caso di reflusso Faringo-Laringeo.',
     iconType: 'mic',
   },
 ];
@@ -177,10 +177,7 @@ export function ServicesPage() {
               <User size={18} />
               <span>Età Adulta</span>
             </div>
-            <h2>Adulti &amp; Professionisti della Voce</h2>
-            <p>
-              Interventi mirati per la funzionalità dell'apparato fono-articolatorio, rieducazione miofunzionale occlusale e igiene vocale avanzata.
-            </p>
+            <h2>Adulti</h2>
           </div>
 
           <div className="services-grid">
@@ -208,9 +205,9 @@ export function ServicesPage() {
       {/* CTA Finale */}
       <FadeUp className="services-cta card">
         <div className="cta-text">
-          <h3>Desideri una valutazione o un consiglio specialistico?</h3>
+          <h3>Desideri una valutazione o un parere specialistico?</h3>
           <p>
-            Durante il primo colloquio analizzeremo le necessità specifiche e definiremo insieme gli obiettivi del percorso.
+            Durante il primo colloquio analizzeremo le necessità specifiche.
           </p>
         </div>
         <MatButton variant="raised" to="/contatti" className="cta-btn">
