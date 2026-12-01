@@ -143,46 +143,43 @@
     box-shadow: var(--liquid-glass-shadow-hover);
   }
 
-  &.category-fonologia,
   &.category-linguaggio {
-    border-top-color: #d46a4e;
+    border-top-color: var(--accent-primary);
 
     &::before {
-      background: #d46a4e;
+      background: var(--accent-primary);
     }
   }
 
   &.category-miofunzionale {
-    border-top-color: #4f8572;
+    border-top-color: var(--accent-secondary);
 
     &::before {
-      background: #4f8572;
+      background: var(--accent-secondary);
     }
   }
 
-  &.category-fluenza,
   &.category-balbuzie {
-    border-top-color: #a8649e;
+    border-top-color: #7E22CE;
 
     &::before {
-      background: #a8649e;
+      background: #7E22CE;
     }
   }
 
   &.category-apprendimenti {
-    border-top-color: #5b6ec9;
+    border-top-color: #2D5A4C;
 
     &::before {
-      background: #5b6ec9;
+      background: #2D5A4C;
     }
   }
 
-  &.category-voce-evolutiva,
   &.category-voce {
-    border-top-color: #c88a36;
+    border-top-color: #B86B43;
 
     &::before {
-      background: #c88a36;
+      background: #B86B43;
     }
   }
 

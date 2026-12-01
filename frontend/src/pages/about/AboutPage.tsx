@@ -18,26 +18,26 @@ const MANIFESTO_QUOTE =
 
 const TRAININGS: TrainingCourseItem[] = [
   // AREA DEL LINGUAGGIO
-  { id: 'disordine-fonologico', area: 'linguaggio', title: 'Il disordine fonologico: gli approcci di intervento', docente: 'Dott.ssa Caterina Apruzzese' },
-  { id: 'diagnosi-differenziale', area: 'linguaggio', title: 'La complessità della diagnosi differenziale e specificità di valutazione e trattamento nel disturbo fonetico-fonologico, disprassia verbale e disartria evolutiva', docente: 'Dott.ssa Caterina Apruzzese' },
+  { id: 'disordine-fonologico', area: 'linguaggio', date: '10–11 Gennaio 2026', title: 'Il disordine fonologico: gli approcci di intervento', docente: 'Dott.ssa Caterina Apruzzese' },
+  { id: 'diagnosi-differenziale', area: 'linguaggio', date: '2025', title: 'La complessità della diagnosi differenziale e specificità di valutazione e trattamento nel disturbo fonetico-fonologico, disprassia verbale e disartria evolutiva', docente: 'Dott.ssa Caterina Apruzzese' },
   { id: 'sibilanti', area: 'linguaggio', title: 'Interdentalizzazione e lateralizzazione dei fonemi sibilanti', docente: 'Dott.ssa Chiara Castellani' },
   { id: 'rotacismo', area: 'linguaggio', title: 'Rotacismo', docente: 'Dott.ssa Chiara Castellani' },
-  { id: 'approccio-sillabico', area: 'linguaggio', title: 'Quando qualquadra non cosa: approccio sillabico al disordine fonologico', docente: 'Dott.ssa Lara Abram' },
-  { id: 'bambino-ipoacusico', area: 'linguaggio', title: 'La riabilitazione del bambino ipoacusico', docente: 'Dott.ssa Letizia Guerzoni' },
-  { id: 'tratti-motori', area: 'linguaggio', title: 'Tratti Motori Orali e Verbali', docente: 'Dott.ssa Giulia Tombari' },
-  { id: 'autismo-oggi', area: 'linguaggio', title: "Convegno Autismo Oggi: la presa in carico dei disturbi autistici dalla diagnosi precoce all'età adulta" },
+  { id: 'approccio-sillabico', area: 'linguaggio', date: '2023', title: 'Quando qualquadra non cosa: approccio sillabico al disordine fonologico', docente: 'Dott.ssa Lara Abram' },
+  { id: 'bambino-ipoacusico', area: 'linguaggio', date: '4–5 Febbraio 2023', title: 'La riabilitazione del bambino ipoacusico', docente: 'Dott.ssa Letizia Guerzoni' },
+  { id: 'tratti-motori', area: 'linguaggio', date: '7, 14, 17 Settembre 2021', title: 'Tratti Motori Orali e Verbali', docente: 'Dott.ssa Giulia Tombari' },
+  { id: 'autismo-oggi', area: 'linguaggio', date: '27–28 Maggio 2022', title: "Convegno Autismo Oggi: la presa in carico dei disturbi autistici dalla diagnosi precoce all'età adulta" },
   // BALBUZIE
   { id: 'balbuzie-valutazione', area: 'balbuzie', title: 'Valutazione degli aspetti sintomatologici della Balbuzie', docente: 'Dott.ssa Maria Silvia Mazzocchi' },
   { id: 'balbuzie-overt', area: 'balbuzie', title: 'Trattamento degli aspetti Overt della Balbuzie', docente: 'Dott.ssa Maria Silvia Mazzocchi' },
   { id: 'balbuzie-covert', area: 'balbuzie', title: 'Trattamento degli aspetti Covert della Balbuzie', docente: 'Dott.ssa Maria Silvia Mazzocchi' },
   { id: 'terapia-cluttering', area: 'balbuzie', title: 'Terapia del Cluttering', docente: 'Dott.ssa Roberta Perosa' },
   // AREA DEGLI APPRENDIMENTI
-  { id: 'arm', area: 'apprendimenti', title: 'Metodo ARM (Approccio Ritmico Motorio) — 0° - 1° - 2° Livello', docente: 'Dott. Lorenzo Coccia' },
-  { id: 'presa-in-carico-dsa', area: 'apprendimenti', title: 'La presa in carico multidisciplinare della persona con DSA', docente: 'Dott. Cesare Cornoldi e Dott. Carlo Aleci' },
+  { id: 'arm', area: 'apprendimenti', date: 'Marzo – Aprile 2026', title: 'Metodo ARM (Approccio Ritmico Motorio) — 0° - 1° - 2° Livello', docente: 'Dott. Lorenzo Coccia' },
+  { id: 'presa-in-carico-dsa', area: 'apprendimenti', date: '2025', title: 'La presa in carico multidisciplinare della persona con DSA', docente: 'Dott. Cesare Cornoldi e Dott. Carlo Aleci' },
   // AREA MIOFUNZIONALE
-  { id: 'master-mof', area: 'miofunzionale', title: 'Master Universitario di I Livello in Motricità Oro-Facciale' },
-  { id: 'squilibrio-miofunzionale', area: 'miofunzionale', title: 'Valutazione e terapia dello squilibrio miofunzionale oro-facciale', docente: 'Dott.ssa Claudia Ferreira' },
-  { id: 'smile-house', area: 'miofunzionale', title: 'Convegno Ambulatorio Smile House sulle malformazioni cranio-facciali' },
+  { id: 'master-mof', area: 'miofunzionale', date: '2024–2025', title: 'Master Universitario di I Livello in Motricità Oro-Facciale' },
+  { id: 'squilibrio-miofunzionale', area: 'miofunzionale', date: '7–8 Settembre 2024', title: 'Valutazione e terapia dello squilibrio miofunzionale oro-facciale', docente: 'Dott.ssa Claudia Ferreira' },
+  { id: 'smile-house', area: 'miofunzionale', date: '4 Novembre 2022', title: 'Convegno Ambulatorio Smile House sulle malformazioni cranio-facciali' },
   // VOCE E REFLUSSO
   { id: 'protocollo-miovocale', area: 'voce', title: 'Protocollo Miovocale', docente: 'Dott.ssa Federica Avolio e Dott.ssa Milena D\'Aniello' },
 ];

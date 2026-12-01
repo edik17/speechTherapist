@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { FileText } from 'lucide-react';
+import { Calendar, FileText } from 'lucide-react';
 import './TrainingShowcase.scss';
 
 export type TrainingArea =
@@ -15,6 +15,7 @@ export interface TrainingCourseItem {
   id: string;
   title: string;
   docente?: string;
+  date?: string;
   area: TrainingArea;
 }
 
@@ -122,13 +123,21 @@ export function TrainingShowcase({ courses, cvUrl }: TrainingShowcaseProps) {
         })}
       </div>
 
-      {/* Griglia corsi (solo titolo e docente, senza tag né descrizioni) */}
+      {/* Griglia corsi (anno, titolo e docente, senza tag né descrizioni) */}
       <div className="training-showcase-grid">
         {filteredCourses.map((course) => (
           <article
             key={course.id}
             className={`training-showcase-card category-${course.area}`}
           >
+            {course.date && (
+              <div className="card-top-meta">
+                <span className="date-badge has-date">
+                  <Calendar size={13} />
+                  <span>{course.date}</span>
+                </span>
+              </div>
+            )}
             <h3 className="course-title">{course.title}</h3>
             {course.docente && (
               <span className="course-docente">{course.docente}</span>
