@@ -13,6 +13,7 @@ import { PageHero } from '../../app/components/PageHero';
 import { FacilityIdentityBanner } from '../../app/components/FacilityIdentityBanner';
 import { FadeUp } from '../../app/components/FadeUp';
 import { MatButton } from '../../app/components/MatButton';
+import { OsmMap } from '../../app/components/OsmMap';
 import './SediPage.scss';
 
 export interface SedeLocation {
@@ -28,7 +29,8 @@ export interface SedeLocation {
   role: string;
   focus?: string;
   desc?: string;
-  mapEmbedUrl: string;
+  lat: number;
+  lng: number;
   osmUrl: string;
 }
 
@@ -44,7 +46,8 @@ const SEDI: SedeLocation[] = [
     hours: '09:00 - 20:00',
     dayIndices: [2, 5],
     role: 'Logopedista in Equipe Multidisciplinare',
-    mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=13.5020%2C43.5649%2C13.5120%2C43.5709&layer=mapnik&marker=43.5679%2C13.5070',
+    lat: 43.5679,
+    lng: 13.5070,
     osmUrl: 'https://www.openstreetmap.org/?mlat=43.5679&mlon=13.5070#map=17/43.5679/13.5070',
   },
   {
@@ -57,7 +60,8 @@ const SEDI: SedeLocation[] = [
     hours: '09:00 - 20:00',
     dayIndices: [3],
     role: 'Logopedista Clinica Referente',
-    mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=13.2384%2C43.5152%2C13.2484%2C43.5212&layer=mapnik&marker=43.5182%2C13.2434',
+    lat: 43.5182,
+    lng: 13.2434,
     osmUrl: 'https://www.openstreetmap.org/?mlat=43.5182&mlon=13.2434#map=17/43.5182/13.2434',
   },
   {
@@ -70,7 +74,8 @@ const SEDI: SedeLocation[] = [
     hours: '09:00 - 20:00',
     dayIndices: [1, 4],
     role: 'Logopedista Titolare del Servizio',
-    mapEmbedUrl: 'https://www.openstreetmap.org/export/embed.html?bbox=12.8514%2C43.4232%2C12.8614%2C43.4292&layer=mapnik&marker=43.4262%2C12.8564',
+    lat: 43.4262,
+    lng: 12.8564,
     osmUrl: 'https://www.openstreetmap.org/?mlat=43.4262&mlon=12.8564#map=17/43.4262/12.8564',
   },
 ];
@@ -146,13 +151,13 @@ export function SediPage() {
                 </div>
               </div>
 
-              {/* Mappa OpenStreetMap Interattiva */}
+              {/* Mappa OpenStreetMap Interattiva (Leaflet) */}
               <div className="sede-map-wrapper">
-                <iframe
-                  title={`Mappa OpenStreetMap - ${sede.city} - ${sede.facility}`}
-                  src={sede.mapEmbedUrl}
-                  className="sede-map-iframe"
-                  referrerPolicy="no-referrer-when-downgrade"
+                <OsmMap
+                  lat={sede.lat}
+                  lng={sede.lng}
+                  title={`${sede.city} — ${sede.facilityName}`}
+                  address={sede.address}
                 />
               </div>
 

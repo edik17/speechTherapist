@@ -144,6 +144,8 @@
 
   .sede-map-wrapper {
     position: relative;
+    z-index: 1;
+    isolation: isolate;
     width: 100%;
     height: 210px;
     border-radius: var(--radius-md);
