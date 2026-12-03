@@ -1,9 +1,9 @@
 import React from 'react';
 import { HelpCircle, MessageSquare } from 'lucide-react';
-import { PageHero } from '../../shared/components/PageHero';
-import { FadeUp } from '../../shared/directives/FadeUp';
-import { MatAccordion, MatExpansionPanel, MatExpansionPanelHeader, MatPanelTitle } from '../../shared/ui/MatAccordion';
-import { MatButton } from '../../shared/ui/MatButton';
+import { PageHero } from '../../app/components/PageHero';
+import { FadeUp } from '../../app/components/FadeUp';
+import { MatAccordion, MatExpansionPanel, MatExpansionPanelHeader, MatPanelTitle } from '../../app/components/MatAccordion';
+import { MatButton } from '../../app/components/MatButton';
 import './FaqPage.scss';
 
 const FAQS = [

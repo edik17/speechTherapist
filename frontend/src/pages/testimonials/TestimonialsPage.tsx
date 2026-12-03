@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Swiper from 'swiper/bundle';
 import { Star, Quote, ExternalLink } from 'lucide-react';
-import { FadeUp } from '../../shared/directives/FadeUp';
+import { FadeUp } from '../../app/components/FadeUp';
 import { toSafeHttpsUrl } from '../../shared/utils/url';
 import { testimonialsService } from '../../core/services/testimonials.service';
 import { Testimonial, GoogleReviewsSummary } from '../../core/models/testimonial.model';

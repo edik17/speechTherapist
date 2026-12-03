@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import {
   Heart,
   CalendarCheck,
@@ -7,10 +7,10 @@ import {
   FileText,
   Quote,
 } from 'lucide-react';
-import { PageHero } from '../../shared/components/PageHero';
-import { TrainingShowcase, TrainingCourseItem } from '../../shared/components/TrainingShowcase';
-import { FadeUp } from '../../shared/directives/FadeUp';
-import { MatButton } from '../../shared/ui/MatButton';
+import { PageHero } from '../../app/components/PageHero';
+import { TrainingShowcase, TrainingCourseItem } from '../../app/components/TrainingShowcase';
+import { FadeUp } from '../../app/components/FadeUp';
+import { MatButton } from '../../app/components/MatButton';
 import './AboutPage.scss';
 
 const MANIFESTO_QUOTE =

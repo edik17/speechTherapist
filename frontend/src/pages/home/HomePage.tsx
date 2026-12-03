@@ -14,8 +14,8 @@ import {
   Users,
   FileText,
 } from 'lucide-react';
-import { FadeUp } from '../../shared/directives/FadeUp';
-import { MatButton } from '../../shared/ui/MatButton';
+import { FadeUp } from '../../app/components/FadeUp';
+import { MatButton } from '../../app/components/MatButton';
 import { toSafeHttpsUrl } from '../../shared/utils/url';
 import { testimonialsService } from '../../core/services/testimonials.service';
 import { Testimonial, GoogleReviewsSummary } from '../../core/models/testimonial.model';

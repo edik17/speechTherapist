@@ -10,8 +10,8 @@ import {
   User,
   Sparkles,
 } from 'lucide-react';
-import { FadeUp } from '../../shared/directives/FadeUp';
-import { MatButton } from '../../shared/ui/MatButton';
+import { FadeUp } from '../../app/components/FadeUp';
+import { MatButton } from '../../app/components/MatButton';
 import './ServicesPage.scss';
 
 export interface ServiceItem {

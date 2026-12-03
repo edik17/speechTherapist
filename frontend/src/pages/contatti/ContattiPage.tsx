@@ -10,11 +10,11 @@ import {
   Calendar,
   ArrowRight,
 } from 'lucide-react';
-import { FadeUp } from '../../shared/directives/FadeUp';
-import { MatFormField, MatInput, MatTextarea, MatSelect } from '../../shared/ui/MatFormField';
-import { MatCheckbox } from '../../shared/ui/MatCheckbox';
-import { MatButton } from '../../shared/ui/MatButton';
-import { matSnackBar } from '../../shared/ui/MatSnackBar';
+import { FadeUp } from '../../app/components/FadeUp';
+import { MatFormField, MatInput, MatTextarea, MatSelect } from '../../app/components/MatFormField';
+import { MatCheckbox } from '../../app/components/MatCheckbox';
+import { MatButton } from '../../app/components/MatButton';
+import { matSnackBar } from '../../app/components/MatSnackBar';
 import './ContattiPage.scss';
 
 const WEEKLY_SCHEDULE = [

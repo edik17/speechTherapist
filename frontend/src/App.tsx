@@ -1,9 +1,9 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import { Sun, Moon, CalendarCheck } from 'lucide-react';
-import { MatSnackBarContainer } from './shared/ui/MatSnackBar';
-import { SeasonalOverlay, SeasonType } from './shared/components/SeasonalOverlay';
-import { SeasonalControl } from './shared/components/SeasonalControl';
+import { MatSnackBarContainer } from './app/components/MatSnackBar';
+import { SeasonalOverlay, SeasonType } from './app/components/SeasonalOverlay';
+import { SeasonalControl } from './app/components/SeasonalControl';
 import './App.scss';
 
 // Scroll to top and title update on navigation

@@ -12,10 +12,10 @@ import {
   ChevronRight,
   Presentation,
 } from 'lucide-react';
-import { FadeUp } from '../../shared/directives/FadeUp';
-import { StudioPhotoShowcase, StudioPhotoItem } from '../../shared/components/StudioPhotoShowcase';
-import { ThesisBookReader } from '../../shared/components/ThesisBookReader';
-import { MatButton } from '../../shared/ui/MatButton';
+import { FadeUp } from '../../app/components/FadeUp';
+import { StudioPhotoShowcase, StudioPhotoItem } from '../../app/components/StudioPhotoShowcase';
+import { ThesisBookReader } from '../../app/components/ThesisBookReader';
+import { MatButton } from '../../app/components/MatButton';
 import { blogService } from '../../core/services/blog.service';
 import { Article, ArticleCategory } from '../../core/models/article.model';
 import './BlogPage.scss';

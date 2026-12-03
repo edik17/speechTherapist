@@ -1,5 +1,5 @@
 import React from 'react';
-import { FadeUp } from '../directives/FadeUp';
+import { FadeUp } from './FadeUp';
 import './StudioPhotoShowcase.scss';
 
 export interface StudioPhotoItem {

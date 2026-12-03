@@ -9,10 +9,10 @@ import {
   Building2,
   ArrowRight,
 } from 'lucide-react';
-import { PageHero } from '../../shared/components/PageHero';
-import { FacilityIdentityBanner } from '../../shared/components/FacilityIdentityBanner';
-import { FadeUp } from '../../shared/directives/FadeUp';
-import { MatButton } from '../../shared/ui/MatButton';
+import { PageHero } from '../../app/components/PageHero';
+import { FacilityIdentityBanner } from '../../app/components/FacilityIdentityBanner';
+import { FadeUp } from '../../app/components/FadeUp';
+import { MatButton } from '../../app/components/MatButton';
 import './SediPage.scss';
 
 export interface SedeLocation {
