@@ -104,7 +104,7 @@ export function BlogPage() {
           </Link>
         </nav>
 
-        <header className="article-header">
+        <div className="article-header">
           <div className="category-meta">
             <span className={getBadgeClass(currentArticle.category)}>
               {currentArticle.category}
@@ -131,7 +131,7 @@ export function BlogPage() {
               <span>{currentArticle.authorRole}</span>
             </div>
           </div>
-        </header>
+        </div>
 
         {/* LIBRO INTERATTIVO SFOGLIABILE IN 3D */}
         <ThesisBookReader

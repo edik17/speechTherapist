@@ -104,13 +104,19 @@ function requireClinicalAccess(req, res, next) {
   return next();
 }
 
+const fs = require("fs");
+const path = require("path");
 const contactRoutes = require("./routes/contactRoutes"); 
 const reviewRoutes = require("./routes/reviewRoutes");
-const clinicalRoutes = require("./routes/clinicalRoutes");
 
 app.use("/api/contacts", contactRoutes);
 app.use("/api/reviews", reviewRoutes);
-app.use("/api/clinical", requireClinicalAccess, clinicalRoutes);
+
+const clinicalRoutesPath = path.join(__dirname, "routes", "clinicalRoutes.js");
+if (fs.existsSync(clinicalRoutesPath)) {
+  const clinicalRoutes = require("./routes/clinicalRoutes");
+  app.use("/api/clinical", requireClinicalAccess, clinicalRoutes);
+}
 
 // Gestione rotte non trovate
 app.use((req, res) => {

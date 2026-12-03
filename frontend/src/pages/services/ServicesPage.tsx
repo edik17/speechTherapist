@@ -97,7 +97,7 @@ export function ServicesPage() {
 
   return (
     <FadeUp as="section" className="services-page">
-      <header className="services-header">
+      <div className="services-header">
         <h1>Di cosa mi occupo</h1>
         <p>
           Percorsi terapeutici personalizzati, basati sulle evidenze scientifiche e progettati nel rispetto dei tempi e dei bisogni di ciascuno.
@@ -136,7 +136,7 @@ export function ServicesPage() {
             <span>Età Adulta</span>
           </button>
         </div>
-      </header>
+      </div>
 
       {/* SEZIONE 1: ETÀ EVOLUTIVA */}
       {(filter === 'all' || filter === 'evolutiva') && (

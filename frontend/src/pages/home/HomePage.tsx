@@ -195,7 +195,7 @@ export function HomePage() {
           <div className="video-player-wrapper">
             <video
               controls
-              preload="metadata"
+              preload="none"
               poster="/assets/videos/intervista-eleonora-poster.jpg?v=3"
               className="interview-video"
             >

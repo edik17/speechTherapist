@@ -14,6 +14,7 @@ const TestimonialsPage = React.lazy(() => import('./pages/testimonials/Testimoni
 const FaqPage = React.lazy(() => import('./pages/faq/FaqPage').then(m => ({ default: m.FaqPage })));
 const SediPage = React.lazy(() => import('./pages/sedi/SediPage').then(m => ({ default: m.SediPage })));
 const ContattiPage = React.lazy(() => import('./pages/contatti/ContattiPage').then(m => ({ default: m.ContattiPage })));
+const PrivacyPage = React.lazy(() => import('./pages/privacy/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -30,6 +31,7 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/:slug" element={<BlogPage />} />
           <Route path="testimonianze" element={<TestimonialsPage />} />
+          <Route path="privacy" element={<PrivacyPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

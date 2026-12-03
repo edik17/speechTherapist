@@ -41,7 +41,6 @@ export function StudioPhotoShowcase({
                 src={photo.src}
                 alt={photo.alt}
                 className="showcase-photo"
-                loading="lazy"
               />
             </div>
             <div className="showcase-card-body">

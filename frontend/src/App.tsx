@@ -32,6 +32,8 @@ export function ScrollToTopAndTitle() {
       document.title = 'Tesi & Approfondimento – Logopedista';
     } else if (pathname === '/blog') {
       document.title = 'Le mie tesi – Logopedista';
+    } else if (pathname === '/privacy') {
+      document.title = 'Privacy & GDPR – Dott.ssa Eleonora Mariotti';
     } else if (pathname === '/testimonianze') {
       document.title = 'Cosa dicono di me – Logopedista';
     } else {
@@ -319,6 +321,7 @@ export default function App() {
             <Link to="/blog" onClick={scrollToTop}>Le mie tesi</Link>
             <Link to="/testimonianze" onClick={scrollToTop}>Testimonianze</Link>
             <Link to="/faq" onClick={scrollToTop}>FAQ</Link>
+            <Link to="/privacy" onClick={scrollToTop}>Privacy &amp; GDPR</Link>
           </div>
 
           <div className="footer-links-col">

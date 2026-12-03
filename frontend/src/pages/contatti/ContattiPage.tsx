@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import confetti from 'canvas-confetti';
 import {
   Phone,
@@ -160,7 +160,7 @@ export function ContattiPage() {
 
   return (
     <div className="contact-editorial-container">
-      <FadeUp as="header" className="contact-header">
+      <FadeUp as="div" className="contact-header">
         <h1>Contatti &amp; Ricevimento</h1>
         <p className="contact-lead">
           Ricevo su appuntamento ad <strong>Ancona</strong>, <strong>Jesi</strong> e <strong>Sassoferrato</strong>. Contattami per informazioni, consulenze o per fissare un primo colloquio conoscitivo.
@@ -398,7 +398,15 @@ export function ContattiPage() {
                   }}
                 >
                   <span className="privacy-label">
-                    Dichiaro di aver letto l'informativa e acconsento al trattamento dei dati personali secondo il <strong>GDPR</strong> per la gestione della richiesta. *
+                    Dichiaro di aver letto l'
+                    <Link
+                      to="/privacy"
+                      style={{ color: 'var(--accent-primary)', fontWeight: 700, textDecoration: 'underline' }}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      informativa sulla privacy (GDPR)
+                    </Link>
+                    {' '}e acconsento al trattamento dei dati personali per la gestione della richiesta. *
                   </span>
                 </MatCheckbox>
                 {privacyError && <div className="privacy-error">{privacyError}</div>}

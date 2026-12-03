@@ -441,16 +441,16 @@ export const ThesisBookReader: React.FC<ThesisBookReaderProps> = ({
 
     return (
       <div className="book-content-page">
-        <header className="book-page-header">
+        <div className="book-page-header">
           <span className="running-title">{page.sectionLabel}</span>
-        </header>
+        </div>
         <div
           className={`book-page-body ${page.hasDropCap ? 'has-drop-cap' : ''}`}
           dangerouslySetInnerHTML={{ __html: page.htmlChunks.join('') }}
         />
-        <footer className="book-page-footer">
+        <div className="book-page-footer">
           <span className="folio-mark">{page.pageNumber}</span>
-        </footer>
+        </div>
       </div>
     );
   };
