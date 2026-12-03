@@ -94,16 +94,15 @@
   }
 
   .schedule-meta-box {
-    background: linear-gradient(135deg, #EEE4FA 0%, #F5EBE6 100%);
-    border: 1.5px solid rgba(126, 34, 206, 0.32);
-    border-left: 4px solid #7E22CE;
+    background: rgba(124, 157, 142, 0.12);
+    border: 1px solid rgba(124, 157, 142, 0.32);
+    border-left: 4px solid #2D5A4C;
     border-radius: var(--radius-sm);
     padding: 12px 15px;
     margin-bottom: 16px;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    box-shadow: 0 4px 12px rgba(91, 33, 182, 0.08);
 
     .schedule-row {
       display: flex;
@@ -114,7 +113,7 @@
       color: #182C27;
 
       svg {
-        color: #7E22CE;
+        color: #2D5A4C;
         flex-shrink: 0;
       }
 
@@ -125,15 +124,15 @@
     }
 
     body.dark-mode & {
-      background: rgba(126, 34, 206, 0.22);
-      border-color: rgba(216, 180, 254, 0.4);
-      border-left: 4px solid #C084FC;
+      background: rgba(142, 175, 159, 0.18);
+      border-color: rgba(163, 201, 184, 0.35);
+      border-left: 4px solid #8EAF9F;
 
       .schedule-row {
         color: #FAF7F2;
 
         svg {
-          color: #D8B4FE;
+          color: #A8D5C2;
         }
 
         strong {

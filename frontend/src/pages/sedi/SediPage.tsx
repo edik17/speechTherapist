@@ -152,7 +152,6 @@ export function SediPage() {
                   title={`Mappa OpenStreetMap - ${sede.city} - ${sede.facility}`}
                   src={sede.mapEmbedUrl}
                   className="sede-map-iframe"
-                  loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                 />
               </div>

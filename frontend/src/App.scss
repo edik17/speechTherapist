@@ -1,7 +1,9 @@
 .navbar-wrapper {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 1200;
+  transform: translateZ(0);
+  isolation: isolate;
   background: var(--toolbar-bg);
   backdrop-filter: blur(26px) saturate(210%) brightness(1.04);
   -webkit-backdrop-filter: blur(26px) saturate(210%) brightness(1.04);

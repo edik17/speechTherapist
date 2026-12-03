@@ -104,9 +104,11 @@ export function ServicesPage() {
         </p>
 
         {/* Switch / Filtro per Età */}
-        <div className="services-filter-tabs" role="tablist">
+        <div className="services-filter-tabs" role="tablist" aria-label="Filtra servizi per fascia d'età">
           <button
             type="button"
+            role="tab"
+            aria-selected={filter === 'all'}
             className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
             onClick={() => setFilter('all')}
           >
@@ -115,6 +117,8 @@ export function ServicesPage() {
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={filter === 'evolutiva'}
             className={`filter-btn ${filter === 'evolutiva' ? 'active' : ''}`}
             onClick={() => setFilter('evolutiva')}
           >
@@ -123,6 +127,8 @@ export function ServicesPage() {
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={filter === 'adulta'}
             className={`filter-btn ${filter === 'adulta' ? 'active' : ''}`}
             onClick={() => setFilter('adulta')}
           >

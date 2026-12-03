@@ -100,14 +100,6 @@ export function ContattiPage() {
 
     setIsSubmitting(true);
 
-    try {
-      confetti({
-        particleCount: 90,
-        spread: 70,
-        origin: { y: 0.6 },
-      });
-    } catch (e) {}
-
     const isLocal =
       typeof window !== 'undefined' &&
       (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
@@ -126,6 +118,14 @@ export function ContattiPage() {
       }
       await response.json();
 
+      try {
+        confetti({
+          particleCount: 90,
+          spread: 70,
+          origin: { y: 0.6 },
+        });
+      } catch (e) {}
+
       setIsSubmitting(false);
       matSnackBar.open('Grazie per averci scritto! Ti risponderemo al più presto. 📩', 'Chiudi');
       setFormData({
@@ -141,11 +141,11 @@ export function ContattiPage() {
       setIsSubmitting(false);
       console.warn('Backend offline o errore di rete. Avvio fallback email:', error);
       matSnackBar.open(
-        'Grazie! Se preferisci, ti abbiamo preparato anche l\'email precompilata.',
+        'Invio automatico non disponibile al momento. Abbiamo aperto la tua app email con il testo precompilato; i tuoi dati restano qui nel modulo.',
         'OK'
       );
 
-      // Fallback email precompilata
+      // Fallback email precompilata senza cancellare i campi compilati
       const subject = encodeURIComponent(`Richiesta di contatto da ${formData.nome} - Sede: ${formData.sede}`);
       const body = encodeURIComponent(
         `Nome e Cognome: ${formData.nome}\nEmail: ${formData.email}\nSede scelta: ${formData.sede}\n\nMessaggio:\n${formData.messaggio}`
@@ -155,16 +155,6 @@ export function ContattiPage() {
         '_blank',
         'noopener,noreferrer'
       );
-
-      setFormData({
-        nome: '',
-        email: '',
-        sede: 'Ancona',
-        messaggio: '',
-        privacyAccepted: false,
-        website: '',
-      });
-      setTouched({});
     }
   };
 
