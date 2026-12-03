@@ -235,7 +235,7 @@ export function BlogPage() {
         )}
 
         {/* TAGS DELL'ARTICOLO */}
-        <footer className="article-footer">
+        <div className="article-footer">
           <div className="article-tags">
             {currentArticle.tags.map((tag) => (
               <span key={tag} className="tag-chip">
@@ -264,7 +264,7 @@ export function BlogPage() {
               </MatButton>
             </div>
           </div>
-        </footer>
+        </div>
       </FadeUp>
     );
   }

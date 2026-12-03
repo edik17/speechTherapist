@@ -20,7 +20,7 @@ export function PrivacyPage() {
         <p>
           <strong>Dott.ssa Eleonora Mariotti</strong> — Logopedista (P.IVA 02062460429)<br />
           Iscritta all’Albo TSRM-PSTRP AN-AP-FM-MC n. 415<br />
-          Email di contatto: <a href="mailto:mariotti.eleonora14@gmail.com">mariotti.eleonora14@gmail.com</a> · Tel: <a href="tel:+393661460520">+39 366 146 0520</a>
+          Email di contatto: <a href="mailto:mariotti.eleonora14@gmail.com" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 600 }}>mariotti.eleonora14@gmail.com</a> · Tel: <a href="tel:+393661460520" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 600 }}>+39 366 146 0520</a>
         </p>
 
         <h3>Finalità e base giuridica</h3>
@@ -36,7 +36,7 @@ export function PrivacyPage() {
         <h3>Diritti dell’interessato</h3>
         <p>
           Ai sensi degli artt. 15–22 del GDPR, puoi richiedere in qualsiasi momento l’accesso, la rettifica, la cancellazione o la limitazione del trattamento dei tuoi dati scrivendo a{' '}
-          <a href="mailto:mariotti.eleonora14@gmail.com">mariotti.eleonora14@gmail.com</a>.
+          <a href="mailto:mariotti.eleonora14@gmail.com" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 600 }}>mariotti.eleonora14@gmail.com</a>.
         </p>
 
         <div style={{ marginTop: 24 }}>

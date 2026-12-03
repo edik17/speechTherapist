@@ -412,9 +412,9 @@ export const ThesisBookReader: React.FC<ThesisBookReaderProps> = ({
             <strong className="author-name">{author}</strong>
             {authorRole && <span className="author-role">{authorRole}</span>}
           </div>
-          <footer className="book-page-footer">
+          <div className="book-page-footer">
             <span className="folio-mark">I</span>
-          </footer>
+          </div>
         </div>
       );
     }
@@ -432,9 +432,9 @@ export const ThesisBookReader: React.FC<ThesisBookReaderProps> = ({
           </p>
           <div className="colophon-rule" aria-hidden="true"></div>
           <span className="colophon-signature">{author}</span>
-          <footer className="book-page-footer">
+          <div className="book-page-footer">
             <span className="folio-mark">{page.pageNumber}</span>
-          </footer>
+          </div>
         </div>
       );
     }
