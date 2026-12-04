@@ -198,8 +198,16 @@ export function HomePage() {
               preload="none"
               poster="/assets/videos/intervista-eleonora-poster.jpg?v=3"
               className="interview-video"
+              aria-label="Video intervista radiofonica Story Time su Canale Italia alla Dott.ssa Eleonora Mariotti"
             >
               <source src="/assets/videos/intervista-eleonora.mp4" type="video/mp4" />
+              <track
+                kind="captions"
+                src="/assets/videos/intervista-eleonora.vtt"
+                srcLang="it"
+                label="Italiano"
+                default
+              />
               Il tuo browser non supporta la riproduzione video HTML5.
             </video>
           </div>
@@ -208,6 +216,17 @@ export function HomePage() {
             <p className="video-quote">
               «Parlare di logopedia significa innanzitutto parlare di relazione, accoglienza e valorizzazione della persona.»
             </p>
+            <details className="video-transcript">
+              <summary>Leggi la trascrizione completa dell'intervista</summary>
+              <div className="transcript-body">
+                <p><strong>Gianluca (Story Time – Canale Italia):</strong> Ben ritrovati amici di Story Time! Diamo subito il benvenuto a Eleonora Mariotti. Raccontaci un po' chi sei e di che cosa ti occupi nella tua attività da logopedista.</p>
+                <p><strong>Dott.ssa Eleonora Mariotti:</strong> Mi sono laureata nel 2022 presso l'Università Politecnica delle Marche e mi sono poi specializzata con un master in motricità orofacciale. Attualmente lavoro nella provincia di Ancona e mi dedico prevalentemente all'età evolutiva, lavorando con i bambini a 360 gradi: dai disturbi comunicativo-linguistici anche nei più piccolini, alle difficoltà e disturbi di apprendimento, fino alla valutazione e riabilitazione delle funzioni orali (come deglutizione, respirazione e muscolatura).</p>
+                <p><strong>Gianluca:</strong> Di che cosa si occupa concretamente un logopedista e quali sono i falsi miti più diffusi?</p>
+                <p><strong>Dott.ssa Eleonora Mariotti:</strong> Il logopedista è un professionista sanitario che lavora con persone di ogni età, dai neonati all'età geriatrica (ad esempio riabilitazione post-ictus, traumi o malattie neurodegenerative), non solo con i bambini e non solo sui disturbi del linguaggio, ma anche su lettura, scrittura, calcolo, voce e funzioni orali. Un altro falso mito è il «tanto prima o poi parlerà»: chiedere una consulenza presto non è mai tempo perso e può fare una grande differenza, sempre nel rispetto dei tempi di ciascun bambino.</p>
+                <p><strong>Gianluca:</strong> Cosa ti ha spinto a diventare logopedista e quanto conta la relazione rispetto alla tecnica?</p>
+                <p><strong>Dott.ssa Eleonora Mariotti:</strong> Fin da piccola ho avuto un'inclinazione verso il mondo dell'infanzia, unita alla mia esperienza personale con la logopedia e alla consapevolezza dell'importanza della comunicazione. Tecnica e relazione sono due facce della stessa medaglia: l'alleanza terapeutica unisce paziente, terapista e famiglia in un legame di fiducia, rispetto e ascolto privo di giudizio, per progettare un intervento davvero su misura.</p>
+              </div>
+            </details>
           </div>
         </FadeUp>
       </FadeUp>

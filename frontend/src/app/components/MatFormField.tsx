@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 
 interface MatFormFieldProps {
   label: string;
@@ -14,6 +14,31 @@ export function MatFormField({
   children,
 }: MatFormFieldProps) {
   const [isFocused, setIsFocused] = useState(false);
+  const generatedId = useId();
+  const errorId = `${generatedId}-error`;
+
+  let fieldId = generatedId;
+  let enhancedChildren = children;
+
+  if (React.isValidElement<Record<string, unknown>>(children)) {
+    const existingId = typeof children.props.id === 'string' ? children.props.id : undefined;
+    fieldId = existingId || generatedId;
+    const existingDescribedBy =
+      typeof children.props['aria-describedby'] === 'string'
+        ? children.props['aria-describedby']
+        : undefined;
+    const describedBy = error
+      ? existingDescribedBy
+        ? `${existingDescribedBy} ${errorId}`
+        : errorId
+      : existingDescribedBy;
+
+    enhancedChildren = React.cloneElement(children, {
+      id: fieldId,
+      'aria-invalid': error ? true : children.props['aria-invalid'],
+      ...(describedBy ? { 'aria-describedby': describedBy } : {}),
+    });
+  }
 
   return (
     <div
@@ -25,6 +50,7 @@ export function MatFormField({
       style={{ display: 'flex', flexDirection: 'column', width: '100%', marginBottom: 16 }}
     >
       <label
+        htmlFor={fieldId}
         className="mat-mdc-floating-label"
         style={{
           fontSize: '0.88rem',
@@ -55,11 +81,12 @@ export function MatFormField({
           transition: 'all 0.2s ease',
         }}
       >
-        {children}
+        {enhancedChildren}
       </div>
 
       {error && (
         <span
+          id={errorId}
           className="mat-error"
           role="alert"
           style={{

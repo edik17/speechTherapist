@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense } from 'react';
+import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { NavLink, Link, Outlet, useLocation } from 'react-router-dom';
 import { Sun, Moon, CalendarCheck } from 'lucide-react';
 import { MatSnackBarContainer } from './app/components/MatSnackBar';
@@ -48,11 +48,30 @@ export default function App() {
   const [open, setOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [season, setSeason] = useState<SeasonType>('off');
+  const hamburgerBtnRef = useRef<HTMLButtonElement | null>(null);
+  const mobileMenuRef = useRef<HTMLDivElement | null>(null);
   const year = new Date().getFullYear();
 
   const handleSeasonChange = (nextSeason: SeasonType) => {
     setSeason(nextSeason);
   };
+
+  useEffect(() => {
+    if (!open) return;
+
+    const firstLink = mobileMenuRef.current?.querySelector<HTMLElement>('a, button');
+    firstLink?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        hamburgerBtnRef.current?.focus();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -91,6 +110,9 @@ export default function App() {
 
   return (
     <div className="app-container">
+      <a href="#main-content" className="skip-link">
+        Salta al contenuto principale
+      </a>
       <SeasonalOverlay season={season} />
       <SeasonalControl season={season} onChange={handleSeasonChange} />
       <ScrollToTopAndTitle />
@@ -212,11 +234,12 @@ export default function App() {
             </button>
 
             <button
+              ref={hamburgerBtnRef}
               type="button"
               className="hamburger-btn"
               onClick={() => setOpen(!open)}
               aria-expanded={open}
-              aria-label="Apri menu di navigazione"
+              aria-label={open ? 'Chiudi menu di navigazione' : 'Apri menu di navigazione'}
             >
               <span className={`bar ${open ? 'open' : ''}`}></span>
               <span className={`bar ${open ? 'open' : ''}`}></span>
@@ -227,7 +250,7 @@ export default function App() {
 
         {/* Mobile drawer con transizione fluida */}
         {open && (
-          <div className="mobile-menu-drawer" role="dialog" aria-modal="true" aria-label="Menu da mobile">
+          <div ref={mobileMenuRef} className="mobile-menu-drawer" role="dialog" aria-modal="true" aria-label="Menu da mobile">
             <NavLink
               to="/"
               end

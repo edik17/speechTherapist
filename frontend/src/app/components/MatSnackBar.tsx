@@ -51,6 +51,8 @@ export function MatSnackBarContainer() {
   return (
     <div
       className="mat-mdc-snack-bar-container custom-snackbar"
+      role="status"
+      aria-live="polite"
       style={{
         position: 'fixed',
         bottom: 24,

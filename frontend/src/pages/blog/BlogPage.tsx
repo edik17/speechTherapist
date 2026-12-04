@@ -151,7 +151,7 @@ export function BlogPage() {
                 <Presentation size={24} />
               </div>
               <div>
-                <h3>Slide Ufficiali della Discussione di Tesi</h3>
+                <h2>Slide Ufficiali della Discussione di Tesi</h2>
                 <p>Sfoglia la presentazione proiettata in sede di commissione accademica o scarica il file completo.</p>
               </div>
             </div>

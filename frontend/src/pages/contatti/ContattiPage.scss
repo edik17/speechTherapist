@@ -474,8 +474,8 @@ body.dark-mode .contact-header {
     margin-top: 8px;
 
     .submit-terracotta-btn {
-      background: var(--accent-primary) !important;
-      color: #FAF7F2 !important;
+      background: var(--accent-btn-bg) !important;
+      color: var(--accent-btn-text) !important;
       padding: 14px 32px !important;
       border-radius: 999px !important;
       font-weight: 700 !important;
@@ -488,7 +488,7 @@ body.dark-mode .contact-header {
       cursor: pointer;
 
       &:hover:not([disabled]) {
-        background: var(--accent-primary-hover) !important;
+        background: var(--accent-btn-hover) !important;
         transform: translateY(-2px);
         box-shadow: 0 8px 22px rgba(212, 106, 78, 0.45) !important;
       }
