@@ -4,6 +4,8 @@ import { Sun, Moon, CalendarCheck } from 'lucide-react';
 import { MatSnackBarContainer } from './app/components/MatSnackBar';
 import { SeasonalOverlay, SeasonType } from './app/components/SeasonalOverlay';
 import { SeasonalControl } from './app/components/SeasonalControl';
+import { CookieConsentBanner } from './app/components/CookieConsentBanner';
+import { openConsentPreferences } from './core/services/consent.service';
 import './App.scss';
 
 // Scroll to top and title update on navigation
@@ -32,8 +34,10 @@ export function ScrollToTopAndTitle() {
       document.title = 'Tesi & Approfondimento – Logopedista';
     } else if (pathname === '/blog') {
       document.title = 'Le mie tesi – Logopedista';
-    } else if (pathname === '/privacy') {
-      document.title = 'Privacy & GDPR – Dott.ssa Eleonora Mariotti';
+    } else if (pathname === '/privacy-policy' || pathname === '/privacy') {
+      document.title = 'Privacy Policy – Dott.ssa Eleonora Mariotti';
+    } else if (pathname === '/cookie-policy') {
+      document.title = 'Cookie Policy – Dott.ssa Eleonora Mariotti';
     } else if (pathname === '/testimonianze') {
       document.title = 'Cosa dicono di me – Logopedista';
     } else {
@@ -46,7 +50,11 @@ export function ScrollToTopAndTitle() {
 
 export default function App() {
   const [open, setOpen] = useState(false);
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(() =>
+    typeof document !== 'undefined'
+      ? document.documentElement.classList.contains('dark-mode')
+      : true
+  );
   const [season, setSeason] = useState<SeasonType>('off');
   const hamburgerBtnRef = useRef<HTMLButtonElement | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
@@ -321,18 +329,44 @@ export default function App() {
       </header>
 
       <main className="main-content" id="main-content">
-        <Suspense fallback={<div style={{ minHeight: '60vh' }}></div>}>
+        <Suspense
+          fallback={
+            <div
+              role="status"
+              aria-live="polite"
+              aria-busy="true"
+              style={{
+                minHeight: '60vh',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                padding: '2rem',
+                color: 'var(--text-secondary, #5a6570)',
+                fontSize: '0.95rem',
+              }}
+            >
+              <span>Caricamento della pagina in corso…</span>
+            </div>
+          }
+        >
           <Outlet />
         </Suspense>
       </main>
 
       <MatSnackBarContainer />
+      <CookieConsentBanner />
 
       <footer className="footer">
         <div className="footer-inner">
           <div className="footer-brand">
             <h3>Dott.ssa Eleonora Mariotti</h3>
-            <p>Logopedista iscritta all'albo TSRM-PSTRP. Percorsi clinici personalizzati a Sassoferrato, Ancona e Jesi.</p>
+            <p>
+              <strong>Logopedista</strong> — Iscritta all&apos;Albo TSRM-PSTRP AN-AP-FM-MC n. 415.<br />
+              Percorsi clinici personalizzati a Sassoferrato (Via Roma 39), Ancona (Via Rossa Guido 8) e Jesi (Viale Gallodoro 70/a).
+            </p>
+            <p style={{ fontSize: '0.84rem', marginTop: '0.5rem', opacity: 0.9 }}>
+              P.IVA: 02062460429 · PEC: [DA COMPILARE: Indirizzo PEC]
+            </p>
           </div>
 
           <div className="footer-links-col">
@@ -344,19 +378,38 @@ export default function App() {
             <Link to="/blog" onClick={scrollToTop}>Le mie tesi</Link>
             <Link to="/testimonianze" onClick={scrollToTop}>Testimonianze</Link>
             <Link to="/faq" onClick={scrollToTop}>FAQ</Link>
-            <Link to="/privacy" onClick={scrollToTop}>Privacy &amp; GDPR</Link>
           </div>
 
           <div className="footer-links-col">
-            <span className="col-title">Contatto Rapido</span>
+            <span className="col-title">Contatti &amp; Legale</span>
             <a href="tel:+393661460520">+39 366 146 0520</a>
             <a href="mailto:mariotti.eleonora14@gmail.com">mariotti.eleonora14&#64;gmail.com</a>
             <span>Lun - Ven: 09:00 - 20:00</span>
+            <Link to="/privacy-policy" onClick={scrollToTop}>Privacy Policy</Link>
+            <Link to="/cookie-policy" onClick={scrollToTop}>Cookie Policy</Link>
+            <button
+              type="button"
+              onClick={openConsentPreferences}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                color: 'inherit',
+                font: 'inherit',
+                textAlign: 'left',
+                textDecoration: 'underline',
+                cursor: 'pointer',
+              }}
+            >
+              Preferenze Cookie
+            </button>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>&copy; {year} Dott.ssa Eleonora Mariotti — P.IVA 02062460429 — Tutti i diritti riservati</span>
+          <span>
+            &copy; {year} Dott.ssa Eleonora Mariotti — Logopedista — P.IVA 02062460429 — Albo TSRM-PSTRP AN-AP-FM-MC n. 415
+          </span>
           <div className="social-links">
             <a
               href="https://www.instagram.com/logopedista_eleonora_mariotti?igsh=OGI2NzF1ZG92bmhm"

@@ -25,6 +25,9 @@ export const MatCheckbox = React.forwardRef<HTMLInputElement, MatCheckboxProps>(
             accentColor: 'var(--accent-primary)',
             width: 18,
             height: 18,
+            minWidth: 18,
+            minHeight: 18,
+            flexShrink: 0,
             cursor: 'pointer',
           }}
           {...props}

@@ -80,7 +80,7 @@ export function MatSnackBarContainer() {
           style={{
             background: 'transparent',
             border: 'none',
-            color: 'var(--accent-primary)',
+            color: '#FFAB91',
             fontWeight: 700,
             cursor: 'pointer',
             padding: '4px 8px',

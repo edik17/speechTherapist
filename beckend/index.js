@@ -18,6 +18,8 @@ app.use(helmet());
 
 // Domini consentiti per le chiamate API (CORS Hardening)
 const allowedOrigins = [
+  'http://localhost:5173',
+  'http://127.0.0.1:5173',
   'http://localhost:4200',
   'http://127.0.0.1:4200',
   'http://localhost:3000',
@@ -139,6 +141,10 @@ app.use((err, req, res, next) => {
 });
 
 // Avvio Server (bind di default su 127.0.0.1 per protezione locale)
-app.listen(port, bindHost, () => {
-  console.log(`Server attivo e protetto su: http://${bindHost}:${port}`);
-});
+if (require.main === module) {
+  app.listen(port, bindHost, () => {
+    console.log(`Server attivo e protetto su: http://${bindHost}:${port}`);
+  });
+}
+
+module.exports = { app, requireClinicalAccess };

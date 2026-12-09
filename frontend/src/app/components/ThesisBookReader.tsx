@@ -511,7 +511,7 @@ export const ThesisBookReader: React.FC<ThesisBookReaderProps> = ({
       {/* Top Bar: Counter & Accessibility Toggle */}
       <div className="book-toolbar liquid-glass-bar">
         <div className="toolbar-status">
-          <BookOpen size={17} className="toolbar-icon" />
+          <BookOpen size={17} className="toolbar-icon" aria-hidden="true" />
           <span className="toolbar-label">
             {continuousMode ? 'Lettura continua' : spreadCounterText}
           </span>
@@ -529,12 +529,12 @@ export const ThesisBookReader: React.FC<ThesisBookReaderProps> = ({
           >
             {continuousMode ? (
               <>
-                <BookOpen size={15} />
+                <BookOpen size={15} aria-hidden="true" />
                 <span>Torna al libro 3D</span>
               </>
             ) : (
               <>
-                <FileText size={15} />
+                <FileText size={15} aria-hidden="true" />
                 <span>Vista testo continuo</span>
               </>
             )}

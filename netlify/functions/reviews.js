@@ -57,6 +57,19 @@ function resolveAllowedOrigin(requestOrigin) {
   return configured[0] || 'https://eleonora-mariotti-logopedista.web.app';
 }
 
+function toSafeHttpsUrl(rawUrl, fallback = '') {
+  if (!rawUrl || typeof rawUrl !== 'string') return fallback;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+      return fallback;
+    }
+    return parsed.toString();
+  } catch {
+    return fallback;
+  }
+}
+
 exports.handler = async function (event, context) {
   const requestOrigin = event.headers?.origin || event.headers?.Origin || '';
   const headers = {
@@ -74,6 +87,14 @@ exports.handler = async function (event, context) {
     return { statusCode: 204, headers, body: '' };
   }
 
+  if (event.httpMethod && event.httpMethod !== 'GET') {
+    return {
+      statusCode: 405,
+      headers,
+      body: JSON.stringify({ message: 'Metodo non consentito. Usa GET.' })
+    };
+  }
+
   const apiKey = process.env.GOOGLE_API_KEY;
   const placeId = process.env.GOOGLE_PLACE_ID;
   const featurableId = process.env.FEATURABLE_WIDGET_ID;
@@ -86,11 +107,13 @@ exports.handler = async function (event, context) {
           'Content-Type': 'application/json',
           'X-Goog-Api-Key': apiKey,
           'X-Goog-FieldMask': 'id,displayName,rating,userRatingCount,reviews,googleMapsUri'
-        }
+        },
+        signal: AbortSignal.timeout(8000)
       });
 
       if (res.ok) {
         const data = await res.json();
+        const safePlaceUrl = toSafeHttpsUrl(data.googleMapsUri, 'https://www.google.com/maps');
         const reviews = (data.reviews || [])
           .filter(r => (r.rating || 5) >= 4)
           .map(r => ({
@@ -99,8 +122,8 @@ exports.handler = async function (event, context) {
             rating: r.rating || 5,
             date: r.relativePublishTimeDescription || 'Recentemente',
             relativeTime: r.relativePublishTimeDescription || 'Recentemente',
-            authorPhotoUrl: r.authorAttribution?.photoUri || '',
-            reviewUrl: r.authorAttribution?.uri || data.googleMapsUri || '',
+            authorPhotoUrl: toSafeHttpsUrl(r.authorAttribution?.photoUri, ''),
+            reviewUrl: toSafeHttpsUrl(r.authorAttribution?.uri, safePlaceUrl),
             isGoogleVerified: true
           }));
 
@@ -111,8 +134,8 @@ exports.handler = async function (event, context) {
             summary: {
               rating: data.rating || 5.0,
               totalReviews: data.userRatingCount || reviews.length,
-              placeUrl: data.googleMapsUri || 'https://www.google.com/maps',
-              writeReviewUrl: `https://search.google.com/local/writereview?placeid=${placeId}`
+              placeUrl: safePlaceUrl,
+              writeReviewUrl: `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`
             },
             reviews: reviews.length > 0 ? reviews : DEFAULT_FALLBACK_REVIEWS
           })
@@ -120,10 +143,11 @@ exports.handler = async function (event, context) {
       }
     } else if (featurableId) {
       const url = `https://featurable.com/api/v1/widgets/${encodeURIComponent(featurableId)}`;
-      const res = await fetch(url);
+      const res = await fetch(url, { signal: AbortSignal.timeout(8000) });
       if (res.ok) {
         const data = await res.json();
         const rawReviews = data.reviews || data.data?.reviews || [];
+        const safePlaceUrl = toSafeHttpsUrl(data.place_url, 'https://www.google.com/maps');
         const reviews = rawReviews
           .filter(r => (r.rating || r.stars || 5) >= 4)
           .map(r => ({
@@ -132,8 +156,8 @@ exports.handler = async function (event, context) {
             rating: r.rating || r.stars || 5,
             date: r.relative_time || r.date || 'Recentemente',
             relativeTime: r.relative_time || r.date || 'Recentemente',
-            authorPhotoUrl: r.profile_photo_url || r.author_image || '',
-            reviewUrl: r.review_url || data.place_url || '',
+            authorPhotoUrl: toSafeHttpsUrl(r.profile_photo_url || r.author_image, ''),
+            reviewUrl: toSafeHttpsUrl(r.review_url, safePlaceUrl),
             isGoogleVerified: true
           }));
 
@@ -144,8 +168,8 @@ exports.handler = async function (event, context) {
             summary: {
               rating: data.average_rating || data.rating || 5.0,
               totalReviews: data.total_reviews || reviews.length,
-              placeUrl: data.place_url || 'https://www.google.com/maps',
-              writeReviewUrl: data.write_review_url || ''
+              placeUrl: safePlaceUrl,
+              writeReviewUrl: toSafeHttpsUrl(data.write_review_url, '')
             },
             reviews: reviews.length > 0 ? reviews : DEFAULT_FALLBACK_REVIEWS
           })
@@ -153,7 +177,7 @@ exports.handler = async function (event, context) {
       }
     }
   } catch (err) {
-    console.error('Errore Netlify function recensioni:', err);
+    console.error('Errore Netlify function recensioni:', err.message);
   }
 
   // Fallback garantito

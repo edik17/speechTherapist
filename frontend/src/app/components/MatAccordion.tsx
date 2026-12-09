@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useId } from 'react';
 
 interface MatAccordionContextType {
   openIndex: number | null;
@@ -47,6 +47,9 @@ export function MatExpansionPanel({
 }: MatExpansionPanelProps) {
   const ctx = React.useContext(MatAccordionContext);
   const [internalExpanded, setInternalExpanded] = useState(false);
+  const baseId = useId();
+  const headerId = `${baseId}-header`;
+  const panelId = `${baseId}-panel`;
 
   const isExpanded = controlledExpanded !== undefined
     ? controlledExpanded
@@ -73,6 +76,8 @@ export function MatExpansionPanel({
       header = React.cloneElement(child as React.ReactElement<any>, {
         isExpanded,
         onClick: handleToggle,
+        headerId,
+        panelId,
       });
     } else {
       content.push(child);
@@ -83,7 +88,12 @@ export function MatExpansionPanel({
     <div className={`mat-expansion-panel ${isExpanded ? 'mat-expanded' : ''} ${className}`}>
       {header}
       {isExpanded && (
-        <div className="mat-expansion-panel-content">
+        <div
+          id={panelId}
+          role="region"
+          aria-labelledby={headerId}
+          className="mat-expansion-panel-content"
+        >
           <div className="mat-expansion-panel-body">{content}</div>
         </div>
       )}
@@ -96,28 +106,38 @@ export function MatExpansionPanelHeader({
   className = '',
   isExpanded = false,
   onClick,
+  headerId,
+  panelId,
 }: {
   children: React.ReactNode;
   className?: string;
   isExpanded?: boolean;
   onClick?: () => void;
+  headerId?: string;
+  panelId?: string;
 }) {
   return (
-    <div
-      role="button"
-      tabIndex={0}
+    <button
+      id={headerId}
+      type="button"
       aria-expanded={isExpanded}
+      aria-controls={panelId}
       className={`mat-expansion-panel-header ${className}`}
       onClick={onClick}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          onClick?.();
-        }
+      style={{
+        cursor: 'pointer',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        width: '100%',
+        background: 'transparent',
+        border: 'none',
+        textAlign: 'left',
+        font: 'inherit',
+        color: 'inherit',
       }}
-      style={{ cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}
     >
-      <div style={{ flex: 1 }}>{children}</div>
+      <span style={{ flex: 1 }}>{children}</span>
       <span className="mat-expansion-indicator" aria-hidden="true" style={{ marginLeft: 16 }}>
         <svg
           viewBox="0 0 24 24"
@@ -136,7 +156,7 @@ export function MatExpansionPanelHeader({
           <polyline points="6 9 12 15 18 9" />
         </svg>
       </span>
-    </div>
+    </button>
   );
 }
 
@@ -147,5 +167,5 @@ export function MatPanelTitle({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={`mat-panel-title ${className}`}>{children}</div>;
+  return <span className={`mat-panel-title ${className}`}>{children}</span>;
 }

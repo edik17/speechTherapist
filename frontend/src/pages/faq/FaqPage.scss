@@ -104,6 +104,7 @@
     margin-bottom: 16px;
   }
 
+  h2,
   h3 {
     font-size: 1.45rem;
     color: var(--text-primary);
@@ -119,8 +120,8 @@
   }
 
   .faq-cta-btn {
-    background: var(--accent-primary) !important;
-    color: #FAF7F2 !important;
+    background: var(--accent-btn-bg) !important;
+    color: var(--accent-btn-text) !important;
     padding: 12px 28px !important;
     border-radius: 999px !important;
     font-weight: 700 !important;
@@ -130,7 +131,7 @@
     box-shadow: 0 4px 14px rgba(212, 106, 78, 0.3) !important;
 
     &:hover {
-      background: var(--accent-primary-hover) !important;
+      background: var(--accent-btn-hover) !important;
       transform: translateY(-2px);
     }
   }

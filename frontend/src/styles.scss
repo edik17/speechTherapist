@@ -20,7 +20,7 @@ body {
   position: relative;
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   font-size: 1rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -51,7 +51,7 @@ body {
 
 // Fluid Editorial Headings
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Fraunces Variable', 'Fraunces', Georgia, serif;
   font-weight: 600;
   line-height: 1.25;
   color: var(--text-primary);
@@ -460,7 +460,7 @@ body.dark-mode {
         border-color: var(--accent-secondary) !important;
       }
       .mat-mdc-floating-label {
-        color: var(--accent-secondary) !important;
+        color: var(--focus-label-color) !important;
       }
     }
   }

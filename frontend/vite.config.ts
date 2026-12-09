@@ -23,6 +23,29 @@ export default defineConfig({
   build: {
     outDir: 'dist/my-logopedia/browser',
     emptyOutDir: true,
+    chunkSizeWarningLimit: 500,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return;
+          if (id.includes('react-dom') || id.includes('react-router') || id.includes('/react/')) {
+            return 'react-vendor';
+          }
+          if (id.includes('leaflet')) {
+            return 'leaflet-vendor';
+          }
+          if (id.includes('swiper')) {
+            return 'swiper-vendor';
+          }
+          if (id.includes('lucide-react')) {
+            return 'icons-vendor';
+          }
+          if (id.includes('dompurify')) {
+            return 'sanitize-vendor';
+          }
+        },
+      },
+    },
   },
   server: {
     port: 4200,

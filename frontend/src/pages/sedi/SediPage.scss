@@ -87,7 +87,7 @@
       padding: 5px 12px;
       border-radius: 999px;
       background: rgba(212, 106, 78, 0.12);
-      color: #D46A4E;
+      color: #B24E35;
       font-weight: 700;
       font-size: 0.85rem;
     }
@@ -375,6 +375,10 @@ body.dark-mode {
 }
 
 @media (max-width: 640px) {
+  .sedi-page-container {
+    padding: 0 0 40px;
+  }
+
   .sedi-list-section .sedi-grid {
     grid-template-columns: 1fr;
   }

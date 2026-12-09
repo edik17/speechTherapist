@@ -10,7 +10,10 @@ export function toSafeHttpsUrl(rawUrl?: string, fallback: string = DEFAULT_SAFE_
   }
   try {
     const parsed = new URL(rawUrl.trim());
-    return parsed.protocol === 'https:' ? parsed.toString() : fallback;
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+      return fallback;
+    }
+    return parsed.toString();
   } catch {
     return fallback;
   }

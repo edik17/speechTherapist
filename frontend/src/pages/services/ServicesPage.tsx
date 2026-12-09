@@ -112,7 +112,7 @@ export function ServicesPage() {
             className={`filter-btn ${filter === 'all' ? 'active' : ''}`}
             onClick={() => setFilter('all')}
           >
-            <Sparkles size={16} />
+            <Sparkles size={16} aria-hidden="true" />
             <span>Tutti i percorsi</span>
           </button>
           <button
@@ -122,7 +122,7 @@ export function ServicesPage() {
             className={`filter-btn ${filter === 'evolutiva' ? 'active' : ''}`}
             onClick={() => setFilter('evolutiva')}
           >
-            <Baby size={16} />
+            <Baby size={16} aria-hidden="true" />
             <span>Età Evolutiva (Bambini &amp; Ragazzi)</span>
           </button>
           <button
@@ -132,7 +132,7 @@ export function ServicesPage() {
             className={`filter-btn ${filter === 'adulta' ? 'active' : ''}`}
             onClick={() => setFilter('adulta')}
           >
-            <User size={16} />
+            <User size={16} aria-hidden="true" />
             <span>Età Adulta</span>
           </button>
         </div>
@@ -143,7 +143,7 @@ export function ServicesPage() {
         <div className="category-section">
           <div className="category-header">
             <div className="category-badge evolutiva">
-              <Baby size={18} />
+              <Baby size={18} aria-hidden="true" />
               <span>Età Evolutiva</span>
             </div>
             <h2>Bambini, Ragazzi &amp; Supporto Familiare</h2>
@@ -155,7 +155,7 @@ export function ServicesPage() {
           <div className="services-grid">
             {SERVICES_EVOLUTIVA.map((s) => (
               <FadeUp as="article" key={s.id} className="service-card card">
-                <div className="service-icon-wrapper">
+                <div className="service-icon-wrapper" aria-hidden="true">
                   {s.iconType === 'speech' && <MessageCircle size={28} className="service-icon" />}
                   {s.iconType === 'book' && <BookOpen size={28} className="service-icon" />}
                   {s.iconType === 'activity' && <Activity size={28} className="service-icon" />}
@@ -180,7 +180,7 @@ export function ServicesPage() {
         <div className="category-section">
           <div className="category-header">
             <div className="category-badge adulta">
-              <User size={18} />
+              <User size={18} aria-hidden="true" />
               <span>Età Adulta</span>
             </div>
             <h2>Adulti</h2>
@@ -189,7 +189,7 @@ export function ServicesPage() {
           <div className="services-grid">
             {SERVICES_ADULTI.map((s) => (
               <FadeUp as="article" key={s.id} className="service-card card">
-                <div className="service-icon-wrapper">
+                <div className="service-icon-wrapper" aria-hidden="true">
                   {s.iconType === 'activity' && <Activity size={28} className="service-icon" />}
                   {s.iconType === 'waves' && <AudioWaveform size={28} className="service-icon" />}
                   {s.iconType === 'mic' && <Mic size={28} className="service-icon" />}
@@ -211,13 +211,13 @@ export function ServicesPage() {
       {/* CTA Finale */}
       <FadeUp className="services-cta card">
         <div className="cta-text">
-          <h3>Desideri una valutazione o un parere specialistico?</h3>
+          <h2>Desideri una valutazione o un parere specialistico?</h2>
           <p>
             Durante il primo colloquio analizzeremo le necessità specifiche.
           </p>
         </div>
         <MatButton variant="raised" to="/contatti" className="cta-btn">
-          <CalendarCheck size={18} />
+          <CalendarCheck size={18} aria-hidden="true" />
           <span>Prenota un Colloquio</span>
         </MatButton>
       </FadeUp>

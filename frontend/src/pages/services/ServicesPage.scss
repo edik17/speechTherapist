@@ -60,9 +60,9 @@
       }
 
       &.active {
-        background: var(--accent-primary);
-        color: #FAF7F2;
-        border-color: var(--accent-primary);
+        background: var(--accent-btn-bg);
+        color: var(--accent-btn-text);
+        border-color: var(--accent-btn-bg);
         box-shadow: 0 4px 14px rgba(212, 106, 78, 0.28);
       }
     }
@@ -133,7 +133,7 @@ body.dark-mode .services-header {
 
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 28px;
   margin-bottom: 48px;
 }
@@ -186,24 +186,8 @@ body.dark-mode .services-header {
     p {
       color: var(--text-secondary);
       line-height: 1.6;
-      margin: 0 0 16px;
+      margin: 0;
       font-size: 0.95rem;
-    }
-
-    .tags-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: auto;
-    }
-
-    .service-chip {
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
     }
   }
 }
@@ -219,6 +203,7 @@ body.dark-mode .services-header {
   border-radius: var(--radius-lg);
 
   .cta-text {
+    h2,
     h3 {
       margin: 0 0 8px;
       font-size: 1.55rem;
@@ -233,8 +218,8 @@ body.dark-mode .services-header {
   }
 
   .cta-btn {
-    background: var(--accent-primary) !important;
-    color: #FAF7F2 !important;
+    background: var(--accent-btn-bg) !important;
+    color: var(--accent-btn-text) !important;
     font-weight: 700 !important;
     padding: 12px 28px !important;
     border-radius: 999px !important;
@@ -245,7 +230,7 @@ body.dark-mode .services-header {
     box-shadow: 0 4px 14px rgba(212, 106, 78, 0.35) !important;
 
     &:hover {
-      background: var(--accent-primary-hover) !important;
+      background: var(--accent-btn-hover) !important;
       transform: translateY(-2px);
       box-shadow: 0 6px 18px rgba(212, 106, 78, 0.45) !important;
     }

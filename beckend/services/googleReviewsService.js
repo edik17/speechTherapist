@@ -53,6 +53,19 @@ const DEFAULT_FALLBACK_REVIEWS = [
   }
 ];
 
+function toSafeHttpsUrl(rawUrl, fallback = '') {
+  if (!rawUrl || typeof rawUrl !== 'string') return fallback;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password) {
+      return fallback;
+    }
+    return parsed.toString();
+  } catch {
+    return fallback;
+  }
+}
+
 async function fetchFromGooglePlaces(apiKey, placeId) {
   const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=it`;
   const response = await fetch(url, {
@@ -60,7 +73,8 @@ async function fetchFromGooglePlaces(apiKey, placeId) {
       'Content-Type': 'application/json',
       'X-Goog-Api-Key': apiKey,
       'X-Goog-FieldMask': 'id,displayName,rating,userRatingCount,reviews,googleMapsUri'
-    }
+    },
+    signal: AbortSignal.timeout(8000)
   });
 
   if (!response.ok) {
@@ -69,6 +83,7 @@ async function fetchFromGooglePlaces(apiKey, placeId) {
   }
 
   const data = await response.json();
+  const safePlaceUrl = toSafeHttpsUrl(data.googleMapsUri, 'https://www.google.com/maps');
 
   const reviews = (data.reviews || [])
     .filter(r => (r.rating || 5) >= 4) // Mostra solo recensioni a 4 o 5 stelle
@@ -78,8 +93,8 @@ async function fetchFromGooglePlaces(apiKey, placeId) {
       rating: r.rating || 5,
       date: r.relativePublishTimeDescription || 'Recentemente',
       relativeTime: r.relativePublishTimeDescription || 'Recentemente',
-      authorPhotoUrl: r.authorAttribution?.photoUri || '',
-      reviewUrl: r.authorAttribution?.uri || data.googleMapsUri || '',
+      authorPhotoUrl: toSafeHttpsUrl(r.authorAttribution?.photoUri, ''),
+      reviewUrl: toSafeHttpsUrl(r.authorAttribution?.uri, safePlaceUrl),
       isGoogleVerified: true
     }));
 
@@ -87,8 +102,8 @@ async function fetchFromGooglePlaces(apiKey, placeId) {
     summary: {
       rating: data.rating || 5.0,
       totalReviews: data.userRatingCount || reviews.length,
-      placeUrl: data.googleMapsUri || 'https://www.google.com/maps',
-      writeReviewUrl: `https://search.google.com/local/writereview?placeid=${placeId}`
+      placeUrl: safePlaceUrl,
+      writeReviewUrl: `https://search.google.com/local/writereview?placeid=${encodeURIComponent(placeId)}`
     },
     reviews: reviews.length > 0 ? reviews : DEFAULT_FALLBACK_REVIEWS
   };
@@ -96,7 +111,9 @@ async function fetchFromGooglePlaces(apiKey, placeId) {
 
 async function fetchFromFeaturable(widgetId) {
   const url = `https://featurable.com/api/v1/widgets/${encodeURIComponent(widgetId)}`;
-  const response = await fetch(url);
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(8000)
+  });
 
   if (!response.ok) {
     throw new Error(`Featurable API error (${response.status})`);
@@ -104,6 +121,7 @@ async function fetchFromFeaturable(widgetId) {
 
   const data = await response.json();
   const rawReviews = data.reviews || data.data?.reviews || [];
+  const safePlaceUrl = toSafeHttpsUrl(data.place_url, 'https://www.google.com/maps');
 
   const reviews = rawReviews
     .filter(r => (r.rating || r.stars || 5) >= 4)
@@ -113,8 +131,8 @@ async function fetchFromFeaturable(widgetId) {
       rating: r.rating || r.stars || 5,
       date: r.relative_time || r.date || 'Recentemente',
       relativeTime: r.relative_time || r.date || 'Recentemente',
-      authorPhotoUrl: r.profile_photo_url || r.author_image || '',
-      reviewUrl: r.review_url || data.place_url || '',
+      authorPhotoUrl: toSafeHttpsUrl(r.profile_photo_url || r.author_image, ''),
+      reviewUrl: toSafeHttpsUrl(r.review_url, safePlaceUrl),
       isGoogleVerified: true
     }));
 
@@ -122,8 +140,8 @@ async function fetchFromFeaturable(widgetId) {
     summary: {
       rating: data.average_rating || data.rating || 5.0,
       totalReviews: data.total_reviews || reviews.length,
-      placeUrl: data.place_url || 'https://www.google.com/maps',
-      writeReviewUrl: data.write_review_url || ''
+      placeUrl: safePlaceUrl,
+      writeReviewUrl: toSafeHttpsUrl(data.write_review_url, '')
     },
     reviews: reviews.length > 0 ? reviews : DEFAULT_FALLBACK_REVIEWS
   };

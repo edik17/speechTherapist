@@ -55,7 +55,7 @@ export function MatFormField({
         style={{
           fontSize: '0.88rem',
           fontWeight: 600,
-          color: isFocused ? 'var(--accent-secondary)' : 'var(--text-secondary)',
+          color: isFocused ? 'var(--focus-label-color)' : 'var(--text-secondary)',
           marginBottom: 6,
           transition: 'color 0.2s ease',
         }}
@@ -70,7 +70,7 @@ export function MatFormField({
           borderRadius: 14,
           border: `1.5px solid ${
             error
-              ? '#D32F2F'
+              ? 'var(--error-color)'
               : isFocused
               ? 'var(--accent-secondary)'
               : 'var(--border-subtle)'
@@ -90,7 +90,7 @@ export function MatFormField({
           className="mat-error"
           role="alert"
           style={{
-            color: '#D32F2F',
+            color: 'var(--error-color)',
             fontSize: '0.8rem',
             marginTop: 4,
             fontWeight: 500,

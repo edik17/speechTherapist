@@ -111,25 +111,36 @@ exports.generateReport = async (req, res) => {
       res.write(': sse-connection-open\n\n');
 
       const abortController = new AbortController();
-      req.on('close', () => {
+      const streamTimeout = setTimeout(() => {
         abortController.abort();
-        res.end();
+      }, 120000);
+
+      req.on('close', () => {
+        clearTimeout(streamTimeout);
+        abortController.abort();
+        if (!res.writableEnded) {
+          res.end();
+        }
       });
 
       const onChunk = (chunk) => {
+        if (abortController.signal.aborted || res.writableEnded) return;
         res.write(`data: ${JSON.stringify({ token: chunk, chunk })}\n\n`);
       };
 
       try {
         const fullContent = await llmClient.generateReport(evaluationData, onChunk, abortController.signal);
+        if (abortController.signal.aborted || res.writableEnded) return;
         res.write('data: [DONE]\n\n');
         res.write(`data: ${JSON.stringify({ done: true, fullContent })}\n\n`);
         return res.end();
       } catch (streamErr) {
-        if (abortController.signal.aborted) return;
+        if (abortController.signal.aborted || res.writableEnded) return;
         console.error('[Clinical Controller] Errore stream:', streamErr.message);
-        res.write(`event: error\ndata: ${JSON.stringify({ error: streamErr.message })}\n\n`);
+        res.write(`event: error\ndata: ${JSON.stringify({ error: 'Errore durante lo streaming della relazione.' })}\n\n`);
         return res.end();
+      } finally {
+        clearTimeout(streamTimeout);
       }
     }
 
@@ -315,7 +326,7 @@ exports.saveFeedback = (req, res) => {
     const feedbackEntry = {
       id: `fb_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
       type,
-      domain: (domain || 'GENERALE').toUpperCase(),
+      domain: (typeof domain === 'string' && domain.trim() ? domain.trim() : 'GENERALE').toUpperCase(),
       prompt: typeof prompt === 'string' ? prompt : JSON.stringify(prompt),
       aiResponse: typeof aiResponse === 'string' ? aiResponse : JSON.stringify(aiResponse),
       rating: rating === 'negative' ? 'negative' : 'positive',

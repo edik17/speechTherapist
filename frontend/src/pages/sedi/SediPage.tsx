@@ -104,14 +104,14 @@ export function SediPage() {
       {/* Trust bar */}
       <FadeUp className="sedi-trust-bar card">
         <div className="trust-col">
-          <Building2 size={20} className="trust-icon" />
+          <Building2 size={20} className="trust-icon" aria-hidden="true" />
           <div>
             <strong>3 Strutture Dedicate</strong>
             <span>Ancona, Jesi e Sassoferrato</span>
           </div>
         </div>
         <div className="trust-col">
-          <Calendar size={20} className="trust-icon" />
+          <Calendar size={20} className="trust-icon" aria-hidden="true" />
           <div>
             <strong>Ricevimento Programmato</strong>
             <span>Dal lunedì al venerdì su appuntamento</span>
@@ -128,7 +128,7 @@ export function SediPage() {
             <FadeUp as="article" key={sede.city} className="sede-card card">
               <div className="sede-card-top">
                 <div className="city-pill">
-                  <MapPin size={16} />
+                  <MapPin size={16} aria-hidden="true" />
                   <span>{sede.city}</span>
                 </div>
               </div>
@@ -142,11 +142,11 @@ export function SediPage() {
 
               <div className="schedule-meta-box">
                 <div className="schedule-row">
-                  <Calendar size={15} />
+                  <Calendar size={15} aria-hidden="true" />
                   <span><strong>{sede.dayIndices?.length === 1 ? 'Giorno:' : 'Giorni:'}</strong> {sede.days}</span>
                 </div>
                 <div className="schedule-row">
-                  <Clock size={15} />
+                  <Clock size={15} aria-hidden="true" />
                   <span><strong>Orario:</strong> {sede.hours} (su appuntamento)</span>
                 </div>
               </div>
@@ -169,9 +169,9 @@ export function SediPage() {
                   className="btn-directions"
                   title={`Apri ${sede.facility} su OpenStreetMap`}
                 >
-                  <Navigation size={15} />
+                  <Navigation size={15} aria-hidden="true" />
                   <span>Apri su OpenStreetMap</span>
-                  <ExternalLink size={13} />
+                  <ExternalLink size={13} aria-hidden="true" />
                 </a>
 
                 <MatButton
@@ -179,7 +179,7 @@ export function SediPage() {
                   to={`/contatti?sede=${encodeURIComponent(sede.city)}`}
                   className="btn-book-here"
                 >
-                  <CalendarCheck size={15} />
+                  <CalendarCheck size={15} aria-hidden="true" />
                   <span>Prenota a {sede.city}</span>
                 </MatButton>
               </div>
@@ -193,7 +193,7 @@ export function SediPage() {
       {/* ============================================ */}
       <FadeUp as="section" className="weekly-calendar-section card">
         <div className="calendar-header">
-          <div className="icon-wrap">
+          <div className="icon-wrap" aria-hidden="true">
             <Calendar size={22} />
           </div>
           <div>
@@ -210,15 +210,19 @@ export function SediPage() {
                 key={plan.day}
                 className={`calendar-day-card ${isToday ? 'is-today' : ''}`}
               >
-                {isToday && <span className="today-badge">📍 OGGI IN SEDE</span>}
+                {isToday && (
+                  <span className="today-badge">
+                    <span aria-hidden="true">📍 </span>OGGI IN SEDE
+                  </span>
+                )}
                 <div className="day-name">{plan.day}</div>
                 <strong className="day-city">{plan.city}</strong>
                 <span className="day-studio">
-                  <Building2 size={13} />
+                  <Building2 size={13} aria-hidden="true" />
                   <span>{plan.studio}</span>
                 </span>
                 <div className="day-hours">
-                  <Clock size={13} />
+                  <Clock size={13} aria-hidden="true" />
                   <span>{plan.hours}</span>
                 </div>
               </div>
@@ -238,12 +242,12 @@ export function SediPage() {
           </p>
           <div className="cta-actions">
             <MatButton variant="raised" to="/contatti" className="btn-primary-cta">
-              <CalendarCheck size={18} />
+              <CalendarCheck size={18} aria-hidden="true" />
               <span>Contattami o Prenota un Colloquio</span>
             </MatButton>
             <MatButton variant="stroked" to="/chi-sono" className="btn-secondary-ghost">
               <span>Scopri il mio percorso professionale</span>
-              <ArrowRight size={16} />
+              <ArrowRight size={16} aria-hidden="true" />
             </MatButton>
           </div>
         </div>

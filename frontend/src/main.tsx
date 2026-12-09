@@ -1,6 +1,11 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
 import App from './App';
 import { HomePage } from './pages/home/HomePage';
 import './styles/azure-blue.css';
@@ -15,6 +20,7 @@ const FaqPage = React.lazy(() => import('./pages/faq/FaqPage').then(m => ({ defa
 const SediPage = React.lazy(() => import('./pages/sedi/SediPage').then(m => ({ default: m.SediPage })));
 const ContattiPage = React.lazy(() => import('./pages/contatti/ContattiPage').then(m => ({ default: m.ContattiPage })));
 const PrivacyPage = React.lazy(() => import('./pages/privacy/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
+const CookiePage = React.lazy(() => import('./pages/cookie/CookiePage').then(m => ({ default: m.CookiePage })));
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -31,7 +37,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
           <Route path="blog" element={<BlogPage />} />
           <Route path="blog/:slug" element={<BlogPage />} />
           <Route path="testimonianze" element={<TestimonialsPage />} />
-          <Route path="privacy" element={<PrivacyPage />} />
+          <Route path="privacy-policy" element={<PrivacyPage />} />
+          <Route path="cookie-policy" element={<CookiePage />} />
+          <Route path="privacy" element={<Navigate to="/privacy-policy" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>

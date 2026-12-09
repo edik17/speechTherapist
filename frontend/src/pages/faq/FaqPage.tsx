@@ -67,15 +67,15 @@ export function FaqPage() {
         </MatAccordion>
 
         <FadeUp className="faq-cta-box card">
-          <div className="cta-icon-wrap">
+          <div className="cta-icon-wrap" aria-hidden="true">
             <HelpCircle size={30} />
           </div>
-          <h3>Non hai trovato risposta alla tua situazione?</h3>
+          <h2>Non hai trovato risposta alla tua situazione?</h2>
           <p>
             Ogni persona è unica. Scrivimi un messaggio descrivendo la tua esigenza: sarò felice di darti un primo orientamento e concordare un colloquio conoscitivo.
           </p>
           <MatButton variant="raised" to="/contatti" className="faq-cta-btn">
-            <MessageSquare size={16} />
+            <MessageSquare size={16} aria-hidden="true" />
             <span>Scrivimi direttamente</span>
           </MatButton>
         </FadeUp>

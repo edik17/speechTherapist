@@ -278,9 +278,11 @@ export function BlogPage() {
         </p>
 
         {/* FILTRI PER CATEGORIA */}
-        <div className="category-filters" role="tablist">
+        <div className="category-filters" role="tablist" aria-label="Filtra per categoria">
           <button
             type="button"
+            role="tab"
+            aria-selected={selectedCategory === 'Tesi Accademica'}
             className={`filter-tab thesis-tab ${
               selectedCategory === 'Tesi Accademica' ? 'active' : ''
             }`}
@@ -290,6 +292,8 @@ export function BlogPage() {
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={selectedCategory === 'ALL'}
             className={`filter-tab ${selectedCategory === 'ALL' ? 'active' : ''}`}
             onClick={() => setCategory('ALL')}
           >
@@ -297,6 +301,8 @@ export function BlogPage() {
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={selectedCategory === 'Evidenza Scientifica'}
             className={`filter-tab evidence-tab ${
               selectedCategory === 'Evidenza Scientifica' ? 'active' : ''
             }`}
@@ -306,6 +312,8 @@ export function BlogPage() {
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={selectedCategory === 'Riflessioni'}
             className={`filter-tab reflection-tab ${
               selectedCategory === 'Riflessioni' ? 'active' : ''
             }`}
@@ -323,7 +331,7 @@ export function BlogPage() {
             <div className="card-meta">
               <span className={getBadgeClass(art.category)}>{art.category}</span>
               <span className="read-time-pill">
-                <Clock size={14} />
+                <Clock size={14} aria-hidden="true" />
                 {art.readTime}
               </span>
             </div>
@@ -344,7 +352,7 @@ export function BlogPage() {
 
               {art.slidesCount && (
                 <div className="card-slides-badge">
-                  <Presentation size={14} />
+                  <Presentation size={14} aria-hidden="true" />
                   <span>Include Slide ({art.slidesCount} slide)</span>
                 </div>
               )}
@@ -362,7 +370,7 @@ export function BlogPage() {
                 aria-label={`Sfoglia l'articolo: ${art.title}`}
               >
                 <span>{art.slidesCount ? 'Sfoglia il Libro & Slide' : 'Sfoglia il Libro'}</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </FadeUp>

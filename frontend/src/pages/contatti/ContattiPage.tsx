@@ -15,6 +15,12 @@ import { MatFormField, MatInput, MatTextarea, MatSelect } from '../../app/compon
 import { MatCheckbox } from '../../app/components/MatCheckbox';
 import { MatButton } from '../../app/components/MatButton';
 import { matSnackBar } from '../../app/components/MatSnackBar';
+import {
+  validateContactForm,
+  resolveValidSede,
+  sanitizeSingleLine,
+  sanitizeMessage,
+} from '../../core/utils/contactValidation';
 import './ContattiPage.scss';
 
 const WEEKLY_SCHEDULE = [
@@ -28,15 +34,12 @@ const WEEKLY_SCHEDULE = [
 export function ContattiPage() {
   const [searchParams] = useSearchParams();
   const sedeParam = searchParams.get('sede');
-  const validSedi = ['Ancona', 'Jesi', 'Sassoferrato', 'Online / Da concordare'];
-  const matchedSede = validSedi.find(
-    (s) => s.toLowerCase() === (sedeParam || '').toLowerCase()
-  );
+  const matchedSede = resolveValidSede(sedeParam);
 
   const [formData, setFormData] = useState({
     nome: '',
     email: '',
-    sede: matchedSede || 'Ancona',
+    sede: matchedSede,
     messaggio: '',
     privacyAccepted: false,
     website: '', // Honeypot
@@ -53,29 +56,11 @@ export function ContattiPage() {
     setTouched((prev) => ({ ...prev, [field]: true }));
   };
 
-  const isEmailValid = (email: string) => {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  };
-
-  const nomeError = touched.nome && !formData.nome.trim()
-    ? 'Inserisci il tuo nome e cognome per poterti rispondere'
-    : null;
-
-  const emailError = touched.email
-    ? !formData.email.trim()
-      ? "L'email è necessaria per poterti ricontattare"
-      : !isEmailValid(formData.email)
-      ? 'Inserisci un indirizzo email valido (es. nome@dominio.it)'
-      : null
-    : null;
-
-  const messaggioError = touched.messaggio && !formData.messaggio.trim()
-    ? 'Scrivi brevemente due righe sulla tua richiesta'
-    : null;
-
-  const privacyError = touched.privacyAccepted && !formData.privacyAccepted
-    ? 'È necessario esprimere il consenso al trattamento dati per procedere.'
-    : null;
+  const validation = validateContactForm(formData);
+  const nomeError = touched.nome ? validation.errors.nome : null;
+  const emailError = touched.email ? validation.errors.email : null;
+  const messaggioError = touched.messaggio ? validation.errors.messaggio : null;
+  const privacyError = touched.privacyAccepted ? validation.errors.privacyAccepted : null;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -87,13 +72,7 @@ export function ContattiPage() {
       privacyAccepted: true,
     });
 
-    if (
-      !formData.nome.trim() ||
-      !formData.email.trim() ||
-      !isEmailValid(formData.email) ||
-      !formData.messaggio.trim() ||
-      !formData.privacyAccepted
-    ) {
+    if (!validation.isValid) {
       matSnackBar.open('Per favore compila tutti i campi obbligatori contrassegnati.', 'OK');
       return;
     }
@@ -105,15 +84,40 @@ export function ContattiPage() {
       (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
     const apiUrl = isLocal ? 'http://localhost:8080/api/contacts' : '/api/contacts';
 
+    const sanitizedPayload = {
+      nome: sanitizeSingleLine(formData.nome, 100),
+      email: formData.email.trim().toLowerCase().slice(0, 120),
+      sede: resolveValidSede(formData.sede),
+      messaggio: sanitizeMessage(formData.messaggio, 3000),
+      privacyAccepted: formData.privacyAccepted,
+      website: formData.website,
+    };
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
     try {
       const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(sanitizedPayload),
+        signal: controller.signal,
       });
 
       const contentType = response.headers.get('content-type') || '';
-      if (!response.ok || !contentType.includes('application/json')) {
+      const isJson = contentType.includes('application/json');
+
+      if (response.status === 400 || response.status === 429) {
+        const errBody = isJson ? await response.json().catch(() => null) : null;
+        const serverMsg =
+          errBody && typeof errBody.message === 'string'
+            ? errBody.message
+            : 'Controlla i dati inseriti o riprova tra qualche minuto.';
+        matSnackBar.open(serverMsg, 'OK');
+        return;
+      }
+
+      if (!response.ok || !isJson) {
         throw new Error(`HTTP ${response.status}`);
       }
       await response.json();
@@ -124,9 +128,10 @@ export function ContattiPage() {
           spread: 70,
           origin: { y: 0.6 },
         });
-      } catch (e) {}
+      } catch {
+        // Ignora errori non critici dell'animazione
+      }
 
-      setIsSubmitting(false);
       matSnackBar.open('Grazie per averci scritto! Ti risponderemo al più presto. 📩', 'Chiudi');
       setFormData({
         nome: '',
@@ -137,24 +142,27 @@ export function ContattiPage() {
         website: '',
       });
       setTouched({});
-    } catch (error) {
-      setIsSubmitting(false);
-      console.warn('Backend offline o errore di rete. Avvio fallback email:', error);
+    } catch {
       matSnackBar.open(
         'Invio automatico non disponibile al momento. Abbiamo aperto la tua app email con il testo precompilato; i tuoi dati restano qui nel modulo.',
         'OK'
       );
 
       // Fallback email precompilata senza cancellare i campi compilati
-      const subject = encodeURIComponent(`Richiesta di contatto da ${formData.nome} - Sede: ${formData.sede}`);
+      const subject = encodeURIComponent(
+        `Richiesta di contatto da ${sanitizedPayload.nome} - Sede: ${sanitizedPayload.sede}`
+      );
       const body = encodeURIComponent(
-        `Nome e Cognome: ${formData.nome}\nEmail: ${formData.email}\nSede scelta: ${formData.sede}\n\nMessaggio:\n${formData.messaggio}`
+        `Nome e Cognome: ${sanitizedPayload.nome}\nEmail: ${sanitizedPayload.email}\nSede scelta: ${sanitizedPayload.sede}\n\nMessaggio:\n${sanitizedPayload.messaggio}`
       );
       window.open(
         `mailto:mariotti.eleonora14@gmail.com?subject=${subject}&body=${body}`,
         '_blank',
         'noopener,noreferrer'
       );
+    } finally {
+      clearTimeout(timeoutId);
+      setIsSubmitting(false);
     }
   };
 
@@ -172,8 +180,8 @@ export function ContattiPage() {
       {/* ============================================ */}
       <FadeUp as="section" className="schedule-section card">
         <div className="section-title-row">
-          <div className="icon-circle">
-            <Calendar size={22} />
+          <div className="icon-circle" aria-hidden="true">
+            <Calendar size={22} aria-hidden="true" />
           </div>
           <div>
             <h2>Orari &amp; Disponibilità Settimanale</h2>
@@ -188,7 +196,9 @@ export function ContattiPage() {
               className={`day-card ${isToday(item.dayIndex) ? 'is-today' : ''}`}
             >
               {isToday(item.dayIndex) && (
-                <span className="today-indicator">📍 OGGI IN SEDE</span>
+                <span className="today-indicator">
+                  <span aria-hidden="true">📍</span> OGGI IN SEDE
+                </span>
               )}
               <div className="day-header">
                 <span className="day-name">{item.day}</span>
@@ -196,7 +206,7 @@ export function ContattiPage() {
               <div className="day-body">
                 <div className="location-name">{item.location}</div>
                 <div className="hours-row">
-                  <Clock size={14} />
+                  <Clock size={14} aria-hidden="true" />
                   <span>{item.hours}</span>
                 </div>
                 <span className="note-pill">{item.note}</span>
@@ -211,8 +221,8 @@ export function ContattiPage() {
       {/* ============================================ */}
       <FadeUp className="sedi-reference-banner card">
         <div className="banner-content">
-          <div className="banner-icon-wrap">
-            <MapPin size={24} />
+          <div className="banner-icon-wrap" aria-hidden="true">
+            <MapPin size={24} aria-hidden="true" />
           </div>
           <div className="banner-text">
             <h3>Cerchi la posizione esatta e le indicazioni stradali delle strutture?</h3>
@@ -223,7 +233,7 @@ export function ContattiPage() {
         </div>
         <MatButton variant="stroked" to="/sedi" className="btn-sedi-link">
           <span>Consulta le Sedi sul Territorio</span>
-          <ArrowRight size={16} />
+          <ArrowRight size={16} aria-hidden="true" />
         </MatButton>
       </FadeUp>
 
@@ -256,8 +266,8 @@ export function ContattiPage() {
 
             <div className="info-list">
               <div className="info-item">
-                <div className="icon-wrapper">
-                  <Phone size={20} />
+                <div className="icon-wrapper" aria-hidden="true">
+                  <Phone size={20} aria-hidden="true" />
                 </div>
                 <div>
                   <span className="info-label">Telefono &amp; WhatsApp</span>
@@ -268,8 +278,8 @@ export function ContattiPage() {
               </div>
 
               <div className="info-item">
-                <div className="icon-wrapper">
-                  <Mail size={20} />
+                <div className="icon-wrapper" aria-hidden="true">
+                  <Mail size={20} aria-hidden="true" />
                 </div>
                 <div>
                   <span className="info-label">Email Professionale</span>
@@ -280,8 +290,8 @@ export function ContattiPage() {
               </div>
 
               <div className="info-item">
-                <div className="icon-wrapper">
-                  <MapPin size={20} />
+                <div className="icon-wrapper" aria-hidden="true">
+                  <MapPin size={20} aria-hidden="true" />
                 </div>
                 <div>
                   <span className="info-label">Sedi Principali</span>
@@ -290,8 +300,8 @@ export function ContattiPage() {
               </div>
 
               <div className="info-item">
-                <div className="icon-wrapper">
-                  <Clock size={20} />
+                <div className="icon-wrapper" aria-hidden="true">
+                  <Clock size={20} aria-hidden="true" />
                 </div>
                 <div>
                   <span className="info-label">Orario di Ricevimento</span>
@@ -315,7 +325,7 @@ export function ContattiPage() {
               <p>Compila i campi qui sotto. Ti risponderò personalmente con rispetto e precisione.</p>
             </div>
 
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit} noValidate aria-busy={isSubmitting}>
               <MatFormField label="Nome e Cognome *" error={nomeError}>
                 <MatInput
                   value={formData.nome}
@@ -323,6 +333,8 @@ export function ContattiPage() {
                   onBlur={() => handleBlur('nome')}
                   placeholder="es. Maria Rossi"
                   autoComplete="name"
+                  maxLength={100}
+                  aria-required="true"
                   required
                 />
               </MatFormField>
@@ -335,6 +347,8 @@ export function ContattiPage() {
                   onBlur={() => handleBlur('email')}
                   placeholder="es. maria.rossi@email.com"
                   autoComplete="email"
+                  maxLength={120}
+                  aria-required="true"
                   required
                 />
               </MatFormField>
@@ -343,6 +357,8 @@ export function ContattiPage() {
                 <MatSelect
                   value={formData.sede}
                   onChange={(e) => setFormData({ ...formData, sede: e.target.value })}
+                  aria-required="true"
+                  required
                 >
                   <option value="Sassoferrato">Studio di Sassoferrato (Lunedì &amp; Giovedì)</option>
                   <option value="Ancona">Studio di Ancona (Martedì &amp; Venerdì)</option>
@@ -351,8 +367,26 @@ export function ContattiPage() {
                 </MatSelect>
               </MatFormField>
 
+              <div
+                role="note"
+                style={{
+                  padding: '10px 14px',
+                  marginBottom: '12px',
+                  borderRadius: '10px',
+                  border: '1px solid var(--border-subtle)',
+                  background: 'var(--bg-primary)',
+                  fontSize: '0.85rem',
+                  lineHeight: 1.5,
+                  color: 'var(--text-secondary)',
+                }}
+              >
+                <strong>Tutela dei dati sanitari (Art. 9 GDPR):</strong> per la tua riservatezza,{' '}
+                <strong>non inserire diagnosi, referti medici o dati clinici dettagliati</strong> in questo modulo.
+                Indica solo una breve descrizione generale della richiesta (es. età indicativa e ambito).
+              </div>
+
               <MatFormField
-                label="Come posso aiutarti? (età, tipo di richiesta...) *"
+                label="Richiesta generale (senza dati clinici dettagliati) *"
                 error={messaggioError}
               >
                 <MatTextarea
@@ -360,7 +394,9 @@ export function ContattiPage() {
                   value={formData.messaggio}
                   onChange={(e) => setFormData({ ...formData, messaggio: e.target.value })}
                   onBlur={() => handleBlur('messaggio')}
-                  placeholder="Descrivi con parole tue le difficoltà o il motivo della richiesta. Non preoccuparti dei termini tecnici: spiegami semplicemente la situazione."
+                  placeholder="Indica brevemente il motivo del contatto (es. richiesta colloquio conoscitivo per fascia d'età). Eventuali dettagli clinici verranno raccolti in sede di colloquio."
+                  maxLength={3000}
+                  aria-required="true"
                   required
                 />
               </MatFormField>
@@ -396,20 +432,27 @@ export function ContattiPage() {
                     setFormData({ ...formData, privacyAccepted: e.target.checked });
                     handleBlur('privacyAccepted');
                   }}
+                  aria-required="true"
+                  aria-invalid={Boolean(privacyError)}
+                  aria-describedby={privacyError ? 'privacy-error' : undefined}
                 >
                   <span className="privacy-label">
-                    Dichiaro di aver letto l'
+                    Dichiaro di aver preso visione dell&apos;
                     <Link
-                      to="/privacy"
+                      to="/privacy-policy"
                       style={{ color: 'var(--accent-primary)', fontWeight: 700, textDecoration: 'underline' }}
                       onClick={(e) => e.stopPropagation()}
                     >
-                      informativa sulla privacy (GDPR)
+                      Informativa sulla Privacy (GDPR)
                     </Link>
-                    {' '}e acconsento al trattamento dei dati personali per la gestione della richiesta. *
+                    {' '}e acconsento al trattamento dei dati per la gestione della richiesta. *
                   </span>
                 </MatCheckbox>
-                {privacyError && <div className="privacy-error">{privacyError}</div>}
+                {privacyError && (
+                  <div id="privacy-error" className="privacy-error" role="alert">
+                    {privacyError}
+                  </div>
+                )}
               </div>
 
               <div className="submit-row">
@@ -419,14 +462,14 @@ export function ContattiPage() {
                   className="submit-terracotta-btn"
                   disabled={isSubmitting}
                 >
-                  <Send size={18} className="btn-icon" />
+                  <Send size={18} className="btn-icon" aria-hidden="true" />
                   <span>{isSubmitting ? 'Invio del messaggio...' : 'Invia la Richiesta'}</span>
                 </MatButton>
               </div>
 
               {/* Micro-nota rassicurante */}
               <div className="privacy-reassurance-note">
-                <span className="lock-icon">🔒</span>
+                <span className="lock-icon" aria-hidden="true">🔒</span>
                 <span>
                   I tuoi dati sono protetti e trattati con la massima riservatezza secondo il GDPR. Riceverai risposta personalmente entro <strong>24-48 ore lavorative</strong>.
                 </span>

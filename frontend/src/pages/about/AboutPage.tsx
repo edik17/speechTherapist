@@ -62,7 +62,7 @@ export function AboutPage() {
               className="profile-img"
             />
             <div className="bio-quote-overlay">
-              <Heart size={18} className="quote-icon" />
+              <Heart size={18} className="quote-icon" aria-hidden="true" />
               <span>La cura comincia sempre dall'ascolto autentico della persona.</span>
             </div>
           </div>
@@ -76,7 +76,7 @@ export function AboutPage() {
               className="download-cv-btn"
               title="Scarica il Curriculum Vitae in formato europeo (PDF)"
             >
-              <Download size={17} />
+              <Download size={17} aria-hidden="true" />
               <span>Scarica il Curriculum Vitae (PDF)</span>
             </a>
           </div>
@@ -120,7 +120,7 @@ export function AboutPage() {
       {/* ============================================ */}
       <FadeUp as="section" className="manifesto-section">
         <div className="manifesto-card card">
-          <div className="manifesto-icon">
+          <div className="manifesto-icon" aria-hidden="true">
             <Quote size={34} />
           </div>
           <blockquote className="manifesto-text">
@@ -147,11 +147,11 @@ export function AboutPage() {
           </p>
           <div className="about-cta-actions">
             <MatButton variant="raised" to="/contatti" className="about-btn-cta">
-              <CalendarCheck size={18} />
+              <CalendarCheck size={18} aria-hidden="true" />
               <span>Contattami o Prenota una Valutazione</span>
             </MatButton>
             <MatButton variant="stroked" to="/sedi" className="about-btn-ghost">
-              <MapPin size={18} />
+              <MapPin size={18} aria-hidden="true" />
               <span>Visualizza le Sedi sul Territorio</span>
             </MatButton>
             <a
@@ -160,7 +160,7 @@ export function AboutPage() {
               rel="noopener noreferrer"
               className="about-btn-ghost"
             >
-              <FileText size={18} />
+              <FileText size={18} aria-hidden="true" />
               <span>Visualizza CV Ufficiale (PDF)</span>
             </a>
           </div>

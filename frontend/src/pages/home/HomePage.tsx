@@ -99,27 +99,27 @@ export function HomePage() {
             {/* Doppia CTA (Primaria solida Terracotta, Secondaria Ghost) */}
             <div className="hero-actions">
               <MatButton variant="raised" to="/contatti" className="btn-primary-terracotta">
-                <CalendarCheck size={18} />
+                <CalendarCheck size={18} aria-hidden="true" />
                 <span>Prenota una Valutazione</span>
               </MatButton>
               <MatButton variant="stroked" to="/chi-sono" className="btn-secondary-ghost">
                 <span>Scopri chi sono e di cosa mi occupo</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={16} aria-hidden="true" />
               </MatButton>
             </div>
 
             {/* Micro-punti di fiducia */}
             <div className="hero-trust-list">
               <div className="trust-item">
-                <MapPin size={16} />
+                <MapPin size={16} aria-hidden="true" />
                 <span>3 Sedi (Sassoferrato, Ancona, Jesi)</span>
               </div>
               <div className="trust-item">
-                <ShieldCheck size={16} />
+                <ShieldCheck size={16} aria-hidden="true" />
                 <span>Iscritta all'Albo TSRM-PSTRP di Ancona, Ascoli Piceno, Fermo, Macerata</span>
               </div>
               <div className="trust-item">
-                <Heart size={16} />
+                <Heart size={16} aria-hidden="true" />
                 <span>Alleanza e condivisione</span>
               </div>
             </div>
@@ -155,7 +155,7 @@ export function HomePage() {
 
         <div className="pillars-grid">
           <FadeUp fadeDelay={100} className="pillar-card card">
-            <div className="pillar-icon-wrap">
+            <div className="pillar-icon-wrap" aria-hidden="true">
               <Heart size={24} />
             </div>
             <h3>Ascolto &amp; Personalizzazione</h3>
@@ -163,7 +163,7 @@ export function HomePage() {
           </FadeUp>
 
           <FadeUp fadeDelay={200} className="pillar-card card">
-            <div className="pillar-icon-wrap">
+            <div className="pillar-icon-wrap" aria-hidden="true">
               <ShieldCheck size={24} />
             </div>
             <h3>Rigore Scientifico (EBP)</h3>
@@ -171,7 +171,7 @@ export function HomePage() {
           </FadeUp>
 
           <FadeUp fadeDelay={300} className="pillar-card card">
-            <div className="pillar-icon-wrap">
+            <div className="pillar-icon-wrap" aria-hidden="true">
               <BookOpen size={24} />
             </div>
             <h3>Lavoro di Rete</h3>
@@ -247,7 +247,7 @@ export function HomePage() {
             <FadeUp key={step.step} className="step-card card">
               <div className="step-header">
                 <span className="step-number">{step.step}</span>
-                <div className="step-icon-circle">
+                <div className="step-icon-circle" aria-hidden="true">
                   {step.icon === 'phone' && <Phone size={22} />}
                   {step.icon === 'users' && <Users size={22} />}
                   {step.icon === 'heart' && <Heart size={22} />}
@@ -264,7 +264,7 @@ export function HomePage() {
 
         <div className="steps-cta-row">
           <MatButton variant="stroked" to="/contatti" className="steps-action-btn">
-            <CalendarCheck size={16} />
+            <CalendarCheck size={16} aria-hidden="true" />
             <span>Contattami per un primo colloquio conoscitivo</span>
           </MatButton>
         </div>
@@ -285,7 +285,7 @@ export function HomePage() {
         <FadeUp className="google-summary-bar card">
           <div className="google-summary-left">
             <div className="google-logo-box">
-              <svg viewBox="0 0 24 24" width="28" height="28" aria-label="Google">
+              <svg viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="Google">
                 <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
                 <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
@@ -295,9 +295,9 @@ export function HomePage() {
             <div className="google-score-info">
               <div className="score-line">
                 <strong>{summary.rating.toFixed(1)}</strong>
-                <div className="stars-row" aria-label="5 stelle su 5">
+                <div className="stars-row" role="img" aria-label="5 stelle su 5">
                   {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} size={18} className="star-gold" fill="currentColor" />
+                    <Star key={star} size={18} className="star-gold" fill="currentColor" aria-hidden="true" />
                   ))}
                 </div>
                 <span className="rating-badge">Eccellente</span>
@@ -308,7 +308,7 @@ export function HomePage() {
 
           <div className="google-summary-right">
             <a href={toSafeHttpsUrl(summary.writeReviewUrl)} target="_blank" rel="noopener noreferrer" className="google-cta-btn">
-              <ExternalLink size={15} />
+              <ExternalLink size={15} aria-hidden="true" />
               <span>Scrivi una recensione su Google</span>
             </a>
           </div>
@@ -319,13 +319,13 @@ export function HomePage() {
           {reviews.slice(0, 3).map((rev) => (
             <FadeUp as="article" key={rev.author + rev.text} className="home-review-card card">
               <div className="review-top">
-                <div className="stars-row" aria-label="5 stelle">
+                <div className="stars-row" role="img" aria-label="5 stelle su 5">
                   {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} size={16} className="star-gold" fill="currentColor" />
+                    <Star key={star} size={16} className="star-gold" fill="currentColor" aria-hidden="true" />
                   ))}
                 </div>
                 <span className="verified-google-pill">
-                  <svg viewBox="0 0 24 24" width="12" height="12">
+                  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
                     <path fill="#4285F4" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                   </svg>
                   <span>Verificata</span>
@@ -335,7 +335,7 @@ export function HomePage() {
               <p className="review-quote">“{rev.text}”</p>
 
               <div className="review-author-wrap">
-                <div className="author-circle">{rev.author.charAt(0)}</div>
+                <div className="author-circle" aria-hidden="true">{rev.author.charAt(0)}</div>
                 <div className="author-meta">
                   <strong className="author-name">{rev.author}</strong>
                   {rev.role && <span className="author-role">{rev.role}</span>}
@@ -348,7 +348,7 @@ export function HomePage() {
         <div className="reviews-bottom-action">
           <Link to="/testimonianze" className="view-all-reviews-link">
             <span>Leggi tutte le testimonianze e recensioni dei pazienti</span>
-            <ArrowRight size={16} />
+            <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </FadeUp>
@@ -365,12 +365,12 @@ export function HomePage() {
             </p>
             <div className="banner-actions">
               <MatButton variant="raised" to="/contatti" className="banner-terracotta-btn">
-                <CalendarCheck size={18} />
+                <CalendarCheck size={18} aria-hidden="true" />
                 <span>Contattami o Prenota una Visita</span>
               </MatButton>
               <MatButton variant="basic" to="/faq" className="banner-faq-link">
                 <span>Leggi le domande frequenti (FAQ)</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={16} aria-hidden="true" />
               </MatButton>
             </div>
           </div>

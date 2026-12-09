@@ -35,7 +35,7 @@ export function FacilityIdentityBanner({
           <span className="facility-type-label">{facilityType}</span>
           <h2 className="facility-title">{facilityName}</h2>
           <p className="facility-address">
-            <MapPin size={14} className="address-pin-icon" />
+            <MapPin size={14} className="address-pin-icon" aria-hidden="true" />
             <span>{address}</span>
           </p>
         </div>
@@ -43,7 +43,7 @@ export function FacilityIdentityBanner({
 
       {accreditation && (
         <div className="facility-accreditation">
-          <ShieldCheck size={16} className="accreditation-icon" />
+          <ShieldCheck size={16} className="accreditation-icon" aria-hidden="true" />
           <span>{accreditation}</span>
         </div>
       )}

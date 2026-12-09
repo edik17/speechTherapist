@@ -52,8 +52,8 @@
     margin-bottom: 36px;
 
     .btn-primary-terracotta {
-      background: var(--accent-primary) !important;
-      color: #FAF7F2 !important;
+      background: var(--accent-btn-bg) !important;
+      color: var(--accent-btn-text) !important;
       padding: 14px 28px !important;
       border-radius: 999px !important;
       font-weight: 700 !important;
@@ -66,7 +66,7 @@
       transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease !important;
 
       &:hover {
-        background: var(--accent-primary-hover) !important;
+        background: var(--accent-btn-hover) !important;
         transform: translateY(-2px);
         box-shadow: 0 10px 24px rgba(212, 106, 78, 0.45) !important;
       }
@@ -193,7 +193,7 @@
 
 .pillars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 24px;
 
   .pillar-card {
@@ -674,7 +674,7 @@ body.dark-mode .interview-section {
 
   .home-reviews-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     gap: 24px;
     margin-bottom: 32px;
 
@@ -839,8 +839,8 @@ body.dark-mode .interview-section {
         flex-wrap: wrap;
 
         .banner-terracotta-btn {
-          background: var(--accent-primary) !important;
-          color: #FAF7F2 !important;
+          background: var(--accent-btn-bg) !important;
+          color: var(--accent-btn-text) !important;
           padding: 12px 28px !important;
           border-radius: 999px !important;
           font-weight: 700 !important;
@@ -850,7 +850,7 @@ body.dark-mode .interview-section {
           box-shadow: 0 4px 16px rgba(212, 106, 78, 0.35) !important;
 
           &:hover {
-            background: var(--accent-primary-hover) !important;
+            background: var(--accent-btn-hover) !important;
             transform: translateY(-2px);
           }
         }
@@ -884,14 +884,6 @@ body.dark-mode .interview-section {
     order: -1;
     .photo-organic-frame .hero-doctor-img {
       height: 380px;
-    }
-  }
-
-  .bento-grid {
-    grid-template-columns: 1fr;
-
-    .bento-card.bento-wide {
-      grid-column: span 1;
     }
   }
 }

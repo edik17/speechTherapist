@@ -463,7 +463,7 @@ body.dark-mode .contact-header {
     }
 
     .privacy-error {
-      color: #D32F2F;
+      color: var(--error-color);
       font-size: 0.78rem;
       margin-left: 32px;
       font-weight: 500;
@@ -537,11 +537,6 @@ body.dark-mode {
   }
 
   .info-card .info-list .info-item .icon-wrapper {
-    background: rgba(142, 175, 159, 0.2);
-    color: #A8D5C2;
-  }
-
-  .studios-section .studios-grid .studio-card .studio-header .studio-badge-row .days-badge {
     background: rgba(142, 175, 159, 0.2);
     color: #A8D5C2;
   }

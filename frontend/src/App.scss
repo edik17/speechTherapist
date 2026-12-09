@@ -227,8 +227,8 @@
     }
 
     &.mobile-cta-link {
-      background: var(--accent-primary);
-      color: #FAF7F2;
+      background: var(--accent-btn-bg);
+      color: var(--accent-btn-text);
       display: flex;
       align-items: center;
       justify-content: space-between;

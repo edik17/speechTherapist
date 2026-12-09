@@ -1,4 +1,5 @@
 import { Testimonial, ReviewsApiResponse, GoogleReviewsSummary } from '../models/testimonial.model';
+import { toSafeHttpsUrl } from '../../shared/utils/url';
 
 const DEFAULT_REVIEWS: Testimonial[] = [
   {
@@ -60,23 +61,41 @@ export const testimonialsService = {
   },
 
   async getReviews(): Promise<ReviewsApiResponse> {
-    const isLocalhost = typeof window !== 'undefined' && 
+    const isLocalhost = typeof window !== 'undefined' &&
       (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
     const apiUrl = isLocalhost ? 'http://localhost:8080/api/reviews' : '/api/reviews';
 
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 6000);
+
     try {
-      const response = await fetch(apiUrl);
-      if (!response.ok) {
+      const response = await fetch(apiUrl, { signal: controller.signal });
+      const contentType = response.headers.get('content-type') || '';
+      if (!response.ok || !contentType.includes('application/json')) {
         throw new Error(`HTTP ${response.status}`);
       }
       const data: ReviewsApiResponse = await response.json();
-      if (!data || !data.reviews || data.reviews.length === 0) {
+      if (!data || !Array.isArray(data.reviews) || data.reviews.length === 0) {
         return { summary: DEFAULT_SUMMARY, reviews: DEFAULT_REVIEWS };
       }
-      return data;
-    } catch (err) {
+      return {
+        summary: {
+          ...DEFAULT_SUMMARY,
+          ...(data.summary || {}),
+          placeUrl: toSafeHttpsUrl(data.summary?.placeUrl, DEFAULT_SUMMARY.placeUrl),
+          writeReviewUrl: toSafeHttpsUrl(data.summary?.writeReviewUrl, DEFAULT_SUMMARY.writeReviewUrl),
+        },
+        reviews: data.reviews.map((r) => ({
+          ...r,
+          authorPhotoUrl: r.authorPhotoUrl ? toSafeHttpsUrl(r.authorPhotoUrl, '') : '',
+          reviewUrl: r.reviewUrl ? toSafeHttpsUrl(r.reviewUrl, DEFAULT_SUMMARY.placeUrl) : '',
+        })),
+      };
+    } catch {
       // Fallback trasparente alle recensioni verificate
       return { summary: DEFAULT_SUMMARY, reviews: DEFAULT_REVIEWS };
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
 };

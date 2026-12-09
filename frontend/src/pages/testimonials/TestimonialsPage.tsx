@@ -82,9 +82,9 @@ export function TestimonialsPage() {
             <div key={t.author + t.text} className="swiper-slide">
               <div className="testimonial-card card">
                 <div className="card-top">
-                  <div className="stars" aria-label="5 stelle su 5">
+                  <div className="stars" role="img" aria-label="5 stelle su 5">
                     {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} size={18} className="star-icon" fill="currentColor" />
+                      <Star key={star} size={18} className="star-icon" fill="currentColor" aria-hidden="true" />
                     ))}
                   </div>
                   {t.tag ? (
@@ -95,7 +95,7 @@ export function TestimonialsPage() {
                 </div>
 
                 <div className="quote-wrapper">
-                  <Quote size={28} className="quote-icon" />
+                  <Quote size={28} className="quote-icon" aria-hidden="true" />
                   <p className="quote-text">“{t.text}”</p>
                 </div>
 
@@ -104,7 +104,7 @@ export function TestimonialsPage() {
                     {t.authorPhotoUrl ? (
                       <img src={t.authorPhotoUrl} alt={t.author} className="google-avatar-img" />
                     ) : (
-                      <span>{t.author.charAt(0)}</span>
+                      <span aria-hidden="true">{t.author.charAt(0)}</span>
                     )}
                   </div>
                   <div className="author-details">
@@ -112,7 +112,7 @@ export function TestimonialsPage() {
                       <strong className="author-name">{t.author}</strong>
                       {t.isGoogleVerified && (
                         <span className="google-verified-badge" title="Recensione verificata su Google">
-                          <svg viewBox="0 0 24 24" width="13" height="13">
+                          <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true">
                             <path fill="#4285F4" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                           </svg>
                           <span>Google</span>
@@ -132,9 +132,9 @@ export function TestimonialsPage() {
 
         {/* Controlli di navigazione */}
         <div className="swiper-controls">
-          <div className="swiper-button-prev custom-nav-btn" aria-label="Recensione precedente"></div>
+          <button type="button" className="swiper-button-prev custom-nav-btn" aria-label="Recensione precedente"></button>
           <div className="swiper-pagination"></div>
-          <div className="swiper-button-next custom-nav-btn" aria-label="Recensione successiva"></div>
+          <button type="button" className="swiper-button-next custom-nav-btn" aria-label="Recensione successiva"></button>
         </div>
       </div>
 
@@ -142,7 +142,7 @@ export function TestimonialsPage() {
       <FadeUp className="google-reviews-banner card">
         <div className="google-badge-left">
           <div className="google-icon-wrapper">
-            <svg viewBox="0 0 24 24" width="28" height="28">
+            <svg viewBox="0 0 24 24" width="28" height="28" role="img" aria-label="Google">
               <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
               <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
               <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
@@ -152,9 +152,9 @@ export function TestimonialsPage() {
           <div className="google-text">
             <div className="google-score">
               <strong>{summary.rating.toFixed(1)}</strong>
-              <div className="stars">
+              <div className="stars" role="img" aria-label="5 stelle su 5">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} size={16} className="star-icon" fill="currentColor" />
+                  <Star key={star} size={16} className="star-icon" fill="currentColor" aria-hidden="true" />
                 ))}
               </div>
               <span>({summary.totalReviews} recensioni verificate su Google)</span>
@@ -171,7 +171,7 @@ export function TestimonialsPage() {
             className="google-review-btn"
           >
             <span>Lascia una recensione su Google</span>
-            <ExternalLink size={16} />
+            <ExternalLink size={16} aria-hidden="true" />
           </a>
         </div>
       </FadeUp>

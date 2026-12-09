@@ -68,6 +68,7 @@ export function SeasonalControl({
 }: SeasonalControlProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
 
   const activeOption =
     SEASON_OPTIONS.find((opt) => opt.value === season) ?? SEASON_OPTIONS[0];
@@ -88,6 +89,7 @@ export function SeasonalControl({
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setIsOpen(false);
+        triggerRef.current?.focus();
       }
     };
 
@@ -102,11 +104,13 @@ export function SeasonalControl({
   const handleSelect = (nextSeason: SeasonType) => {
     onChange(nextSeason);
     setIsOpen(false);
+    triggerRef.current?.focus();
   };
 
   return (
     <div ref={containerRef} className={`seasonal-control ${className}`.trim()}>
       <button
+        ref={triggerRef}
         type="button"
         className={`season-trigger-btn season-${season} ${isOpen ? 'is-open' : ''}`}
         onClick={() => setIsOpen((prev) => !prev)}
@@ -115,7 +119,7 @@ export function SeasonalControl({
         aria-label={`Atmosfera stagionale: ${activeOption.label}`}
         title={`Atmosfera stagionale: ${activeOption.label}`}
       >
-        <ActiveIcon size={18} className="season-icon" />
+        <ActiveIcon size={18} className="season-icon" aria-hidden="true" />
       </button>
 
       {isOpen && (
@@ -151,7 +155,7 @@ export function SeasonalControl({
                     <strong>{opt.label}</strong>
                     <small>{opt.description}</small>
                   </span>
-                  {isSelected && <Check size={14} className="option-check" />}
+                  {isSelected && <Check size={14} className="option-check" aria-hidden="true" />}
                 </button>
               );
             })}

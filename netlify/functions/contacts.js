@@ -62,10 +62,10 @@ exports.handler = async function (event, context) {
     };
   }
 
-  const { nome, email, messaggio, sede, website, _gotcha } = body;
+  const { nome, email, messaggio, sede, privacyAccepted, website, _gotcha } = body && typeof body === 'object' ? body : {};
 
   // 1. Protezione Honeypot anti-bot
-  if (website || _gotcha) {
+  if (String(website || '').trim() || String(_gotcha || '').trim()) {
     return {
       statusCode: 200,
       headers,
@@ -73,8 +73,9 @@ exports.handler = async function (event, context) {
     };
   }
 
-  // 2. Validazione presenza campi
-  if (!nome || !email || !messaggio) {
+  // 2. Validazione presenza e tipo campi
+  if (typeof nome !== 'string' || typeof email !== 'string' || typeof messaggio !== 'string' ||
+      !nome.trim() || !email.trim() || !messaggio.trim()) {
     return {
       statusCode: 400,
       headers,
@@ -82,8 +83,16 @@ exports.handler = async function (event, context) {
     };
   }
 
-  // 3. Sanitizzazione anti-CRLF
-  const cleanNome = String(nome).replace(/[\r\n"<>]/g, '').trim().substring(0, 100);
+  if (privacyAccepted === false) {
+    return {
+      statusCode: 400,
+      headers,
+      body: JSON.stringify({ message: 'È necessario esprimere il consenso al trattamento dati per procedere.' })
+    };
+  }
+
+  // 3. Sanitizzazione anti-CRLF e control chars
+  const cleanNome = nome.replace(/[\x00-\x1F\x7F\r\n"<>\\]/g, '').trim().substring(0, 100);
   if (cleanNome.length < 2) {
     return {
       statusCode: 400,
@@ -92,8 +101,8 @@ exports.handler = async function (event, context) {
     };
   }
 
-  const cleanEmail = String(email).trim().toLowerCase().substring(0, 120);
-  if (!EMAIL_REGEX.test(cleanEmail) || /[\r\n]/.test(cleanEmail)) {
+  const cleanEmail = email.trim().toLowerCase().substring(0, 120);
+  if (!EMAIL_REGEX.test(cleanEmail) || /[\r\n\x00-\x1F\x7F]/.test(cleanEmail)) {
     return {
       statusCode: 400,
       headers,
@@ -101,8 +110,14 @@ exports.handler = async function (event, context) {
     };
   }
 
-  const cleanSede = String(sede || 'Generale').replace(/[\r\n"<>]/g, '').trim().substring(0, 80);
-  const cleanMessaggio = String(messaggio).trim().substring(0, 3000);
+  const cleanSede = (typeof sede === 'string' ? sede : 'Generale')
+    .replace(/[\x00-\x1F\x7F\r\n"<>\\]/g, '')
+    .trim()
+    .substring(0, 80) || 'Generale';
+  const cleanMessaggio = messaggio
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '')
+    .trim()
+    .substring(0, 3000);
   if (cleanMessaggio.length < 5) {
     return {
       statusCode: 400,
@@ -115,7 +130,7 @@ exports.handler = async function (event, context) {
   const smtpPass = process.env.SMTP_PASS;
   const mailTo = process.env.MAIL_TO || smtpUser;
 
-  if (!smtpUser || !smtpPass) {
+  if (!smtpUser || !smtpPass || !mailTo) {
     console.error("Credenziali SMTP non configurate su Netlify Environment Variables.");
     return {
       statusCode: 500,
@@ -126,6 +141,9 @@ exports.handler = async function (event, context) {
 
   const transporter = nodemailer.createTransport({
     service: 'gmail',
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
     auth: {
       user: smtpUser,
       pass: smtpPass
