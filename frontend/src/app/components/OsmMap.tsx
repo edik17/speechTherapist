@@ -57,7 +57,6 @@ export function OsmMap({ lat, lng, title, address, zoom = 16 }: OsmMapProps) {
   }, [consent.externalMaps, lat, lng, title, address, zoom]);
 
   if (!consent.externalMaps) {
-    const externalOsmUrl = `https://www.openstreetmap.org/?mlat=${encodeURIComponent(String(lat))}&mlon=${encodeURIComponent(String(lng))}#map=${zoom}/${lat}/${lng}`;
     return (
       <div
         className="sede-map-iframe"
@@ -69,35 +68,24 @@ export function OsmMap({ lat, lng, title, address, zoom = 16 }: OsmMapProps) {
           alignItems: 'center',
           justifyContent: 'center',
           textAlign: 'center',
-          padding: '1.25rem',
-          gap: '0.75rem',
+          padding: '1rem',
+          gap: '0.65rem',
           background: 'var(--bg-elevated, #f7f4ee)',
           border: '1px solid var(--border-subtle, rgba(27, 59, 54, 0.16))',
           borderRadius: '14px',
         }}
       >
-        <MapPin size={24} aria-hidden="true" />
-        <p style={{ margin: 0, fontSize: '0.9rem', maxWidth: '42ch' }}>
-          Mappa interattiva (OpenStreetMap) disattivata per tutelare la tua privacy:
-          il caricamento trasmette il tuo indirizzo IP ai server di OpenStreetMap.
+        <MapPin size={22} aria-hidden="true" />
+        <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.45, maxWidth: '42ch' }}>
+          Mappa OpenStreetMap disattivata per tutelare la tua privacy (evita l&apos;invio del tuo IP a terzi).
         </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
-          <button
-            type="button"
-            className="mat-mdc-button-base mat-mdc-raised-button"
-            onClick={() => saveConsentPreferences({ externalMaps: true })}
-          >
-            <span className="mdc-button__label">Accetta e carica mappa</span>
-          </button>
-          <a
-            href={externalOsmUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mat-mdc-button-base mat-mdc-outlined-button"
-          >
-            <span className="mdc-button__label">Apri su OpenStreetMap</span>
-          </a>
-        </div>
+        <button
+          type="button"
+          className="mat-mdc-button-base mat-mdc-raised-button"
+          onClick={() => saveConsentPreferences({ externalMaps: true })}
+        >
+          <span className="mdc-button__label">Accetta e carica mappa</span>
+        </button>
       </div>
     );
   }

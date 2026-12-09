@@ -83,14 +83,14 @@ export default function App() {
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') {
-      setIsDarkMode(false);
-      document.body.classList.remove('dark-mode');
-      document.documentElement.classList.remove('dark-mode');
-    } else {
+    if (savedTheme === 'dark') {
       setIsDarkMode(true);
       document.body.classList.add('dark-mode');
       document.documentElement.classList.add('dark-mode');
+    } else {
+      setIsDarkMode(false);
+      document.body.classList.remove('dark-mode');
+      document.documentElement.classList.remove('dark-mode');
     }
   }, []);
 
