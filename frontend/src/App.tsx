@@ -361,11 +361,11 @@ export default function App() {
           <div className="footer-brand">
             <h3>Dott.ssa Eleonora Mariotti</h3>
             <p>
-              <strong>Logopedista</strong> — Iscritta all&apos;Albo TSRM-PSTRP AN-AP-FM-MC n. 415.<br />
+              <strong>Logopedista</strong> — Iscritta all&apos;Albo TSRM-PSTRP AN-AP-FM-MC n. 336.<br />
               Percorsi clinici personalizzati a Sassoferrato (Via Roma 39), Ancona (Via Rossa Guido 8) e Jesi (Viale Gallodoro 70/a).
             </p>
             <p style={{ fontSize: '0.84rem', marginTop: '0.5rem', opacity: 0.9 }}>
-              P.IVA: 02062460429 · PEC: [DA COMPILARE: Indirizzo PEC]
+              P.IVA: 02953590425 · PEC: eleonora.mariotti@pec.tsrm-pstrp.org
             </p>
           </div>
 
@@ -408,7 +408,7 @@ export default function App() {
 
         <div className="footer-bottom">
           <span>
-            &copy; {year} Dott.ssa Eleonora Mariotti — Logopedista — P.IVA 02062460429 — Albo TSRM-PSTRP AN-AP-FM-MC n. 415
+            &copy; {year} Dott.ssa Eleonora Mariotti — Logopedista — P.IVA 02953590425 — Albo TSRM-PSTRP AN-AP-FM-MC n. 336
           </span>
           <div className="social-links">
             <a

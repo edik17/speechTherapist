@@ -40,11 +40,11 @@ export function PrivacyPage() {
         </div>
         <p>
           <strong>Dott.ssa Eleonora Mariotti</strong> — Logopedista<br />
-          Partita IVA: <strong>02062460429</strong><br />
-          Iscrizione Albo Logopedisti: <strong>Ordine TSRM-PSTRP AN-AP-FM-MC n. 415</strong><br />
-          Sede legale / fiscale: <strong>[DA COMPILARE: Indirizzo sede legale/fiscale]</strong><br />
+          Partita IVA: <strong>02953590425</strong><br />
+          Iscrizione Albo Logopedisti: <strong>Ordine TSRM-PSTRP AN-AP-FM-MC n. 336</strong><br />
+          Sede legale / fiscale: <strong>Via Ugo La Malfa 1/D — [DA COMPILARE: CAP, Comune e Provincia]</strong><br />
           Sedi operative: Sassoferrato (Via Roma 39) · Ancona (Via Rossa Guido 8) · Jesi (Viale Gallodoro 70/a)<br />
-          PEC: <strong>[DA COMPILARE: Indirizzo PEC]</strong><br />
+          PEC: <a href="mailto:eleonora.mariotti@pec.tsrm-pstrp.org" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 600 }}>eleonora.mariotti@pec.tsrm-pstrp.org</a><br />
           Email di contatto: <a href="mailto:mariotti.eleonora14@gmail.com" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 600 }}>mariotti.eleonora14@gmail.com</a> · Tel: <a href="tel:+393661460520" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 600 }}>+39 366 146 0520</a>
         </p>
 
@@ -70,8 +70,8 @@ export function PrivacyPage() {
           Per l&apos;erogazione del sito e la gestione tecnica delle richieste intervengono esclusivamente i seguenti fornitori (per i quali verificare Nomina a Responsabile ex art. 28 GDPR / DPA ed eventuali clausole di trasferimento extra-UE):
         </p>
         <ul>
-          <li><strong>Hosting / Infrastruttura web:</strong> [DA COMPILARE: indicare il provider effettivo in uso tra Netlify / Vercel / Firebase Hosting].</li>
-          <li><strong>Invio notifiche email dal modulo contatti:</strong> Servizio SMTP / Serverless Function configurato dal Titolare ([DA COMPILARE: nome provider SMTP, es. Gmail / SMTP dedicato]).</li>
+          <li><strong>Hosting / Infrastruttura web:</strong> Vercel Inc. (erogazione del sito statico e routing applicativo).</li>
+          <li><strong>Invio notifiche email dal modulo contatti:</strong> Servizio SMTP Gmail / Google Workspace configurato dal Titolare (o invio diretto tramite client email dell&apos;utente in caso di fallback).</li>
           <li><strong>Recensioni Google (recupero lato server):</strong> API Google Places interrogata dal backend/funzione serverless senza esposizione diretta di tracker nel browser dell&apos;utente.</li>
           <li><strong>Mappe interattive (opzionali, solo previo consenso):</strong> OpenStreetMap nella pagina Sedi (maggiori dettagli nella <Link to="/cookie-policy" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 600 }}>Cookie Policy</Link>).</li>
         </ul>
@@ -79,7 +79,7 @@ export function PrivacyPage() {
         <h3>5. Periodo di conservazione</h3>
         <p>
           I dati inviati tramite il modulo di contatto sono conservati per il tempo strettamente necessario a gestire la richiesta
-          e comunque non oltre <strong>[DA COMPILARE: es. 12 mesi dall&apos;ultimo contatto]</strong>, salvo l&apos;instaurazione di un percorso clinico-sanitario
+          e comunque non oltre <strong>12 mesi dall&apos;ultimo contatto</strong>, salvo l&apos;instaurazione di un percorso clinico-sanitario
           (soggetto agli obblighi di conservazione previsti dalla normativa sanitaria vigente).
         </p>
 
@@ -88,7 +88,7 @@ export function PrivacyPage() {
           Ai sensi degli artt. 15–22 del GDPR, puoi esercitare in qualsiasi momento i diritti di accesso, rettifica, cancellazione,
           limitazione, opposizione e portabilità scrivendo a{' '}
           <a href="mailto:mariotti.eleonora14@gmail.com" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 600 }}>mariotti.eleonora14@gmail.com</a>{' '}
-          o all&apos;indirizzo PEC <strong>[DA COMPILARE: Indirizzo PEC]</strong>.
+          o all&apos;indirizzo PEC <a href="mailto:eleonora.mariotti@pec.tsrm-pstrp.org" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 600 }}>eleonora.mariotti@pec.tsrm-pstrp.org</a>.
           Hai inoltre il diritto di proporre reclamo all&apos;Autorità Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>www.garanteprivacy.it</a>).
         </p>
 

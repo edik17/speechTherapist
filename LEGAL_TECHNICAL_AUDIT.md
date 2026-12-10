@@ -23,7 +23,7 @@
 ### Obblighi informativi nel Footer & Pagine Legali
 - **`frontend/src/App.tsx`**:
   - Integrato `<CookieConsentBanner />`.
-  - Aggiornato il footer (visibile su tutte le pagine) con: Nome e Cognome (`Dott.ssa Eleonora Mariotti`), qualifica (`Logopedista`), `P.IVA 02062460429`, iscrizione Albo (`Albo TSRM-PSTRP AN-AP-FM-MC n. 415`), segnaposto PEC (`[DA COMPILARE: Indirizzo PEC]`), sedi operative e contatti, link a `/privacy-policy`, `/cookie-policy` e pulsante **Preferenze Cookie**.
+  - Aggiornato il footer (visibile su tutte le pagine) con: Nome e Cognome (`Dott.ssa Eleonora Mariotti`), qualifica (`Logopedista`), `P.IVA 02953590425`, iscrizione Albo (`Albo TSRM-PSTRP AN-AP-FM-MC n. 336`), PEC (`eleonora.mariotti@pec.tsrm-pstrp.org`), sedi operative e contatti, link a `/privacy-policy`, `/cookie-policy` e pulsante **Preferenze Cookie**.
 - **`frontend/src/pages/privacy/PrivacyPage.tsx`** *(aggiornato)* e **`frontend/src/pages/cookie/CookiePage.tsx`** *(nuovo)*:
   - Rotte registrate in `frontend/src/main.tsx`: `/privacy-policy` e `/cookie-policy` (con redirect da `/privacy` a `/privacy-policy`).
 
@@ -42,11 +42,9 @@
 
 ## 2. Elenco completo dei `[DA COMPILARE]` prima di andare online
 
-1. **`[DA COMPILARE: Indirizzo PEC]`** — in `frontend/src/App.tsx` (footer) e `frontend/src/pages/privacy/PrivacyPage.tsx` (art. 1 Titolare e art. 6 Diritti).
-2. **`[DA COMPILARE: Indirizzo sede legale/fiscale]`** — in `frontend/src/pages/privacy/PrivacyPage.tsx` (se diverso dalle sedi operative già indicate).
-3. **`[DA COMPILARE: indicare il provider effettivo in uso tra Netlify / Vercel / Firebase Hosting]`** — in `frontend/src/pages/privacy/PrivacyPage.tsx` (sezione 4, in base al servizio di deploy effettivamente attivo).
-4. **`[DA COMPILARE: nome provider SMTP, es. Gmail / SMTP dedicato]`** — in `frontend/src/pages/privacy/PrivacyPage.tsx` (sezione 4).
-5. **`[DA COMPILARE: es. 12 mesi dall'ultimo contatto]`** — in `frontend/src/pages/privacy/PrivacyPage.tsx` (sezione 5, periodo di conservazione delle richieste di contatto).
+1. **`[DA COMPILARE: CAP, Comune e Provincia]`** per la sede legale/fiscale `Via Ugo La Malfa 1/D` — in `frontend/src/pages/privacy/PrivacyPage.tsx` (art. 1 Titolare del Trattamento).
+
+*(Tutti gli altri campi — P.IVA `02953590425`, Albo `TSRM-PSTRP AN-AP-FM-MC n. 336`, PEC `eleonora.mariotti@pec.tsrm-pstrp.org`, hosting `Vercel Inc.`, SMTP `Gmail / Google Workspace` e conservazione `12 mesi dall'ultimo contatto` — sono stati compilati dai dati inseriti nel Google Doc.)*
 
 ---
 
