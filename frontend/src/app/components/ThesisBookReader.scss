@@ -560,13 +560,29 @@
     color: #dce6e2;
   }
 
-  /* Subtle custom scrollbar if a narrow device needs minor scrolling */
-  &::-webkit-scrollbar {
-    width: 4px;
+  --scrollbar-thumb: #5b8273;
+  --scrollbar-track: #edf3f0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  body.dark-mode & {
+    --scrollbar-thumb: #7aa696;
+    --scrollbar-track: #1b2a25;
   }
-  &::-webkit-scrollbar-thumb {
-    background: rgba(124, 157, 142, 0.35);
-    border-radius: 4px;
+
+  @supports not (scrollbar-color: auto) {
+    scrollbar-width: auto;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 4px;
+    }
+    &::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
   }
 
   h3,

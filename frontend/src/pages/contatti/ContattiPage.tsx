@@ -93,15 +93,12 @@ export function ContattiPage() {
       website: formData.website,
     };
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 10000);
-
     try {
       const response = await fetch(apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(sanitizedPayload),
-        signal: controller.signal,
+        signal: AbortSignal.timeout(10000),
       });
 
       const contentType = response.headers.get('content-type') || '';
@@ -161,7 +158,6 @@ export function ContattiPage() {
         'noopener,noreferrer'
       );
     } finally {
-      clearTimeout(timeoutId);
       setIsSubmitting(false);
     }
   };

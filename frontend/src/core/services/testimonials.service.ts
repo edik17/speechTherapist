@@ -65,11 +65,8 @@ export const testimonialsService = {
       (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
     const apiUrl = isLocalhost ? 'http://localhost:8080/api/reviews' : '/api/reviews';
 
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 6000);
-
     try {
-      const response = await fetch(apiUrl, { signal: controller.signal });
+      const response = await fetch(apiUrl, { signal: AbortSignal.timeout(6000) });
       const contentType = response.headers.get('content-type') || '';
       if (!response.ok || !contentType.includes('application/json')) {
         throw new Error(`HTTP ${response.status}`);
@@ -94,8 +91,6 @@ export const testimonialsService = {
     } catch {
       // Fallback trasparente alle recensioni verificate
       return { summary: DEFAULT_SUMMARY, reviews: DEFAULT_REVIEWS };
-    } finally {
-      clearTimeout(timeoutId);
     }
   }
 };

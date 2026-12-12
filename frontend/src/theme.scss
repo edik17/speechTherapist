@@ -47,6 +47,16 @@ body.dark-mode {
 }
 
 :root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
   // Editorial Healthcare Design Tokens (con raffinato tocco lilla acceso nello sfondo)
   --bg-primary: #F4ECF8;
   --bg-surface: #EDE0F4;

@@ -82,32 +82,62 @@ export default function App() {
   }, [open]);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'dark') {
-      setIsDarkMode(true);
-      document.body.classList.add('dark-mode');
-      document.documentElement.classList.add('dark-mode');
-    } else {
-      setIsDarkMode(false);
-      document.body.classList.remove('dark-mode');
-      document.documentElement.classList.remove('dark-mode');
-    }
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const syncTheme = () => {
+      const savedTheme = localStorage.getItem('theme');
+      const scheme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light dark';
+      const meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute('content', scheme);
+
+      const resolvedDark =
+        savedTheme === 'dark' || (savedTheme !== 'light' && mediaQuery.matches);
+      setIsDarkMode(resolvedDark);
+      document.body.classList.toggle('dark-mode', resolvedDark);
+      document.documentElement.classList.toggle('dark-mode', resolvedDark);
+    };
+
+    syncTheme();
+
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === 'theme' || event.key === null) {
+        syncTheme();
+      }
+    };
+
+    const handleSystemChange = () => {
+      if (!localStorage.getItem('theme')) {
+        syncTheme();
+      }
+    };
+
+    window.addEventListener('storage', handleStorage);
+    mediaQuery.addEventListener('change', handleSystemChange);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      mediaQuery.removeEventListener('change', handleSystemChange);
+    };
   }, []);
 
   const toggleTheme = () => {
-    setIsDarkMode((prev) => {
-      const next = !prev;
-      if (next) {
-        document.body.classList.add('dark-mode');
-        document.documentElement.classList.add('dark-mode');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        document.body.classList.remove('dark-mode');
-        document.documentElement.classList.remove('dark-mode');
-        localStorage.setItem('theme', 'light');
-      }
-      return next;
-    });
+    const osDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const targetDark = !isDarkMode;
+    const targetScheme = targetDark ? 'dark' : 'light';
+
+    if (targetDark === osDark) {
+      localStorage.removeItem('theme');
+    } else {
+      localStorage.setItem('theme', targetScheme);
+    }
+
+    const meta = document.querySelector('meta[name="color-scheme"]');
+    if (meta) {
+      meta.setAttribute('content', targetDark === osDark ? 'light dark' : targetScheme);
+    }
+
+    document.body.classList.toggle('dark-mode', targetDark);
+    document.documentElement.classList.toggle('dark-mode', targetDark);
+    setIsDarkMode(targetDark);
   };
 
   const scrollToTop = () => {
