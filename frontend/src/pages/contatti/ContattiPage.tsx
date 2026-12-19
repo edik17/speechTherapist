@@ -47,6 +47,7 @@ export function ContattiPage() {
 
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [fallbackMailtoUrl, setFallbackMailtoUrl] = useState<string | null>(null);
 
   const isToday = (dayIndex: number): boolean => {
     return new Date().getDay() === dayIndex;
@@ -130,6 +131,7 @@ export function ContattiPage() {
       }
 
       matSnackBar.open('Grazie per averci scritto! Ti risponderemo al più presto. 📩', 'Chiudi');
+      setFallbackMailtoUrl(null);
       setFormData({
         nome: '',
         email: '',
@@ -140,22 +142,19 @@ export function ContattiPage() {
       });
       setTouched({});
     } catch {
-      matSnackBar.open(
-        'Invio automatico non disponibile al momento. Abbiamo aperto la tua app email con il testo precompilato; i tuoi dati restano qui nel modulo.',
-        'OK'
-      );
-
-      // Fallback email precompilata senza cancellare i campi compilati
       const subject = encodeURIComponent(
         `Richiesta di contatto da ${sanitizedPayload.nome} - Sede: ${sanitizedPayload.sede}`
       );
       const body = encodeURIComponent(
         `Nome e Cognome: ${sanitizedPayload.nome}\nEmail: ${sanitizedPayload.email}\nSede scelta: ${sanitizedPayload.sede}\n\nMessaggio:\n${sanitizedPayload.messaggio}`
       );
-      window.open(
-        `mailto:mariotti.eleonora14@gmail.com?subject=${subject}&body=${body}`,
-        '_blank',
-        'noopener,noreferrer'
+      const mailtoHref = `mailto:mariotti.eleonora14@gmail.com?subject=${subject}&body=${body}`;
+      setFallbackMailtoUrl(mailtoHref);
+
+      matSnackBar.open(
+        'Invio automatico non disponibile al momento. Usa il pulsante email qui sotto per inviare la richiesta precompilata; i tuoi dati restano nel modulo.',
+        'OK',
+        { duration: 6500 }
       );
     } finally {
       setIsSubmitting(false);
@@ -462,6 +461,34 @@ export function ContattiPage() {
                   <span>{isSubmitting ? 'Invio del messaggio...' : 'Invia la Richiesta'}</span>
                 </MatButton>
               </div>
+
+              {fallbackMailtoUrl && (
+                <div
+                  role="alert"
+                  style={{
+                    marginTop: '14px',
+                    padding: '12px 14px',
+                    borderRadius: '10px',
+                    border: '1px solid var(--border-subtle)',
+                    background: 'var(--bg-primary)',
+                    fontSize: '0.88rem',
+                    lineHeight: 1.5,
+                  }}
+                >
+                  <p style={{ margin: '0 0 10px 0' }}>
+                    Il servizio di invio automatico non è al momento raggiungibile. Puoi inviare la stessa richiesta direttamente dalla tua app email:
+                  </p>
+                  <MatButton
+                    variant="stroked"
+                    href={fallbackMailtoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Mail size={16} aria-hidden="true" />
+                    <span>Apri nella tua app email</span>
+                  </MatButton>
+                </div>
+              )}
 
               {/* Micro-nota rassicurante */}
               <div className="privacy-reassurance-note">

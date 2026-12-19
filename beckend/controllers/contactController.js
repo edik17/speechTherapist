@@ -32,7 +32,7 @@ exports.addContact = async (req, res) => {
     return res.status(400).json({ message: "Tutti i campi obbligatori (Nome, Email, Messaggio) devono essere compilati." });
   }
 
-  if (privacyAccepted === false) {
+  if (privacyAccepted !== true) {
     return res.status(400).json({ message: "È necessario esprimere il consenso al trattamento dati per procedere." });
   }
 

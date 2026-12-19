@@ -8,8 +8,16 @@ const FINETUNE_FILE = path.join(__dirname, '..', '..', 'ai-engine', 'finetune', 
 const FEEDBACK_FILE = path.join(__dirname, '..', '..', 'ai-engine', 'finetune', 'feedback_dataset.jsonl');
 const PROTOCOLLI_FILE = path.join(__dirname, '..', '..', 'ai-engine', 'knowledge-base', 'protocolli_clinici.json');
 
+function ensureParentDir(filePath) {
+  const dir = path.dirname(filePath);
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir, { recursive: true });
+  }
+}
+
 // Inizializza file dati se non esiste
 if (!fs.existsSync(DATA_FILE)) {
+  ensureParentDir(DATA_FILE);
   fs.writeFileSync(DATA_FILE, JSON.stringify({ reports: [], evaluations: [] }, null, 2), 'utf-8');
 }
 
@@ -23,6 +31,7 @@ function readRecords() {
 }
 
 function writeRecords(data) {
+  ensureParentDir(DATA_FILE);
   fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf-8');
 }
 
@@ -245,6 +254,7 @@ exports.saveReport = (req, res) => {
           output: content,
           timestamp: new Date().toISOString()
         };
+        ensureParentDir(FINETUNE_FILE);
         fs.appendFileSync(FINETUNE_FILE, JSON.stringify(datasetEntry) + '\n', 'utf-8');
       } catch (err) {
         console.warn('[Clinical Controller] Impossibile aggiornare dataset fine-tuning:', err.message);
@@ -331,23 +341,25 @@ exports.saveFeedback = (req, res) => {
       aiResponse: typeof aiResponse === 'string' ? aiResponse : JSON.stringify(aiResponse),
       rating: rating === 'negative' ? 'negative' : 'positive',
       stars: Number(stars) || (rating === 'negative' ? 2 : 5),
-      correction: correction ? correction.trim() : '',
-      notes: notes ? notes.trim() : '',
+      correction: typeof correction === 'string' ? correction.trim() : '',
+      notes: typeof notes === 'string' ? notes.trim() : '',
       timestamp: new Date().toISOString()
     };
 
+    ensureParentDir(FEEDBACK_FILE);
     fs.appendFileSync(FEEDBACK_FILE, JSON.stringify(feedbackEntry) + '\n', 'utf-8');
 
     // Se c'è una correzione clinica esplicita o rating positivo, registriamo la coppia SFT
-    if (correction && prompt) {
+    if (feedbackEntry.correction && prompt) {
       const sftEntry = {
         instruction: `Sei l'assistente clinico logopedico della Dott.ssa Eleonora Mariotti. Dominio: ${domain}.`,
         input: prompt,
-        output: correction,
+        output: feedbackEntry.correction,
         rejectedOutput: aiResponse,
         rating: 'corrected',
         timestamp: new Date().toISOString()
       };
+      ensureParentDir(FINETUNE_FILE);
       fs.appendFileSync(FINETUNE_FILE, JSON.stringify(sftEntry) + '\n', 'utf-8');
     }
 

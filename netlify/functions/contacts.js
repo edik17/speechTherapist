@@ -83,7 +83,7 @@ exports.handler = async function (event, context) {
     };
   }
 
-  if (privacyAccepted === false) {
+  if (privacyAccepted !== true) {
     return {
       statusCode: 400,
       headers,

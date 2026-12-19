@@ -171,24 +171,27 @@ export async function streamClinicalReport({
             return accumulatedReport;
           }
 
+          let parsed: any;
           try {
-            const parsed = JSON.parse(rawData);
-            if (parsed.error) {
-              throw new Error(parsed.error);
-            }
-            if (parsed.done && parsed.fullContent) {
-              accumulatedReport = parsed.fullContent;
-              onChunk('', accumulatedReport);
-              onComplete?.(accumulatedReport);
-              return accumulatedReport;
-            }
-            const token = parsed.token ?? parsed.chunk ?? '';
-            if (token) {
-              accumulatedReport += token;
-              onChunk(token, accumulatedReport);
-            }
-          } catch (e) {
+            parsed = JSON.parse(rawData);
+          } catch {
             // Ignora righe non-JSON
+            continue;
+          }
+
+          if (parsed.error) {
+            throw new Error(parsed.error);
+          }
+          if (parsed.done && parsed.fullContent) {
+            accumulatedReport = parsed.fullContent;
+            onChunk('', accumulatedReport);
+            onComplete?.(accumulatedReport);
+            return accumulatedReport;
+          }
+          const token = parsed.token ?? parsed.chunk ?? '';
+          if (token) {
+            accumulatedReport += token;
+            onChunk(token, accumulatedReport);
           }
         } else if (trimmed.startsWith('event: error')) {
           throw new Error('Il server middleware ha notificato un errore di inferenza.');
@@ -322,7 +325,7 @@ export const clinicalService = {
 
   async deleteReport(id: string): Promise<boolean> {
     try {
-      const res = await fetch(`${getBaseApiUrl()}/reports/${id}`, {
+      const res = await fetch(`${getBaseApiUrl()}/reports/${encodeURIComponent(id)}`, {
         method: 'DELETE'
       });
       return res.ok;
@@ -382,7 +385,7 @@ export const clinicalService = {
 
   async deleteFeedback(id: string): Promise<boolean> {
     try {
-      const res = await fetch(`${getBaseApiUrl()}/feedback/${id}`, {
+      const res = await fetch(`${getBaseApiUrl()}/feedback/${encodeURIComponent(id)}`, {
         method: 'DELETE'
       });
       return res.ok;
@@ -562,7 +565,7 @@ export const clinicalService = {
           <div class="header">
             <strong style="color:#0f766e;font-size:12pt;">Studio di Logopedia — Dott.ssa Eleonora Mariotti</strong><br/>
             Logopedista • Master I Livello in Motricità Orofacciale (110/110 con Lode)<br/>
-            Iscritta all'Albo TSRM-PSTRP Ancona (n. 49) • P.IVA: 02062460429 • Tel: +39 366 146 0520
+            Iscritta all'Albo TSRM-PSTRP AN-AP-FM-MC (n. 336) • P.IVA: 02953590425 • Tel: +39 366 146 0520
           </div>
           <div>${convertToWordHtml(content)}</div>
         </body>
@@ -574,7 +577,7 @@ export const clinicalService = {
       a.href = url;
       a.download = `${filename}${fileExtension}`;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       return;
     }
 
@@ -584,6 +587,6 @@ export const clinicalService = {
     a.href = url;
     a.download = `${filename}${type === 'md' ? '.md' : '.txt'}`;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 };

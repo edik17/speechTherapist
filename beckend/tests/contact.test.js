@@ -57,7 +57,14 @@ test('contactController.addContact - rejects invalid types, CRLF email, short me
   await addContact({ body: { nome: ['Mario'], email: 'a@b.it', messaggio: 'Ciao mondo' } }, res);
   assert.equal(res.statusCode, 400);
 
-  // privacyAccepted === false
+  // privacyAccepted missing or false
+  res = createMockRes();
+  await addContact(
+    { body: { nome: 'Mario', email: 'a@b.it', messaggio: 'Ciao mondo' } },
+    res
+  );
+  assert.equal(res.statusCode, 400);
+
   res = createMockRes();
   await addContact(
     { body: { nome: 'Mario', email: 'a@b.it', messaggio: 'Ciao mondo', privacyAccepted: false } },
@@ -73,6 +80,7 @@ test('contactController.addContact - rejects invalid types, CRLF email, short me
         nome: 'Mario Rossi',
         email: 'mario@example.com\r\nBcc: attacker@evil.com',
         messaggio: 'Richiesta valida',
+        privacyAccepted: true,
       },
     },
     res
@@ -81,12 +89,12 @@ test('contactController.addContact - rejects invalid types, CRLF email, short me
 
   // Name too short after stripping dangerous chars
   res = createMockRes();
-  await addContact({ body: { nome: '<"a">', email: 'mario@example.com', messaggio: 'Richiesta valida' } }, res);
+  await addContact({ body: { nome: '<"a">', email: 'mario@example.com', messaggio: 'Richiesta valida', privacyAccepted: true } }, res);
   assert.equal(res.statusCode, 400);
 
   // Message too short
   res = createMockRes();
-  await addContact({ body: { nome: 'Mario Rossi', email: 'mario@example.com', messaggio: 'Ciao' } }, res);
+  await addContact({ body: { nome: 'Mario Rossi', email: 'mario@example.com', messaggio: 'Ciao', privacyAccepted: true } }, res);
   assert.equal(res.statusCode, 400);
 });
 

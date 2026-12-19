@@ -1,7 +1,7 @@
 import React, { useState, useId } from 'react';
 
 interface MatAccordionContextType {
-  openIndex: number | null;
+  openIndices: number[];
   toggleIndex: (index: number) => void;
   multi?: boolean;
 }
@@ -17,14 +17,20 @@ export function MatAccordion({
   className?: string;
   multi?: boolean;
 }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndices, setOpenIndices] = useState<number[]>([]);
 
   const toggleIndex = (index: number) => {
-    setOpenIndex((prev) => (prev === index ? null : index));
+    setOpenIndices((prev) => {
+      const isOpen = prev.includes(index);
+      if (multi) {
+        return isOpen ? prev.filter((i) => i !== index) : [...prev, index];
+      }
+      return isOpen ? [] : [index];
+    });
   };
 
   return (
-    <MatAccordionContext.Provider value={{ openIndex, toggleIndex, multi }}>
+    <MatAccordionContext.Provider value={{ openIndices, toggleIndex, multi }}>
       <div className={`mat-accordion ${className}`}>{children}</div>
     </MatAccordionContext.Provider>
   );
@@ -54,7 +60,7 @@ export function MatExpansionPanel({
   const isExpanded = controlledExpanded !== undefined
     ? controlledExpanded
     : ctx
-    ? ctx.openIndex === index
+    ? ctx.openIndices.includes(index)
     : internalExpanded;
 
   const handleToggle = () => {

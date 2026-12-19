@@ -295,9 +295,15 @@ export function HomePage() {
             <div className="google-score-info">
               <div className="score-line">
                 <strong>{summary.rating.toFixed(1)}</strong>
-                <div className="stars-row" role="img" aria-label="5 stelle su 5">
+                <div className="stars-row" role="img" aria-label={`${summary.rating.toFixed(1)} stelle su 5`}>
                   {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} size={18} className="star-gold" fill="currentColor" aria-hidden="true" />
+                    <Star
+                      key={star}
+                      size={18}
+                      className="star-gold"
+                      fill={star <= Math.round(summary.rating) ? 'currentColor' : 'none'}
+                      aria-hidden="true"
+                    />
                   ))}
                 </div>
                 <span className="rating-badge">Eccellente</span>
@@ -319,9 +325,15 @@ export function HomePage() {
           {reviews.slice(0, 3).map((rev) => (
             <FadeUp as="article" key={rev.author + rev.text} className="home-review-card card">
               <div className="review-top">
-                <div className="stars-row" role="img" aria-label="5 stelle su 5">
+                <div className="stars-row" role="img" aria-label={`${rev.rating || 5} stelle su 5`}>
                   {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} size={16} className="star-gold" fill="currentColor" aria-hidden="true" />
+                    <Star
+                      key={star}
+                      size={16}
+                      className="star-gold"
+                      fill={star <= Math.round(rev.rating || 5) ? 'currentColor' : 'none'}
+                      aria-hidden="true"
+                    />
                   ))}
                 </div>
                 <span className="verified-google-pill">

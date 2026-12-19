@@ -82,9 +82,15 @@ export function TestimonialsPage() {
             <div key={t.author + t.text} className="swiper-slide">
               <div className="testimonial-card card">
                 <div className="card-top">
-                  <div className="stars" role="img" aria-label="5 stelle su 5">
+                  <div className="stars" role="img" aria-label={`${t.rating || 5} stelle su 5`}>
                     {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} size={18} className="star-icon" fill="currentColor" aria-hidden="true" />
+                      <Star
+                        key={star}
+                        size={18}
+                        className="star-icon"
+                        fill={star <= Math.round(t.rating || 5) ? 'currentColor' : 'none'}
+                        aria-hidden="true"
+                      />
                     ))}
                   </div>
                   {t.tag ? (
@@ -152,9 +158,15 @@ export function TestimonialsPage() {
           <div className="google-text">
             <div className="google-score">
               <strong>{summary.rating.toFixed(1)}</strong>
-              <div className="stars" role="img" aria-label="5 stelle su 5">
+              <div className="stars" role="img" aria-label={`${summary.rating.toFixed(1)} stelle su 5`}>
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <Star key={star} size={16} className="star-icon" fill="currentColor" aria-hidden="true" />
+                  <Star
+                    key={star}
+                    size={16}
+                    className="star-icon"
+                    fill={star <= Math.round(summary.rating) ? 'currentColor' : 'none'}
+                    aria-hidden="true"
+                  />
                 ))}
               </div>
               <span>({summary.totalReviews} recensioni verificate su Google)</span>

@@ -271,7 +271,7 @@ export function BlogPage() {
 
   return (
     <section className="blog-magazine-container">
-      <FadeUp as="header" className="magazine-hero">
+      <FadeUp as="div" className="magazine-hero">
         <h1>Le Mie Tesi &amp; Ricerca Clinica</h1>
         <p className="magazine-subtitle">
           Dalla teoria alla pratica clinica: i lavori di tesi sperimentale, gli studi sulla qualità della vita e la ricerca sul benessere genitoriale.

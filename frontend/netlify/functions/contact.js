@@ -95,7 +95,7 @@ export const handler = async (event) => {
     };
   }
 
-  if (privacyAccepted === false) {
+  if (privacyAccepted !== true) {
     return {
       statusCode: 400,
       headers,

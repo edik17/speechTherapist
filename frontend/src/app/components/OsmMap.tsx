@@ -44,9 +44,16 @@ export function OsmMap({ lat, lng, title, address, zoom = 16 }: OsmMapProps) {
       popupAnchor: [0, -32],
     });
 
+    const popupContent = document.createElement('div');
+    const titleEl = document.createElement('strong');
+    titleEl.textContent = title;
+    popupContent.appendChild(titleEl);
+    popupContent.appendChild(document.createElement('br'));
+    popupContent.appendChild(document.createTextNode(address));
+
     L.marker([lat, lng], { icon: pinIcon })
       .addTo(map)
-      .bindPopup(`<strong>${title}</strong><br/>${address}`);
+      .bindPopup(popupContent);
 
     mapRef.current = map;
 

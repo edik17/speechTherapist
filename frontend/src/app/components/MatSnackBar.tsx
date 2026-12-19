@@ -1,18 +1,22 @@
 import React, { useState, useEffect } from 'react';
 
 interface SnackBarState {
+  id: number;
   message: string;
   action?: string;
   duration?: number;
   open: boolean;
 }
 
+let snackBarSeq = 0;
 let snackBarListener: ((state: SnackBarState) => void) | null = null;
 
 export const matSnackBar = {
   open(message: string, action = 'OK', options?: { duration?: number }) {
     if (snackBarListener) {
+      snackBarSeq += 1;
       snackBarListener({
+        id: snackBarSeq,
         message,
         action,
         duration: options?.duration || 4000,
@@ -24,6 +28,7 @@ export const matSnackBar = {
 
 export function MatSnackBarContainer() {
   const [snack, setSnack] = useState<SnackBarState>({
+    id: 0,
     message: '',
     open: false,
   });
@@ -44,7 +49,7 @@ export function MatSnackBarContainer() {
       }, snack.duration);
       return () => clearTimeout(timer);
     }
-  }, [snack.open, snack.duration]);
+  }, [snack.id, snack.open, snack.duration]);
 
   if (!snack.open) return null;
 

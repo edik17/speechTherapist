@@ -70,7 +70,7 @@ export function PrivacyPage() {
           Per l&apos;erogazione del sito e la gestione tecnica delle richieste intervengono esclusivamente i seguenti fornitori (per i quali verificare Nomina a Responsabile ex art. 28 GDPR / DPA ed eventuali clausole di trasferimento extra-UE):
         </p>
         <ul>
-          <li><strong>Hosting / Infrastruttura web:</strong> Vercel Inc. (erogazione del sito statico e routing applicativo).</li>
+          <li><strong>Hosting / Infrastruttura web:</strong> Firebase Hosting (Google) / Vercel Inc. (erogazione del sito statico e routing applicativo).</li>
           <li><strong>Invio notifiche email dal modulo contatti:</strong> Servizio SMTP Gmail / Google Workspace configurato dal Titolare (o invio diretto tramite client email dell&apos;utente in caso di fallback).</li>
           <li><strong>Recensioni Google (recupero lato server):</strong> API Google Places interrogata dal backend/funzione serverless senza esposizione diretta di tracker nel browser dell&apos;utente.</li>
           <li><strong>Mappe interattive (opzionali, solo previo consenso):</strong> OpenStreetMap nella pagina Sedi (maggiori dettagli nella <Link to="/cookie-policy" style={{ color: 'inherit', textDecoration: 'underline', fontWeight: 600 }}>Cookie Policy</Link>).</li>
