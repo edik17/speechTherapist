@@ -317,7 +317,7 @@ export function HomePage() {
 
         <div className="reviews-bottom-action">
           <Link to="/testimonianze" className="view-all-reviews-link">
-            <span>Leggi tutte le testimonianze e recensioni dei pazienti</span>
+            <span>Leggi tutte le recensioni dei pazienti</span>
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>

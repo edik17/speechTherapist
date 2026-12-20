@@ -405,7 +405,7 @@ export default function App() {
             <Link to="/sedi" onClick={scrollToTop}>Le Sedi</Link>
             <Link to="/contatti" onClick={scrollToTop}>Contatti</Link>
             <Link to="/blog" onClick={scrollToTop}>Le mie tesi</Link>
-            <Link to="/testimonianze" onClick={scrollToTop}>Testimonianze</Link>
+            <Link to="/testimonianze" onClick={scrollToTop}>Recensioni</Link>
             <Link to="/faq" onClick={scrollToTop}>FAQ</Link>
           </div>
 
