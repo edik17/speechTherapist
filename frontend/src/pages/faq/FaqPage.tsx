@@ -20,7 +20,7 @@ const FAQS = [
   {
     question: "Si possono svolgere consulenze o sedute online?",
     answer:
-      "Sì per il primo colloquio anamnestico/conoscitivo, per gli incontri di monitoraggio con i genitori e per i raccordi con gli insegnanti e l'equipe scolastica. No per il trattamento diretto riabilitativo con i bambini, che richiede la presenza fisica in studio per l'efficacia delle stimolazioni fono-articolatorie e miofunzionali.",
+      "Sì per il primo colloquio anamnestico/conoscitivo, per gli incontri di monitoraggio con i genitori e per i colloqui con gli insegnanti e l'equipe scolastica. No per il trattamento diretto riabilitativo con i bambini, che richiede la presenza fisica in studio per una migliore efficacia.",
   },
   {
     question: "Come si articola la valutazione iniziale?",
