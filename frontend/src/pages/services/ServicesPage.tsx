@@ -146,10 +146,7 @@ export function ServicesPage() {
               <Baby size={18} aria-hidden="true" />
               <span>Età Evolutiva</span>
             </div>
-            <h2>Bambini, Ragazzi &amp; Supporto Familiare</h2>
-            <p>
-              Prevenzione precoce, potenziamento degli apprendimenti scolastici e percorsi educativi condivisi passo dopo passo con la famiglia e la scuola.
-            </p>
+            <h2>Età Evolutiva</h2>
           </div>
 
           <div className="services-grid">
