@@ -317,7 +317,7 @@ export function ContattiPage() {
           <div className="form-card card">
             <div className="form-header">
               <h2>Richiedi Informazioni o Prenota</h2>
-              <p>Compila i campi qui sotto. Ti risponderò personalmente con rispetto e precisione.</p>
+              <p>Compila i campi qui sotto. Ti risponderò il prima possibile con rispetto e precisione.</p>
             </div>
 
             <form onSubmit={handleSubmit} noValidate aria-busy={isSubmitting}>
