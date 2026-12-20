@@ -100,7 +100,7 @@ export function ServicesPage() {
       <div className="services-header">
         <h1>Di cosa mi occupo</h1>
         <p>
-          Percorsi terapeutici personalizzati, basati sulle evidenze scientifiche e progettati nel rispetto dei tempi e dei bisogni di ciascuno.
+          Percorsi terapeutici personalizzati, progettati nel rispetto dei tempi e dei bisogni di ciascuno.
         </p>
 
         {/* Switch / Filtro per Età */}
