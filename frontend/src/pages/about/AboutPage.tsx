@@ -78,7 +78,7 @@ export function AboutPage() {
         </div>
 
         <div className="bio-text-col reading-prose">
-          <h2>Oltre la tecnica: il valore dell'espressione autentica</h2>
+          <h2>Mi presento: Chi sono</h2>
 
           <p>
             Mi chiamo <strong>Eleonora Mariotti</strong> e sono una logopedista che svolge la sua attività nella provincia di Ancona, a <strong>Sassoferrato</strong>, <strong>Ancona</strong> e <strong>Jesi</strong>.
