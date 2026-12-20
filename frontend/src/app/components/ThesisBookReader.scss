@@ -284,6 +284,7 @@
 .book-page {
   position: relative;
   height: 100%;
+  min-width: 0;
   background: linear-gradient(135deg, #fffdf8 0%, #faf5eb 100%);
   color: #25332f;
   padding: 28px 34px 22px;
@@ -518,6 +519,7 @@
   height: 100%;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   min-height: 0;
 }
 
@@ -548,8 +550,12 @@
 
 .book-page-body {
   flex: 1 1 auto;
+  min-width: 0;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
+  overflow-wrap: break-word;
+  word-break: break-word;
   padding-right: 4px;
   font-size: 0.95rem;
   line-height: 1.68;
