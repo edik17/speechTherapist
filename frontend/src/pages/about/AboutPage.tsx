@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  Heart,
   CalendarCheck,
   MapPin,
   Download,
@@ -61,10 +60,6 @@ export function AboutPage() {
               alt="Dott.ssa Eleonora Mariotti Logopedista"
               className="profile-img"
             />
-            <div className="bio-quote-overlay">
-              <Heart size={18} className="quote-icon" aria-hidden="true" />
-              <span>La cura comincia sempre dall'ascolto autentico della persona.</span>
-            </div>
           </div>
 
           {/* Azione Download CV */}
