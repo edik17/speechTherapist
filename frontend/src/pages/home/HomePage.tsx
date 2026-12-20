@@ -187,7 +187,7 @@ export function HomePage() {
         <div className="section-intro-header">
           <h2>La logopedia raccontata in radio</h2>
           <p className="section-intro-p">
-            Ospite negli studi di <strong>Story Time su Canale Italia</strong>, racconto la mia visione: l'importanza dell'intervento precoce, l'ascolto privo di giudizio e l'alleanza fondamentale con la famiglia e la scuola.
+            Ospite negli studi di <strong>Story Time su Canale Italia</strong>, racconto chi sono, di cosa mi occupo e la mia visione: l'importanza dell'intervento precoce, l'ascolto e l'importanza dell'alleanza con la famiglia e la scuola.
           </p>
         </div>
 
@@ -213,9 +213,6 @@ export function HomePage() {
           </div>
 
           <div className="video-card-meta">
-            <p className="video-quote">
-              «Parlare di logopedia significa innanzitutto parlare di relazione, accoglienza e valorizzazione della persona.»
-            </p>
             <details className="video-transcript">
               <summary>Leggi la trascrizione completa dell'intervista</summary>
               <div className="transcript-body">
