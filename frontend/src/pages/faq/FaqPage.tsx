@@ -25,7 +25,7 @@ const FAQS = [
   {
     question: "Come si articola la valutazione iniziale?",
     answer:
-      "Osservazione clinica e somministrazione di test standardizzati, seguita da colloquio di restituzione con relazione scritta dettagliata.",
+      "Osservazione clinica e somministrazione di test, seguita da colloquio di restituzione con relazione scritta dettagliata.",
   },
   {
     question: "Come viene coinvolta la scuola nel percorso di un bambino?",
