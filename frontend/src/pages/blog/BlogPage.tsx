@@ -236,13 +236,15 @@ export function BlogPage() {
 
         {/* TAGS DELL'ARTICOLO */}
         <div className="article-footer">
-          <div className="article-tags">
-            {currentArticle.tags.map((tag) => (
-              <span key={tag} className="tag-chip">
-                #{tag}
-              </span>
-            ))}
-          </div>
+          {currentArticle.tags.length > 0 && (
+            <div className="article-tags">
+              {currentArticle.tags.map((tag) => (
+                <span key={tag} className="tag-chip">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
 
           {/* BOX CTA CONCLUSIVO */}
           <div className="article-cta-box card">

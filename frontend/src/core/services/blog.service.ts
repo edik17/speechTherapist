@@ -12,7 +12,7 @@ const ARTICLES: Article[] = [
     publishedAt: 'Master Universitario (110/110)',
     author: 'Dott.ssa Eleonora Mariotti',
     authorRole: 'Logopedista • Spec. Motricità Orofacciale',
-    tags: ['Tesi Master', 'Motricità Orofacciale', 'Stress Genitoriale', 'Deglutizione', 'Counseling'],
+    tags: [],
     slidesDownloadUrl: '/assets/tesi/slide-discussione-eleonora-mariotti-master.pptx',
     slidesPdfUrl: '/assets/tesi/slide-discussione-eleonora-mariotti-master.pdf',
     slidesCount: 9,
