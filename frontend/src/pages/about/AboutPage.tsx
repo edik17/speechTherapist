@@ -34,7 +34,7 @@ const TRAININGS: TrainingCourseItem[] = [
   { id: 'arm', area: 'apprendimenti', date: 'Marzo – Aprile 2026', title: 'Metodo ARM (Approccio Ritmico Motorio) — 0° - 1° - 2° Livello', docente: 'Dott. Lorenzo Coccia' },
   { id: 'presa-in-carico-dsa', area: 'apprendimenti', date: '2025', title: 'La presa in carico multidisciplinare della persona con DSA', docente: 'Dott. Cesare Cornoldi e Dott. Carlo Aleci' },
   // AREA MIOFUNZIONALE
-  { id: 'master-mof', area: 'miofunzionale', date: '2024–2025', title: 'Master Universitario di I Livello in Motricità Oro-Facciale' },
+  { id: 'master-mof', area: 'miofunzionale', date: '2023–2024', title: 'Master Universitario di I Livello in Motricità Oro-Facciale' },
   { id: 'squilibrio-miofunzionale', area: 'miofunzionale', date: '7–8 Settembre 2024', title: 'Valutazione e terapia dello squilibrio miofunzionale oro-facciale', docente: 'Dott.ssa Claudia Ferreira' },
   { id: 'smile-house', area: 'miofunzionale', date: '4 Novembre 2022', title: 'Convegno Ambulatorio Smile House sulle malformazioni cranio-facciali' },
   // VOCE E REFLUSSO
