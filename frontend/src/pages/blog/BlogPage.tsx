@@ -274,7 +274,7 @@ export function BlogPage() {
       <FadeUp as="div" className="magazine-hero">
         <h1>Le Mie Tesi</h1>
         <p className="magazine-subtitle">
-          Dalla teoria alla pratica clinica: i lavori di tesi sperimentale, gli studi sulla qualità della vita e la ricerca sul benessere genitoriale.
+          Dalla teoria alla pratica clinica: i lavori di tesi sperimentale.
         </p>
 
         {/* FILTRI PER CATEGORIA */}
