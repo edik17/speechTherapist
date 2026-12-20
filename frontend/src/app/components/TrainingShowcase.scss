@@ -20,14 +20,13 @@
     -webkit-backdrop-filter: var(--liquid-glass-blur);
     border: 1px solid var(--liquid-glass-border);
     box-shadow: var(--liquid-glass-shadow);
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 
     svg {
       color: var(--accent-primary);
     }
 
     &:hover {
-      transform: translateY(-2px);
       border-color: var(--accent-primary);
       box-shadow: var(--liquid-glass-shadow-hover);
     }
@@ -39,10 +38,10 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 16px;
-  margin: 0 auto 30px;
-  max-width: 920px;
+  gap: 6px;
+  padding: 8px 12px;
+  margin: 0 auto 32px;
+  max-width: 940px;
   border-radius: 999px;
   background: var(--liquid-glass-bg);
   backdrop-filter: var(--liquid-glass-blur);
@@ -52,12 +51,13 @@
 
   @media (max-width: 767px) {
     border-radius: var(--radius-md);
-    padding: 12px;
-    gap: 8px;
+    padding: 10px;
+    gap: 6px;
   }
 }
 
 .training-filter-pill {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -70,7 +70,23 @@
   font-size: 0.86rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, background 0.2s ease;
+
+  .pill-active-bg {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--accent-primary);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: 0 6px 16px -4px rgba(212, 106, 78, 0.44);
+    z-index: 0;
+  }
+
+  .pill-label,
+  .pill-count {
+    position: relative;
+    z-index: 1;
+  }
 
   .pill-count {
     font-size: 0.74rem;
@@ -79,22 +95,19 @@
     border-radius: 999px;
     background: rgba(124, 157, 142, 0.16);
     color: var(--text-primary);
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
-  &:hover {
+  &:hover:not(.is-active) {
     color: var(--text-primary);
     background: rgba(124, 157, 142, 0.12);
-    transform: translateY(-1px);
   }
 
   &.is-active {
-    background: var(--accent-primary);
     color: #faf7f2;
-    border-color: rgba(255, 255, 255, 0.28);
-    box-shadow: 0 6px 16px -4px rgba(212, 106, 78, 0.42);
 
     .pill-count {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.24);
       color: #faf7f2;
     }
   }
@@ -113,83 +126,109 @@
 }
 
 .training-showcase-card {
+  --area-accent: var(--accent-secondary);
+  --area-soft: rgba(124, 157, 142, 0.14);
+  --area-border: rgba(124, 157, 142, 0.3);
+
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 22px 24px 22px 26px;
+  height: 100%;
+  min-width: 0;
+  padding: 22px 24px 20px;
   border-radius: var(--radius-md);
   background: var(--liquid-glass-bg);
   backdrop-filter: var(--liquid-glass-blur);
   -webkit-backdrop-filter: var(--liquid-glass-blur);
   border: 1px solid var(--liquid-glass-border);
-  border-top: 3px solid var(--accent-secondary);
+  border-top: 3px solid var(--area-accent);
   box-shadow: var(--liquid-glass-shadow);
-  transition: transform 0.24s ease, box-shadow 0.24s ease;
+  overflow: hidden;
+  transition: box-shadow 0.24s ease, border-color 0.24s ease;
+  will-change: transform;
 
-  &::before {
+  &::after {
     content: '';
     position: absolute;
-    left: 0;
-    top: 18px;
-    bottom: 18px;
-    width: 3px;
-    border-radius: 0 3px 3px 0;
-    background: var(--accent-secondary);
-    opacity: 0.75;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      260px circle at 100% 0%,
+      var(--area-soft),
+      transparent 70%
+    );
+    opacity: 0.7;
+    transition: opacity 0.24s ease;
   }
 
   &:hover {
-    transform: translateY(-3px);
+    border-color: var(--area-border);
+    border-top-color: var(--area-accent);
     box-shadow: var(--liquid-glass-shadow-hover);
+
+    &::after {
+      opacity: 1;
+    }
   }
 
   &.category-linguaggio {
-    border-top-color: var(--accent-primary);
-
-    &::before {
-      background: var(--accent-primary);
-    }
+    --area-accent: var(--accent-primary);
+    --area-soft: rgba(212, 106, 78, 0.13);
+    --area-border: rgba(212, 106, 78, 0.32);
   }
 
   &.category-miofunzionale {
-    border-top-color: var(--accent-secondary);
-
-    &::before {
-      background: var(--accent-secondary);
-    }
+    --area-accent: var(--accent-secondary);
+    --area-soft: rgba(124, 157, 142, 0.15);
+    --area-border: rgba(124, 157, 142, 0.34);
   }
 
   &.category-balbuzie {
-    border-top-color: #7E22CE;
-
-    &::before {
-      background: #7E22CE;
-    }
+    --area-accent: #7e22ce;
+    --area-soft: rgba(126, 34, 206, 0.11);
+    --area-border: rgba(126, 34, 206, 0.28);
   }
 
   &.category-apprendimenti {
-    border-top-color: #2D5A4C;
-
-    &::before {
-      background: #2D5A4C;
-    }
+    --area-accent: #2d5a4c;
+    --area-soft: rgba(45, 90, 76, 0.13);
+    --area-border: rgba(45, 90, 76, 0.3);
   }
 
   &.category-voce {
-    border-top-color: #B86B43;
-
-    &::before {
-      background: #B86B43;
-    }
+    --area-accent: #b86b43;
+    --area-soft: rgba(184, 107, 67, 0.13);
+    --area-border: rgba(184, 107, 67, 0.32);
   }
 
   .card-top-meta {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
+  }
+
+  .category-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    background: var(--area-soft);
+    color: var(--text-primary);
+    border: 1px solid var(--area-border);
+
+    svg {
+      color: var(--area-accent);
+      flex-shrink: 0;
+    }
   }
 
   .date-badge {
@@ -198,72 +237,50 @@
     gap: 5px;
     padding: 4px 10px;
     border-radius: 999px;
-    font-size: 0.75rem;
-    font-weight: 700;
-
-    &.has-date {
-      background: rgba(212, 106, 78, 0.14);
-      border: 1px solid rgba(212, 106, 78, 0.28);
-      color: #a9492f;
-
-      body.dark-mode & {
-        background: rgba(212, 106, 78, 0.2);
-        color: #f3a992;
-      }
-    }
-
-    &.is-specialist {
-      background: rgba(124, 157, 142, 0.16);
-      border: 1px solid rgba(124, 157, 142, 0.3);
-      color: #285749;
-
-      body.dark-mode & {
-        background: rgba(124, 157, 142, 0.22);
-        color: #b4d9c9;
-      }
-    }
-  }
-
-  .category-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 10px;
-    border-radius: 999px;
     font-size: 0.74rem;
-    font-weight: 600;
+    font-weight: 700;
     background: var(--bg-surface);
-    color: var(--text-secondary);
     border: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
 
     svg {
-      color: var(--accent-secondary);
+      color: var(--area-accent);
       flex-shrink: 0;
     }
   }
 
   .course-title {
+    position: relative;
+    z-index: 1;
     font-family: 'Fraunces', Georgia, serif;
     font-size: 1.08rem;
     font-weight: 600;
     color: var(--text-primary);
-    line-height: 1.35;
-    margin: 0 0 8px;
+    line-height: 1.38;
+    margin: 0 0 12px;
+  }
+
+  .card-footer-meta {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid rgba(124, 157, 142, 0.16);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    svg {
+      color: var(--area-accent);
+      flex-shrink: 0;
+    }
   }
 
   .course-docente {
-    display: block;
     font-size: 0.85rem;
-    font-weight: 700;
-    color: var(--accent-primary);
-    margin-bottom: 8px;
-  }
-
-  .course-focus {
-    font-size: 0.91rem;
-    line-height: 1.58;
+    font-weight: 600;
     color: var(--text-secondary);
-    margin: 0;
+    line-height: 1.35;
   }
 }
 
@@ -273,8 +290,26 @@ body.dark-mode {
       background: rgba(142, 175, 159, 0.22);
     }
 
-    &:hover {
+    &:hover:not(.is-active) {
       background: rgba(142, 175, 159, 0.16);
+    }
+  }
+
+  .training-showcase-card {
+    &.category-balbuzie {
+      --area-accent: #c084fc;
+      --area-soft: rgba(192, 132, 252, 0.14);
+      --area-border: rgba(192, 132, 252, 0.34);
+    }
+
+    &.category-apprendimenti {
+      --area-accent: #6ee7b7;
+      --area-soft: rgba(110, 231, 183, 0.12);
+      --area-border: rgba(110, 231, 183, 0.3);
+    }
+
+    .card-footer-meta {
+      border-top-color: rgba(255, 255, 255, 0.08);
     }
   }
 }
