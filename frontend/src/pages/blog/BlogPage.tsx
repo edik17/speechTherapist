@@ -255,7 +255,7 @@ export function BlogPage() {
               <div>
                 <h3>Hai una domanda su questo argomento?</h3>
                 <p>
-                  Ogni persona e situazione è differente. Se desideri chiarimenti per te o per tuo figlio, contattami con serenità.
+                  Ogni persona e situazione è differente. Se desideri chiarimenti per te o per tuo figlio, contattami.
                 </p>
               </div>
             </div>
