@@ -30,7 +30,7 @@ const FAQS = [
   {
     question: "Come viene coinvolta la scuola nel percorso di un bambino?",
     answer:
-      "Con il consenso dei genitori, mantengo un dialogo costante con gli insegnanti mediante incontri dedicati o scambi via email/telefono, per condividere strategie inclusive e monitorare i progressi anche in classe.",
+      "Con il consenso dei genitori, mantengo un dialogo costante con gli insegnanti mediante incontri dedicati o scambi via email/telefono, per condividere strategie e scambiarci i feedback.",
   },
 ];
 
