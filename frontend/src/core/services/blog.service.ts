@@ -11,7 +11,7 @@ const ARTICLES: Article[] = [
     readTime: '6 min di lettura',
     publishedAt: 'Master Universitario (110/110)',
     author: 'Dott.ssa Eleonora Mariotti',
-    authorRole: 'Logopedista Clinica • Spec. Motricità Orofacciale',
+    authorRole: 'Logopedista • Spec. Motricità Orofacciale',
     tags: ['Tesi Master', 'Motricità Orofacciale', 'Stress Genitoriale', 'Deglutizione', 'Counseling'],
     slidesDownloadUrl: '/assets/tesi/slide-discussione-eleonora-mariotti-master.pptx',
     slidesPdfUrl: '/assets/tesi/slide-discussione-eleonora-mariotti-master.pdf',
@@ -57,7 +57,7 @@ const ARTICLES: Article[] = [
     readTime: '7 min di lettura',
     publishedAt: 'Laurea in Logopedia (110/110 e Lode)',
     author: 'Dott.ssa Eleonora Mariotti',
-    authorRole: 'Logopedista Clinica',
+    authorRole: 'Logopedista',
     tags: ['Tesi di Laurea', 'Paziente Adulto', 'Malocclusioni', 'Terapia Miofunzionale', 'QOL'],
     slidesDownloadUrl: '/assets/tesi/mariotti-eleonora-tesi-laurea.pptx',
     slidesPdfUrl: '/assets/tesi/mariotti-eleonora-tesi-laurea.pdf',
@@ -89,7 +89,7 @@ const ARTICLES: Article[] = [
     readTime: '4 min di lettura',
     publishedAt: '18 Ottobre 2026',
     author: 'Dott.ssa Eleonora Mariotti',
-    authorRole: 'Logopedista Clinica',
+    authorRole: 'Logopedista',
     tags: ['Età Evolutiva', 'Linguaggio', 'Prevenzione', 'Genitori'],
     content: `
       <p>Ogni bambino attraversa tappe evolutive con tempi personali. Tuttavia, la ricerca scientifica e le linee guida cliniche hanno individuato finestre temporali precise entro le quali determinate competenze linguistiche e comunicative dovrebbero emergere spontaneamente.</p>
@@ -113,7 +113,7 @@ const ARTICLES: Article[] = [
     readTime: '5 min di lettura',
     publishedAt: '04 Ottobre 2026',
     author: 'Dott.ssa Eleonora Mariotti',
-    authorRole: 'Logopedista Clinica',
+    authorRole: 'Logopedista',
     tags: ['Terapia Miofunzionale', 'Deglutizione', 'Ortodonzia', 'Respirazione'],
     content: `
       <p>Spesso si pensa al logopedista unicamente in relazione alla parola e alla pronuncia dei suoni. In realtà, una branca clinica centrale è la Terapia Miofunzionale (TMF), volta a correggere gli squilibri della muscolatura orofacciale e le disfunzioni deglutitorie.</p>
@@ -137,7 +137,7 @@ const ARTICLES: Article[] = [
     readTime: '3 min di lettura',
     publishedAt: '22 Settembre 2026',
     author: 'Dott.ssa Eleonora Mariotti',
-    authorRole: 'Logopedista Clinica',
+    authorRole: 'Logopedista',
     tags: ['Relazione Terapeutica', 'Empatia', 'Benessere Emotivo', 'Clinica'],
     content: `
       <p>In ogni incontro clinico, dietro una difficoltà di articolazione, un inceppo nella fluenza verbale o una disfonia da sforzo, c'è un vissuto emotivo che chiede di essere ascoltato con delicatezza.</p>
@@ -161,7 +161,7 @@ const ARTICLES: Article[] = [
     readTime: '6 min di lettura',
     publishedAt: '10 Settembre 2026',
     author: 'Dott.ssa Eleonora Mariotti',
-    authorRole: 'Logopedista Clinica',
+    authorRole: 'Logopedista',
     tags: ['DSA', 'Dislessia', 'Scuola', 'Metodo di Studio'],
     content: `
       <p>Ricevere una diagnosi di DSA (Disturbo Specifico dell\'Apprendimento) suscita frequentemente sentimenti contrastanti nella famiglia: da un lato sollievo per aver dato un nome a fatiche prolungate, dall'altro timore per il futuro accademico del proprio figlio.</p>
