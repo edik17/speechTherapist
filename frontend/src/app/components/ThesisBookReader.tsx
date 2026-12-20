@@ -41,19 +41,24 @@ interface TurnAnimationState {
   toIndex: number;
 }
 
-const TARGET_PAGE_CHARS = 520;
+const IDEAL_PAGE_WEIGHT = 630;
+const MIN_COMFORT_WEIGHT = 440;
+const MAX_COMFORT_WEIGHT = 780;
+const PARAGRAPH_BREAK_WEIGHT = 65;
+const HEADING_EXTRA_WEIGHT = 110;
+const FOOTNOTE_EXTRA_WEIGHT = 80;
 const FLIP_DURATION_MS = 640;
 
 /**
- * Splits an overly long HTML paragraph into smaller paragraphs along sentence
- * boundaries without breaking inline markup tags.
+ * Splits a long HTML paragraph into sentence-sized blocks so the balanced
+ * paginator can distribute text evenly across pages without breaking inline tags.
  */
-function splitLongParagraphElement(el: Element, maxChars: number): ParsedBlock[] {
+function splitParagraphIntoSentenceBlocks(el: Element, maxChunkChars: number): ParsedBlock[] {
   const fullText = (el.textContent || '').trim();
   const className = el.getAttribute('class') || '';
   const isFootnote = className.includes('footnote');
 
-  if (fullText.length <= maxChars + 80 || isFootnote) {
+  if (fullText.length <= maxChunkChars || isFootnote) {
     return [
       {
         tag: 'p',
@@ -109,7 +114,7 @@ function splitLongParagraphElement(el: Element, maxChars: number): ParsedBlock[]
 
   pieces.forEach((piece) => {
     const endsSentence = /[.!?]\s*$/.test(currentHtml);
-    if (currentLen >= maxChars * 0.72 && endsSentence && currentLen + piece.len > maxChars) {
+    if (currentLen >= maxChunkChars * 0.5 && endsSentence) {
       flushChunk();
     }
     currentHtml += piece.html;
@@ -132,7 +137,21 @@ function splitLongParagraphElement(el: Element, maxChars: number): ParsedBlock[]
 }
 
 /**
- * Parses raw article HTML into normalized block tokens safe for book pagination.
+ * Estimates visual vertical weight of a parsed block in character-equivalents,
+ * accounting for paragraph margins, headings, and footnote typography.
+ */
+function getBlockWeight(block: ParsedBlock): number {
+  if (block.isHeading) {
+    return block.text.length + HEADING_EXTRA_WEIGHT;
+  }
+  if (block.isFootnote) {
+    return Math.ceil(block.text.length * 0.8) + FOOTNOTE_EXTRA_WEIGHT;
+  }
+  return block.text.length + PARAGRAPH_BREAK_WEIGHT;
+}
+
+/**
+ * Parses raw article HTML into normalized block tokens safe for balanced pagination.
  */
 function parseArticleHtmlBlocks(htmlContent: string): ParsedBlock[] {
   if (!htmlContent.trim()) return [];
@@ -152,7 +171,7 @@ function parseArticleHtmlBlocks(htmlContent: string): ParsedBlock[] {
       const isFootnote = className.includes('footnote');
 
       if (tag === 'p' && !isFootnote) {
-        blocks.push(...splitLongParagraphElement(el, TARGET_PAGE_CHARS));
+        blocks.push(...splitParagraphIntoSentenceBlocks(el, 260));
       } else {
         blocks.push({
           tag,
@@ -183,6 +202,107 @@ function parseArticleHtmlBlocks(htmlContent: string): ParsedBlock[] {
 }
 
 /**
+ * Chooses the optimal number of content pages K so every page is comfortably
+ * filled and the book ends on an even spread (1 frontispiece + K content pages)
+ * whenever possible without producing sparse or cramped pages.
+ */
+function chooseBalancedPageCount(totalWeight: number, maxBlocks: number): number {
+  if (totalWeight <= IDEAL_PAGE_WEIGHT * 1.15 || maxBlocks <= 1) {
+    return 1;
+  }
+
+  const approxK = Math.max(1, Math.min(maxBlocks, Math.round(totalWeight / IDEAL_PAGE_WEIGHT)));
+  const candidates = new Set<number>([
+    Math.max(1, approxK - 1),
+    approxK,
+    Math.min(maxBlocks, approxK + 1),
+  ]);
+
+  let bestK = approxK;
+  let bestScore = Infinity;
+
+  candidates.forEach((k) => {
+    const avgWeight = totalWeight / k;
+    let score = Math.abs(avgWeight - IDEAL_PAGE_WEIGHT);
+
+    // Strongly prefer odd K so (1 frontispiece + K content) = even spreads with no blank colophon
+    if (k % 2 === 0) {
+      score += 140;
+    }
+    if (avgWeight < MIN_COMFORT_WEIGHT) {
+      score += (MIN_COMFORT_WEIGHT - avgWeight) * 2.5;
+    }
+    if (avgWeight > MAX_COMFORT_WEIGHT) {
+      score += (avgWeight - MAX_COMFORT_WEIGHT) * 2.5;
+    }
+
+    if (score < bestScore) {
+      bestScore = score;
+      bestK = k;
+    }
+  });
+
+  return bestK;
+}
+
+/**
+ * Partitions blocks into K contiguous pages minimizing variance in visual weight,
+ * while avoiding orphan headings at page bottoms and orphaned footnotes at page tops.
+ */
+function partitionBlocksBalanced(blocks: ParsedBlock[], pageCount: number): ParsedBlock[][] {
+  const n = blocks.length;
+  if (pageCount <= 1 || n <= 1) return [blocks];
+
+  const k = Math.min(pageCount, n);
+  const weights = blocks.map(getBlockWeight);
+  const prefix: number[] = new Array(n + 1).fill(0);
+  for (let i = 0; i < n; i++) {
+    prefix[i + 1] = prefix[i] + weights[i];
+  }
+  const totalWeight = prefix[n];
+  const idealPerPage = totalWeight / k;
+
+  // dp[p][i] = min cost to split first i blocks into p pages
+  const dp: number[][] = Array.from({ length: k + 1 }, () => new Array(n + 1).fill(Infinity));
+  const prev: number[][] = Array.from({ length: k + 1 }, () => new Array(n + 1).fill(0));
+  dp[0][0] = 0;
+
+  for (let p = 1; p <= k; p++) {
+    for (let i = p; i <= n; i++) {
+      for (let j = p - 1; j < i; j++) {
+        if (!Number.isFinite(dp[p - 1][j])) continue;
+        const pageWeight = prefix[i] - prefix[j];
+        const diff = pageWeight - idealPerPage;
+        let cost = dp[p - 1][j] + diff * diff;
+
+        // Avoid ending a page with a heading (orphan heading)
+        if (blocks[i - 1].isHeading && i < n) {
+          cost += 1_000_000;
+        }
+        // Avoid starting a page with a footnote detached from its paragraph
+        if (blocks[j].isFootnote && j > 0) {
+          cost += 500_000;
+        }
+
+        if (cost < dp[p][i]) {
+          dp[p][i] = cost;
+          prev[p][i] = j;
+        }
+      }
+    }
+  }
+
+  const groups: ParsedBlock[][] = [];
+  let cursor = n;
+  for (let p = k; p >= 1; p--) {
+    const start = prev[p][cursor];
+    groups.unshift(blocks.slice(start, cursor));
+    cursor = start;
+  }
+  return groups;
+}
+
+/**
  * Converts HTML blocks into evenly balanced virtual book pages, starting with
  * an academic frontispiece and ending on an even spread.
  */
@@ -198,58 +318,42 @@ function paginateBookPages(htmlContent: string): BookPage[] {
     },
   ];
 
-  let activeSection = 'Introduzione';
-  let currentChunks: string[] = [];
-  let currentChars = 0;
-  let pageSection = activeSection;
-  let dropCapAssigned = false;
+  if (blocks.length > 0) {
+    const totalWeight = blocks.reduce((sum, block) => sum + getBlockWeight(block), 0);
+    const targetContentPages = chooseBalancedPageCount(totalWeight, blocks.length);
+    const groups = partitionBlocksBalanced(blocks, targetContentPages);
 
-  const commitContentPage = () => {
-    if (currentChunks.length === 0) return;
-    const isFirstBodyPage = !dropCapAssigned;
-    if (isFirstBodyPage) {
-      dropCapAssigned = true;
-    }
-    pages.push({
-      kind: 'content',
-      sectionLabel: pageSection,
-      htmlChunks: currentChunks,
-      hasDropCap: isFirstBodyPage,
-      pageNumber: pages.length + 1,
+    let activeSection = 'Introduzione';
+    let dropCapAssigned = false;
+
+    groups.forEach((group) => {
+      if (group.length === 0) return;
+
+      const firstHeading = group.find((b) => b.isHeading);
+      const pageSection = firstHeading ? firstHeading.text : activeSection;
+
+      group.forEach((b) => {
+        if (b.isHeading) {
+          activeSection = b.text;
+        }
+      });
+
+      const isFirstBodyPage = !dropCapAssigned;
+      if (isFirstBodyPage) {
+        dropCapAssigned = true;
+      }
+
+      pages.push({
+        kind: 'content',
+        sectionLabel: pageSection,
+        htmlChunks: group.map((b) => b.html),
+        hasDropCap: isFirstBodyPage,
+        pageNumber: pages.length + 1,
+      });
     });
-    currentChunks = [];
-    currentChars = 0;
-    pageSection = activeSection;
-  };
+  }
 
-  blocks.forEach((block, index) => {
-    if (block.isHeading) {
-      activeSection = block.text;
-    }
-
-    const nextBlock = blocks[index + 1];
-    const effectiveCost = block.isHeading
-      ? block.text.length + (nextBlock ? Math.min(nextBlock.text.length, 200) : 0)
-      : block.text.length;
-
-    const wouldOverflow =
-      currentChunks.length > 0 && currentChars + effectiveCost > TARGET_PAGE_CHARS;
-
-    if (wouldOverflow) {
-      commitContentPage();
-    }
-
-    if (currentChunks.length === 0) {
-      pageSection = activeSection;
-    }
-
-    currentChunks.push(block.html);
-    currentChars += block.text.length;
-  });
-
-  commitContentPage();
-
-  // Keep total page count even for balanced 2-page spreads on desktop
+  // Safety net: keep total page count even for balanced 2-page spreads on desktop
   if (pages.length % 2 !== 0) {
     pages.push({
       kind: 'colophon',
