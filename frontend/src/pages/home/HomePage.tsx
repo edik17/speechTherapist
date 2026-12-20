@@ -4,7 +4,6 @@ import {
   ArrowRight,
   CalendarCheck,
   Heart,
-  BookOpen,
   MapPin,
   ShieldCheck,
   Phone,
@@ -139,44 +138,6 @@ export function HomePage() {
               </div>
             </div>
           </div>
-        </div>
-      </FadeUp>
-
-      {/* ============================================ */}
-      {/* SEZIONE METODO & APPROCCIO                   */}
-      {/* ============================================ */}
-      <FadeUp as="section" className="method-section editorial-section">
-        <div className="section-intro-header">
-          <h2>Un percorso costruito attorno alla persona</h2>
-          <p className="section-intro-p">
-            La logopedia non si riduce alla correzione di un disturbo: è un percorso condiviso che valorizza le risorse di ciascun individuo, integrando la pratica basata sulle evidenze scientifiche con l'ascolto, la fiducia e l’alleanza terapeutica.
-          </p>
-        </div>
-
-        <div className="pillars-grid">
-          <FadeUp fadeDelay={100} className="pillar-card card">
-            <div className="pillar-icon-wrap" aria-hidden="true">
-              <Heart size={24} />
-            </div>
-            <h3>Ascolto &amp; Personalizzazione</h3>
-            <p>Personalizzazione delle attività in base all'età, alle caratteristiche e agli interessi di chi entra in studio. Uno spazio in cui gli obiettivi vengono raggiunti attraverso un percorso graduale pensato su misura.</p>
-          </FadeUp>
-
-          <FadeUp fadeDelay={200} className="pillar-card card">
-            <div className="pillar-icon-wrap" aria-hidden="true">
-              <ShieldCheck size={24} />
-            </div>
-            <h3>Rigore Scientifico (EBP)</h3>
-            <p>Valutazioni e protocolli riabilitativi standardizzati.</p>
-          </FadeUp>
-
-          <FadeUp fadeDelay={300} className="pillar-card card">
-            <div className="pillar-icon-wrap" aria-hidden="true">
-              <BookOpen size={24} />
-            </div>
-            <h3>Lavoro di Rete</h3>
-            <p>Collaborazione attiva e continuativa con tutte le figure che ruotano intorno alla persona (genitori, insegnanti, ortodontisti…) per un beneficio tangibile nella vita quotidiana.</p>
-          </FadeUp>
         </div>
       </FadeUp>
 
@@ -369,9 +330,6 @@ export function HomePage() {
         <div className="reassuring-banner card">
           <div className="banner-content">
             <h2>Hai un dubbio o desideri un parere professionale?</h2>
-            <p>
-              Non aspettare che una difficoltà si consolidi. Una consulenza precoce permette di chiarire ogni incertezza in un clima accogliente, senza impegno e con la massima cura.
-            </p>
             <div className="banner-actions">
               <MatButton variant="raised" to="/contatti" className="banner-terracotta-btn">
                 <CalendarCheck size={18} aria-hidden="true" />
