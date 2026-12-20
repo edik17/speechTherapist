@@ -71,7 +71,7 @@ export function TestimonialsPage() {
       <div className="testimonials-header">
         <h1>Cosa dicono di me</h1>
         <p>
-          La soddisfazione e i progressi di bambini, genitori e adulti che hanno intrapreso un percorso di crescita comunicativa insieme a me.
+          Le parole di chi ha intrapreso un percorso con me.
         </p>
       </div>
 
