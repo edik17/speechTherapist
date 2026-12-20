@@ -58,7 +58,7 @@ const ARTICLES: Article[] = [
     publishedAt: 'Laurea in Logopedia (110/110 e Lode)',
     author: 'Dott.ssa Eleonora Mariotti',
     authorRole: 'Logopedista',
-    tags: ['Tesi di Laurea', 'Paziente Adulto', 'Malocclusioni', 'Terapia Miofunzionale', 'QOL'],
+    tags: [],
     slidesDownloadUrl: '/assets/tesi/mariotti-eleonora-tesi-laurea.pptx',
     slidesPdfUrl: '/assets/tesi/mariotti-eleonora-tesi-laurea.pdf',
     slidesCount: 15,
